@@ -2,9 +2,10 @@
 <title>Night Haul • Cascade Freight</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090914;color:#ffdea4;font:bold clamp(11px,1.3vw,19px) monospace;display:grid;place-items:center;min-height:100dvh}main{width:min(100vw,158dvh);position:relative}canvas{display:block;width:100%;image-rendering:pixelated}nav{display:flex;gap:3px;padding:4px}button{background:#242036;color:#f6cb98;border:0;border-bottom:3px solid #493345;padding:.7em .4em;font:inherit;cursor:pointer;flex:1}button:hover,button:active{background:#67354b;color:white}#panel{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:#121022f5;padding:2%;border:2px solid #c57d63;width:min(90%,38em);line-height:1.5}#panel:empty{display:none}#panel button{display:block;width:100%;margin-top:5px;text-align:left;color:#88e8cd}b{color:#ff9971;letter-spacing:.15em}#hint{position:absolute;top:8%;width:100%;text-align:center;pointer-events:none}span{background:#100f21e8;padding:.5em 1em}span:empty{display:none}
+#cb{position:absolute;bottom:15%;left:5%;width:90%;background:#100d20f5;color:#ffdfaa;padding:1%;font-size:clamp(10px,1.3vw,18px)}#cb:empty{display:none}#cb button{margin:4px;color:#90ffde}#panel{top:auto;bottom:10%;transform:translateX(-50%);width:94%;padding:1%;font-size:clamp(10px,1.28vw,18px)}#panel button{display:inline-block;width:auto;margin-right:4px;padding:.45em}nav button{min-width:0;padding:.6em 0;font-size:clamp(9px,1.25vw,17px)}
 </style>
 <main><canvas id="screen1" width="480" height="270"></canvas><div id="hint"><span id="msg"></span></div><div id="panel"></div>
-<nav><button data-k="a">◀ A</button><button data-k="d">D ▶</button><button data-k="s">S BRAKE</button><button data-k="w">W GAS</button><button data-k="r">R RADIO</button><button data-k="m">M MUTE</button><button data-k="p">P II</button></nav></main>
+<div id="cb"></div><nav><button data-k="q">Q MAP</button><button data-k="a">◀ A</button><button data-k="d">D ▶</button><button data-k="s">S BRAKE</button><button data-k="w">W GAS</button><button data-k="r">R RADIO</button><button data-k="m">M MUTE</button><button data-k="p">P II</button></nav></main>
 <script>
 const c=screen1.getContext('2d'),{sin,cos,abs,round,floor,min,max}=Math,B='#0d0b19',gold='#ffd08a',mint='#84fbd0'
 function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(round(x),round(y),round(w),round(h))}
@@ -15,6 +16,146 @@ const rand=i=>abs(sin(i*234.12)*12345)%1
 let miles=0,v=0,lane=.45,fuel=60,stage=0,route='',rider=false,steer=0,keys={},station=0,muted=false,started=false,paused=false,actions=[],time=0
 const stops=[1.25,2.65,4,5.3,6.6],names=['Pine Pass / Lake Road','Star Gas & Diner','Hitchhiker','Mill / River','Port Alder depot'],stations=['88.7  VELVET','96.3  SPURS','104.1  DRIFT']
 let ac,engine,beat=0,next=0
+let mapOpen=false,turn='',scene='',notice='',ttl=0,traffic=240,car=0,animal=0,cross=0,cbIndex=0,call=null,remaining=0,misses=0
+const crossings=[.78,3.54,5.98],spurs=[.48,2.13,3.16,4.87,5.69]
+const calls=[
+ [.14,'RED FOX','Westbound with a load of apples. You got your route sheet?','Where is it?','All set.','Tap MAP under the dash. Follow the red line.','Good. Keep an eye out for elk past the turnout.'],
+ [1.64,'TIN CAN','See those tire tracks by the old service roads?','Who uses them?','I’m staying on 12.','Payroll van went in there Friday. Never saw it come out.','Smart. No room to turn a trailer around in there.'],
+ [2.83,'RED FOX','Did May still have any of that cherry pie?','Just crumbs.','Ask her about Friday.','Figures. Save me a seat next time.','Friday? That’s when the sheriff took my dash tape.'],
+ [4.32,'BLUE JAY','You hauling radio parts? I’m two miles behind you.','Who wants to know?','That’s me.','Easy, friend. I’ve got the other half of the order.','Dock three. Watch the bend after the junction.'],
+ [6.21,'TIN CAN','Port lights dead ahead. How was the run?','Quiet enough.','Too many close calls.','Quiet is good around here. Catch you next shift.','Grab a coffee at dispatch. You earned it.']]
+function tell(s,n=4){notice=s;ttl=n}
+function cbText(s){cb.innerHTML='<b>CB 19 • '+call[1]+'</b>   '+s}
+function respond(n){
+ if(!call||!cb.querySelector('button'))return
+ cbText(call[5+n]);remaining=6
+}
+function updateWorld(dt,gap,fork){
+ ttl-=dt
+ if(call&&(remaining-=dt)<=0){call=null;cb.innerHTML=''}
+ if(!call&&cbIndex<calls.length&&miles>=calls[cbIndex][0]){
+ call=calls[cbIndex++];remaining=14;cbText(call[2])
+ for(let i=0;i<2;i++){let b=document.createElement('button');b.textContent=(i+1)+' '+call[3+i];b.onclick=()=>respond(i);cb.append(b)}
+ if(ac&&!muted){let o=ac.createOscillator(),g=ac.createGain();o.frequency.value=820;g.gain.value=.035;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.14)}
+ }
+ if(fork&&gap<.17)traffic=400
+ else if((traffic-=(v*.447+21)*dt)<5){
+ if(lane<-.06&&v>0){v=0;lane=.48;keys={};tell('Near miss • Emergency stop • Keep right');misses++}
+ traffic=350+rand(++car)*490
+ }
+ let dist=(crossings[animal]-miles)*1609
+ if(!cross&&dist>0&&dist<max(45,v*.447*4.5))cross=.001
+ if(cross){
+ cross+=dt
+ if(dist<8&&cross<5.55&&v>0){v=0;keys={};misses++;tell('Emergency stop • Let the deer pass')}
+ if(cross>6){animal++;cross=0;tell('Road clear',2)}
+ }
+ if(fork&&gap<.15){
+ if(keys.a)turn='a'
+ if(keys.d)turn='d'
+ lane+=(.45-lane)*min(1,dt*3)
+ }
+}
+function junction(){
+ if(!turn){miles=stops[stage]-.002;v=0;return}
+ if(turn!==(stage?'d':'a')){
+ miles=stops[stage]-.14;v=18;misses++;tell('Wrong turn • Back at approach • Check MAP',6)
+ }else{
+ route+=stage?' / River':'Pine Pass';stage++;v=min(32,v);tell('On route • '+(stage===1?'Pine Pass':'River Road'))
+ }
+ if(!v)v=12;keys={};turn='';lane=.45;steer=0
+}
+function atlas(){
+ box(22,16,436,238,B);box(25,19,430,232,'#e6cd97')
+ for(let i=0;i<41;i++)box(31+i*10,20,1,230,'#b4976933')
+ for(let i=0;i<23;i++)box(25,21+i*10,430,1,'#b4976933')
+ label('CASCADE FREIGHT   /   WAYBILL 456',240,39,13,B)
+ label('12 CRATES  •  PORT ALDER     /     TAP TO CLOSE',240,53,8,B)
+ let ink='#403440',red='#b03930',pts=[[215,226,0],[215,183,1.25],[115,183,1.8],[115,139,2.65],[115,89,5.3],[340,89,6.6]]
+ line(215,183,348,183,ink,4);line(115,89,49,89,ink,4)
+ for(let i=1;i<pts.length;i++){
+ let [x,y,m]=pts[i-1],[u,w,n]=pts[i];line(x,y,u,w,red,5)
+ if(miles>=m&&miles<=n){let t=(miles-m)/(n-m);disk(x+t*(u-x),y+t*(w-y),6,B);disk(x+t*(u-x),y+t*(w-y),4,mint)}
+ }
+ for(let [s,x,y] of [['START',248,229],['LAKE RD',318,175],['MILL',65,80],['STAR GAS',75,142],['PORT ALDER',363,77],['1  LEFT • PINE PASS',163,171],['2  RIGHT • RIVER RD',178,78],['●  YOU',352,228]])label(s,x,y,9,ink)
+ label('Stay on the red route.',313,126,10,red);label('Avoid unmarked turnoffs.',313,140,9,ink)
+}
+function passing(center,bridge,city,spur,fork,gap){
+ if(bridge){
+ for(let side of [-1,1]){
+ for(let h=2;h<77;h++){
+ let x=center(h)+side*h*2.52
+ box(x-h*.08,110+h*.5,h*.17+1,2,'#b4604c')
+ box(x-h*.08,110+h*.85,h*.17+1,2,B)
+ }
+ for(let d=200-miles*1609%10;d>5;d-=10){
+ let h=500/d,x=center(h)+side*h*2.52
+ box(x,110+h*.45,max(1,h*.08),h*.55,B);box(x,110+h*.45,2,2,gold)
+ }}
+ }
+ if(spur){
+ let h=500/(spur*1609+4),x=center(h)+h*2.47,y=110+h
+ line(x,y,x,y-h*1.8,B,2);box(x-h*.47,y-h*1.8,h,.55*h,'#913c40')
+ label('?',x,y-h*1.36,max(6,h*.5),'#ffe791')
+ box(x+25,y-10,4,2,'#ff4242');box(x+35,y-10,4,2,'#ff4242')
+ }
+ if(fork&&gap<.15){
+ let h=500/(max(0,gap)*720+10),x=center(h),y=110+h
+ for(let side of [-1,1]){
+ let a=x+side*54
+ box(a-1,y-53,3,51,B);box(a-51,y-57,102,20,'#fff0c8');box(a-49,y-55,98,16,'#135454')
+ label(side<0?(stage?'◀ MILL':'◀ PINE PASS'):(stage?'RIVER RD ▶':'LAKE RD ▶'),a,y-44,10,turn===(side<0?'a':'d')?gold:'white')
+ }
+ box(x-36,y-9,72,8,B);for(let i=0;i<8;i++)line(x-35+i*9,y-3,x-30+i*9,y-8,gold,3)
+ }
+ if(traffic<225){
+ let h=500/traffic,x=center(h)-1.17*h,y=110+h,tall=car%3===2
+ c.save();c.translate(round(x),round(y));c.scale(h/24,h/24)
+ for(let s of [-1,1])box(s*10-3,-7,6,7,B)
+ box(-13,tall?-34:-15,26,tall?31:12,['#984654','#6685a1','#b97747'][car%3])
+ box(-10,tall?-30:-14,20,tall?14:6,B);box(-14,-10,28,8,'#55516a');box(-6,-8,12,4,B)
+ for(let s of [-1,1]){disk(10*s,-7,7,'#ffd88340');box(s*10-3,-9,6,4,'#fffad9')}
+ c.restore()
+ }
+ if(cross){
+ let h=min(58,15+500/max(7,(crossings[animal]-miles)*1609)),s=animal%2?-1:1
+ c.save();c.translate(center(h)+s*h*(cross-3)*1.02,110+h);c.scale(s*h/29,h/29)
+ for(let i=0;i<4;i++){let x=i<2?-8:7;line(x,-10,x+sin(cross*14+i*3)*6,0,'#63362d',2)}
+ box(-12,-19,23,10,'#c27645');box(-14,-20,4,5,gold);line(7,-14,13,-25,'#c27645',6);box(11,-28,10,6,'#de9350');box(16,-27,2,2,B);line(12,-27,8,-33,'#874530',3);c.restore()
+ }
+}
+function skyline(){
+ for(let i=0;i<32;i++){
+ let x=(i*17+540-floor(miles*100)%540+540)%540-30,h=12+floor(rand(i)*36)
+ box(x,111-h,17,h,'#302542');for(let j=0;j<h-5;j+=5)for(let k=2;k<16;k+=5)if(rand(i*78+j+k)>.44)box(x+k,114-h+j,2,2,gold)
+ }
+}
+function person(x,y){
+ box(x-21,y+30,42,52,'#286068');box(x-12,y+30,24,52,'#f1bd86');box(x-17,y,34,32,'#462435');box(x-12,y+8,24,23,'#de906b')
+ for(let i of [-6,6])box(x+i,y+14,2,3,B)
+ box(x-3,y+24,7,1,B);box(x-13,y+1,26,8,'#722f3a')
+}
+function locationView(){
+ box(0,0,480,270,'#865471');skyline();box(0,111,480,160,'#29223b')
+ if(scene==='diner'){
+ for(let x=0;x<480;x+=80){box(x,0,6,118,'#542c39');box(x+8,12,68,4,gold)}
+ box(0,105,480,55,'#8e3744');box(0,111,480,4,'#f68159')
+ for(let x of [70,410]){box(x,0,2,40,B);disk(x,42,15,'#ed724d');box(x-20,44,41,5,gold)}
+ person(240,42);box(0,119,480,32,'#da8857');box(0,120,480,4,gold)
+ for(let x of [114,333]){box(x,99,21,23,'#fff3c9');box(x+20,103,7,12,gold);box(x+1,99,19,3,B)}
+ label('★  STAR DINER  ★',240,23,14,gold)
+ }else{
+ box(22,59,103,64,'#ac4341');box(32,66,79,31,B);box(118,87,42,36,'#86343b');box(155,102,6,11,gold)
+ for(let x of [43,135]){disk(x,123,14,B);disk(x,123,6,'#9b7872')}
+ if(scene==='gas'){
+ box(190,32,280,101,'#704153');for(let x=200;x<455;x+=43)box(x,66,37,48,gold)
+ box(181,27,299,8,'#f86655');label('★  STAR GAS   /   DINER  ★',325,55,14,mint)
+ for(let x of [217,399]){box(x,81,39,62,'#ce4944');box(x,81,39,26,'#ffcd94');box(x+5,86,29,14,B);label('FULL',x+19,96,9,mint)}
+ }else if(scene==='ride'){person(280,62);box(311,121,42,22,'#954538');label('PORT ALDER →',373,63,12)}
+ else{for(let x=200;x<480;x+=72){box(x,53,70,80,'#394460');box(x+6,68,56,65,B);label('0'+floor(x/70),x+34,64,10,gold)}
+ label('PORT ALDER   /   FREIGHT TERMINAL',319,39,12,mint)}
+ }
+}
 function sound(){
  if(ac){ac.resume();return}
  ac=new AudioContext();engine=ac.createOscillator();let g=ac.createGain();g.gain.value=.045;engine.type='triangle';engine.connect(g).connect(ac.destination);engine.start()
@@ -39,21 +180,24 @@ function menu(title,body,...choices){
  choices.forEach(([t,fn],i)=>{let b=document.createElement('button');b.textContent=(i+1)+'   '+t;b.onclick=()=>choose(i);panel.append(b)})
 }
 function choose(i){let fn=actions[i];if(fn){actions=[];panel.innerHTML='';keys={};fn()}}
-function road(){stage++;v=15}
-function diner(){
+function road(){scene="";stage++;v=15}
+function diner(){scene="diner";
  let back=()=>menu('MAY • STAR DINER','“Top you off with coffee?”',['Ask another question',diner],['Back to the truck',road])
  function reply(t){menu('MAY • STAR DINER',t,['Set down your cup',back])}
  menu('MAY • STAR DINER','“You drive nights? Sheriff’s asking around. Somebody robbed the mill payroll truck last Friday.”',
  ['Did you see the driver?',()=>reply('“Sure. Came in for pie at four. Still had both hands cuffed together. I cut his pie for him.”')],
  ['Which way did they go?',()=>reply('“Folks say Pine Pass. Funny thing, though. The plow only came through Saturday.”')],['Pay and leave',road])
 }
-function encounter(){
+function encounter(){scene=stage===1?"gas":stage===2?"ride":"port";call=null;cb.innerHTML="";
  v=0
  if(stage===1)menu('STAR GAS • OPEN 24 H','The pump clicks off. Tank full. There’s a light on in the diner.',["Go inside",diner],['Keep driving',road])
  if(stage===2)menu('MILE 4 • A WOMAN WITH A DUFFEL','“Port Alder? My shift starts at six. I can chip in for diesel.”',[ 'Give her a ride',()=>{rider=true;road()}],['Sorry, company rules',road])
- if(stage===4)menu('PORT ALDER • DELIVERY SIGNED','12 crates of radio parts delivered via '+route+'. '+(rider?'Your passenger clocks in just in time.':'The docks are quiet.'),['Drive again',()=>location.reload()])
+ if(stage===4)menu('PORT ALDER • DELIVERY SIGNED','12 crates of radio parts delivered via '+route+'. Incidents: '+misses+'. '+(rider?'Your passenger clocks in just in time.':'The docks are quiet.'),['Drive again',()=>location.reload()])
 }
 function press(k){
+ if(k==='q'&&!actions.length){mapOpen=!mapOpen;keys={};cb.hidden=mapOpen;return}
+ if(mapOpen)return
+ if(call&&(k==='1'||k==='2'))return respond(+k-1)
  sound();started=true
  if(k==='r')station=(station+1)%3
  if(k==='m'){muted=!muted;document.querySelector('[data-k=m]').textContent=muted?'M ON':'M MUTE'}
@@ -69,23 +213,23 @@ for(let b of document.querySelectorAll('nav button')){
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.dataset.k)}
  b.onlostpointercapture=()=>keys[b.dataset.k]=false
 }
-screen1.onpointerdown=e=>{screen1.setPointerCapture(e.pointerId);press(e.offsetY/screen1.clientHeight>.75&&e.offsetX/screen1.clientWidth>.58?'r':'w')}
+screen1.onpointerdown=e=>{screen1.setPointerCapture(e.pointerId);press(mapOpen?"q":e.offsetY/screen1.clientHeight>.75&&e.offsetX/screen1.clientWidth>.58?'r':'w')}
 screen1.onpointerup=screen1.onpointercancel=()=>keys.w=false
-function drive(dt){
+function drive(dt){if(mapOpen){msg.textContent="";return}
  let gap=stops[stage]-miles,fork=stage===0||stage===3,bend=sin(miles*9+((stage===4?route.endsWith('River'):route.startsWith('Lake'))?2:0)),sharp=abs(bend)>.92
  if(!paused&&!actions.length){
  steer+=(Number(!!keys.d)-Number(!!keys.a)-steer)*min(1,dt*7)
  v=max(0,min(75,v+dt*(keys.s?-24:keys.w?11:0)))
  lane=max(-1.25,min(1.25,lane+dt*(steer*1.35-bend*(sharp?.17:.018)*v/60)*min(1,v/8)))
  if(sharp&&v>52)lane=max(-1.25,min(1.25,lane-bend*dt*(v-52)*.009));if(abs(lane)>1&&v>24)v=max(24,v-30*dt)
- let dx=v*dt/3600;miles+=dx;fuel=max(0,fuel-dx*14)
- if(fork&&gap<=0){route+=(stage?' / ':'')+(stage?(lane<0?'Mill':'River'):(lane<0?'Pine Pass':'Lake Road'));stage++;lane=.4}
+ updateWorld(dt,gap,fork);let dx=v*dt/3600;miles+=dx;fuel=max(0,fuel-dx*14)
+ if(fork&&(gap<=0||gap<.003&&turn))junction()
  else if(!fork&&gap<.08&&(!v||gap<=0&&stage!==2)){if(stage===1)fuel=100;encounter()}
  else if(stage===2&&gap<-.02)stage++
  }
- msg.textContent=actions.length?'':paused?'PAUSED   •   P to resume':!started?'W / ↑   Hold to start engine & radio':gap<.23?fork?(stage?'◀ Mill   /   River ▶':'◀ Pine Pass   /   Lake Road ▶')+'   •   Steer '+(lane<0?'LEFT':'RIGHT'):names[stage]+'   •   '+(gap<.065?'Brake to stop':round(gap*5280)+' ft • Slow down') :!v?'Hold W to drive':abs(lane)>1?'Gravel shoulder • Steer '+(lane<0?'right':'left'):sharp&&v>52?'Bend '+(bend>0?'right':'left')+' • 45 MPH':''
+ msg.textContent=actions.length?'':paused?'PAUSED • P to resume':!started?'W / ↑ Start engine   •   Q Route map':cross?'DEER • BRAKE NOW [S]':fork&&gap<.15?'Q Map  •  A Left / D Right  •  '+(turn?(turn==='a'?'LEFT':'RIGHT')+(v?'':' • W to go'):'Choose turn'):ttl>0?notice:gap<.23?fork?'Junction ahead • Check MAP [Q]':names[stage]+' • '+(gap<.08?'Brake to stop':round(gap*5280)+' ft • Slow down'):!v?'Hold W to drive':lane<0?'Oncoming lane • Keep right':lane>1?'Gravel shoulder • Steer left':sharp&&v>52?'Bend '+(bend>0?'right':'left')+' • 45 MPH':''
 }
-function paint(){
+function paint(){if(mapOpen)return atlas();if(scene)return locationView()
  let dawn=min(1,miles/5),z=miles*1609,gap=stops[stage]-miles,fork=stage===0||stage===3,bend=sin(miles*9+((stage===4?route.endsWith('River'):route.startsWith('Lake'))?2:0))
  function sky(colors){let g=c.createLinearGradient(0,0,0,111);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));box(0,0,480,112,g)}
  sky(['#090e31','#272352','#684378','#ee786e'])
@@ -98,18 +242,29 @@ function paint(){
  box(x,110-max(0,h),1,max(0,h)+2,['#74426b','#422f59','#241e40'][j])}
  for(let i=0;i<85;i++)box(rand(i)*480,105+rand(i+2)*5,2,1,i%3?gold:'#ff7870')
  box(0,111,480,80,(stage===4?route.endsWith('River'):route.startsWith('Lake'))?'#394f68':'#251d34')
+ let bridge=miles>1.82&&miles<2.08||miles>5.38&&miles<5.64,city=miles>2.25&&miles<2.65||miles>6.12,spur=spurs.map(m=>m-miles).find(g=>g>0&&g<.105),junctionView=fork&&gap<.15
+ if(city)skyline()
+ if(bridge){box(0,111,480,80,'#364c6a');for(let i=0;i<70;i++)box(rand(i)*480,111+rand(i+8)*70,10,1,'#da9a85')}
+ if(junctionView)bend=0
  const center=h=>240-lane*h*2.35+bend*36*(1-h/80)**2
  for(let h=1;h<=80;h++){
  let y=110+h,d=500/h,x=center(h),w=h*2.35
  if((z+d)%5<2)box(0,y,480,1,'#23192988')
- for(let k of fork&&gap<.18?[-1,1]:[0]){
- let u=x+k*max(0,1-gap*1609/d)*92
+ if(junctionView&&d>gap*720+10)continue
+ if(junctionView&&d>gap*720+4){
+ box(0,y,480,1,'#38354b')
+ if(abs(d-gap*720-7)<max(.18,d/h*.5))for(let i=0;i<480;i+=24)box(i,y,12,1,gold)
+ continue}
+ if(spur&&abs(d-spur*1609-4)<2.5)box(x,y,480,1,'#725151')
+ {
+ let u=x
  box(u-w*1.14,y,w*2.28,1,'#614152')
  box(u-w,y,w*2,1,(z+d)%6<3?'#333048':'#363149')
  for(let t of [-1,1]){box(u+t*w*.95,y,max(1,h*.053),1,'#d7ad99');if((z+d)%9<5)box(u+t*w*.026,y,max(1,h*.032),1,'#ffb552')}
  }
  let light=c.createLinearGradient(110,0,370,0);['#ffba6400','#ffcf8544','#ffcb8122','#ffcf8544','#ffba6400'].forEach((f,i)=>light.addColorStop(i/4,f));if(h>9)box(110,y,260,1,light)
  }
+ if(!junctionView&&!bridge&&!spur&&!city){
  let last
  for(let i=floor(z/5)+62;i>=floor(z/5)+1;i--){
  let d=i*5-z;if(d<6)continue
@@ -129,6 +284,8 @@ function paint(){
  last=[x,top,h]
  }
  }}
+ }
+ passing(center,bridge,city,spur,fork,gap)
  if(gap<.23&&!fork){
  let h=min(31,500/max(14,gap*360)),x=center(h)+3*h,y=110+h
  if(stage===2){
