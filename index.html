@@ -2,7 +2,7 @@
 <title>Night Haul • Cascade Freight</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090914;color:#ffdea4;font:bold clamp(11px,1.3vw,19px) monospace;display:grid;place-items:center;min-height:100dvh}main{width:min(100vw,158dvh);position:relative}canvas{display:block;width:100%;image-rendering:pixelated}nav{display:flex;gap:3px;padding:4px}button{background:#242036;color:#f6cb98;border:0;border-bottom:3px solid #493345;padding:.7em .4em;font:inherit;cursor:pointer;flex:1}button:hover,button:active{background:#67354b;color:white}#panel{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:#121022f5;padding:2%;border:2px solid #c57d63;width:min(90%,38em);line-height:1.5}#panel:empty{display:none}#panel button{display:block;width:100%;margin-top:5px;text-align:left;color:#88e8cd}b{color:#ff9971;letter-spacing:.15em}#hint{position:absolute;top:8%;width:100%;text-align:center;pointer-events:none}span{background:#100f21e8;padding:.5em 1em}span:empty{display:none}
-#cb{position:absolute;bottom:15%;left:5%;width:90%;background:#100d20f5;color:#ffdfaa;padding:1%;font-size:clamp(10px,1.3vw,18px)}#cb:empty{display:none}#cb button{margin:4px;color:#90ffde}#panel{top:auto;bottom:10%;transform:translateX(-50%);width:94%;padding:1%;font-size:clamp(10px,1.28vw,18px)}#panel button{display:inline-block;width:auto;margin-right:4px;padding:.45em}nav button{min-width:0;padding:.6em 0;font-size:clamp(9px,1.25vw,17px)}
+#cb{position:absolute;bottom:15%;left:5%;width:90%;background:#100d20f5;color:#ffdfaa;padding:1%;font-size:clamp(10px,1.3vw,18px)}#cb:empty{display:none}#cb button{margin:4px;color:#90ffde}#panel{top:auto;bottom:10%;transform:translateX(-50%);width:94%;padding:1%;font-size:clamp(10px,1.28vw,18px)}#panel button{display:inline-block;width:auto;margin-right:4px;padding:.45em}nav button{min-width:0;padding:.6em 0;font-size:clamp(9px,1.25vw,17px)}button{background:linear-gradient(#32283c,#1b192e);border-top:1px solid #675066}#panel,#cb{border:1px solid #ecae79;box-shadow:0 3px 0 #090919, inset 0 0 0 3px #312235}#panel:empty,#cb:empty{border:0;box-shadow:none}
 </style>
 <main><canvas id="screen1" width="480" height="270"></canvas><div id="hint"><span id="msg"></span></div><div id="panel"></div>
 <div id="cb"></div><nav><button data-k="q">Q MAP</button><button data-k="a">◀ A</button><button data-k="d">D ▶</button><button data-k="s">S BRAKE</button><button data-k="w">W GAS</button><button data-k="r">R RADIO</button><button data-k="m">M MUTE</button><button data-k="p">P II</button></nav></main>
@@ -13,6 +13,181 @@ function line(x,y,u,v,f,w=1){let n=max(abs(x-u),abs(y-v),1);for(let i=0;i<=n;i++
 function disk(x,y,r,f){for(let j=-r;j<=r;j++){let w=round(Math.sqrt(r*r-j*j));box(x-w,y+j,2*w+1,1,f)}}
 function label(t,x,y,size=8,f=gold){c.fillStyle=f;c.font='bold '+size+'px monospace';c.textAlign='center';c.fillText(t,round(x),round(y))}
 const rand=i=>abs(sin(i*234.12)*12345)%1
+ function glow(x,y,r,color){
+ let g=c.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00')
+ box(x-r,y-r,r*2,r*2,g)
+}
+function fade(x,y,w,h,a,b){
+ let g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,a);g.addColorStop(1,b);box(x,y,w,h,g)
+}
+function trim(x,y,w,h,a,b){
+ box(x,y,w,h,B);box(x+1,y+1,w-2,h-2,a);box(x+2,y+2,w-4,h-4,b)
+}
+function pine(x,y,s,i){
+ if(s<3)return
+ let shade=i%2?'#10152a':'#17172e'
+ box(x-s*.02,y-s*.83,max(1,s*.04),s*.83,B)
+ for(let a=0;a<s*.94;a++){
+ let t=a/s,k=floor(t*9),p=t*9-k,w=(.022+t*.20)*s*(.55+p*.5+rand(i*7+floor(t*70))*.21)
+ box(x-w,y-s+a,w*2+1,1,shade)
+ if(s>13&&p<.72)box(x-w,y-s+a,max(1,w*rand(k+i)*.85),1,k%2?'#29233f':'#342741')
+ if(s>35&&p>.63)box(x+w*.33,y-s+a,w*.67,1,'#0e1225')
+ }
+}
+function peaks(z,dawn){
+ for(let x=0;x<480;x++){
+ let a=x+z*.003,r=abs(a%145-72),h=46-r*.6+3*sin(a*.25)+2*sin(a*.63)+rand(floor(a))*2
+ let y=110-h
+ box(x,y,1,h,'#624367')
+ if(h>32)box(x,y,1,(h-31)*(.4+rand(floor(a/3))*.7),dawn>.6?'#ffc295':'#d18b94')
+ if(a%145>72)box(x,y+1,1,h,'#3f345c88')
+ }
+ fade(0,83,480,28,'#ffb18b00','#ff8a7866')
+}
+function roadDetail(z,center,bridge,city){
+ for(let i=0;i<200;i++){
+ let h=500/(6+(rand(i)*100-z%100+100)%100),x=center(h)+(rand(i+313)-.5)*h*4.3
+ box(x,110+h,max(1,h*.048),1,i%3?'#13122936':'#ffe6c227')
+ }
+ if(bridge||city)for(let i=9;i>=0;i--){
+ let d=15+i*15-z%15;if(d<6)continue
+ let h=500/d,y=110+h
+ for(let side of [-1,1]){
+ let x=center(h)+side*h*2.9
+ if(city){
+ let w=h*1.9,H=h*(1.4+rand(i+floor(z/15))*2),u=side<0?x-w:x
+ box(u,y-H,w,H,(i+floor(z/15))%2?'#35233e':'#422c47')
+ box(u,y-H,w,2,'#a35860')
+ for(let j=0;j<4;j++)for(let k=0;k<4;k++)box(u+w*(.1+j*.22),y-H*(.2+.22*k),w*.12,H*.1,rand(i+floor(z/15)+j*k)>.48?'#fabe7d':'#191a33')
+ }
+ if((i+floor(z/15))%2===0&&bridge){
+ line(x,y,x,y-3*h,'#652e40',max(1,h*.18))
+ line(x,y-3*h,center(h),y-3*h,'#773c4c',max(1,h*.15))
+ line(x,y-2*h,x-side*h,y-3*h,'#bb6656',max(1,h*.09))
+ }
+ line(x,y,x,y-1.6*h,B,max(1,h*.04));line(x,y-1.6*h,x-side*h*.5,y-1.8*h,B)
+ glow(x-side*h*.5,y-1.8*h,h*.55,'#ffbd5988');box(x-side*h*.5,y-1.8*h,3,2,'#fff4c2')
+ }}
+}
+function cabLight(){
+ for(let i of [0,1]){
+ for(let y=13;y<182;y++){
+ let x=i?470-y*.16:10+y*.18
+ box(x-(i?0:4),y,4,1,'#332338');box(x,y,1,1,'#956051')
+ }
+ }
+ for(let x of [18,342]){
+ let y=x===18?80:12
+ line(x,y+11,x+10,y,'#ffffff27',2);line(x+5,y+11,x+15,y,'#ffffff1c')
+ }
+ fade(0,151,480,31,'#15132600','#1a112b66')
+ box(0,183,480,1,'#fd996b')
+ for(let x of [16,285,371])for(let i=0;i<9;i++)box(x+i*7,187,5,4,'#140f21')
+ for(let x of [7,273,300,432])for(let y of [204,255]){disk(x,y,2,'#846054');box(x-1,y,3,1,B)}
+ for(let j=0;j<8;j++){box(6,212+j*6,33,5,B);box(7,213+j*6,31,1,'#ad6b58')}
+ for(let x of [136,207]){
+ glow(x,235,26,'#ff8b2828')
+ for(let i=0;i<=4;i++){
+ let a=2.5+i*1.11;label(i*(x===136?20:1),x+cos(a)*17,239+sin(a)*17,6,'#ffd397')
+ }}
+ for(let i=0;i<6;i++)label(i+1,321+i*19,242,6,'#ffdeb4')
+ glow(367,221,49,'#39fbbc19')
+ box(300,204,137,1,'#b57663');box(302,260,134,2,'#2d1724')
+ for(let x of [310,427])for(let i=0;i<12;i++)box(x+cos(i*.524)*8,221+sin(i*.524)*8,1,1,'#caa08d')
+ box(446,226,4,38,'#fff2cb42');box(471,226,4,38,'#32133366');box(443,222,34,2,'#ad6855')
+ for(let j=0;j<2;j++)for(let i=0;i<19;i++)box(453+j*11+sin(i*.35+time*2+j)*2,220-i,2,1,'#ffebd323')
+ fade(0,259,480,11,'#09081500','#09081599')
+}
+function portrait(x,y,ride){
+ c.save();c.translate(x,y)
+ let hair=ride?'#452332':'#772f36',coat=ride?'#ad4736':'#2f7776'
+ disk(0,16,19,hair);box(-19,16,38,25,hair)
+ box(-7,28,14,17,'#bd6551');box(-13,6,26,21,'#efaa75');box(-10,22,20,10,'#ec9e6d')
+ box(6,9,7,18,'#cf795a');box(1,17,3,6,'#c16b51')
+ for(let s of [-1,1]){
+ box(s*7-3,13,6,2,hair);box(s*7-2,17,5,2,'#ffe1b2');box(s*7,16,2,3,B)
+ box(s*8-2,21,5,2,'#df805d');box(s*15,23,2,5,gold)
+ line(s*19,46,s*24,79,coat,12);line(s*15,45,s*19,76,'#201934',3)
+ }
+ box(-5,25,10,2,'#a63544');box(-3,27,6,1,'#ffca91')
+ for(let i=-14;i<15;i++)box(i,2,1,5+sin(i*.35)*3,hair)
+ box(-18,40,36,41,coat)
+ for(let i=0;i<10;i++)box(-11+i,40+i,22-i*2,1,'#ffdeaa')
+ if(ride){box(-17,-2,34,7,'#c15e43');box(-20,3,40,5,'#ed8758');box(-18,54,36,4,'#d7894f')}
+ else{box(-14,50,28,30,'#f1ba84');box(4,51,13,7,'#fff1c8');label('MAY',10,57,6,B)}
+ c.restore()
+}
+function stopsArt(){
+ fade(0,148,480,122,'#26193244','#0b0918')
+ for(let i=0;i<200;i++)box(rand(i)*480,150+rand(i+16)*120,rand(i+12)*12,1,'#e1a07419')
+ if(scene==='diner'){
+ for(let x=0;x<480;x+=80){
+ box(x+3,23,77,2,'#483049');box(x+39,19,3,86,'#46283c')
+ for(let i=0;i<6;i++)box(x+5,28+i*5,74,2,'#54273f88')
+ line(x+10,81,x+34,55,'#ffecbe22',3)
+ }
+ for(let x of [70,410]){
+ glow(x,50,59,'#ffad4c99')
+ for(let i=0;i<6;i++)box(x-15+i*5,101,4,16,'#942e44')
+ }
+ trim(175,4,130,27,'#ed7967','#3a192f');label('★ STAR DINER ★',240,22,14,'#ffdf95');glow(240,15,68,'#ff4a502b')
+ portrait(240,42,false)
+ for(let x of [19,420]){
+ trim(x,77,38,43,'#c67556','#213044')
+ for(let j=0;j<5;j++)box(x+6,84+j*6,20+rand(j)*8,2,'#ad957d')
+ }
+ for(let x of [155,301]){
+ box(x,104,10,19,'#cf443a');box(x+2,97,6,8,'#e8c89f');box(x,110,10,7,'#ffbf81')
+ box(x+12,113,8,10,'#ddd0ae');box(x+12,111,8,3,B)
+ }
+ for(let x of [114,333]){
+ box(x-6,122,35,3,'#ffdfab');box(x+1,101,3,17,'#fff3d4')
+ for(let i=0;i<21;i++)box(x+10+sin(i*.28+time*2)*2,97-i,2,1,'#ffefd555')
+ }
+ box(0,133,480,6,'#6a3740');box(0,135,480,2,'#ecae7a')
+ for(let j=0;j<7;j++)for(let i=0;i<20;i++)if((i+j)%2)box(i*26,151+j*18,26,18,'#b17f6933')
+ }else{
+ box(7,139,166,5,'#140f21')
+ box(23,60,101,3,'#ff9b66');box(28,66,4,52,'#743343');box(70,65,4,34,'#994444')
+ for(let i=0;i<8;i++){box(118+i*4,91,2,22,'#412236');box(118+i*4,91,1,22,'#d58b69')}
+ for(let x of [43,135]){disk(x,123,4,'#35253b');for(let i=0;i<6;i++)box(x+cos(i*1.05)*7,123+sin(i*1.05)*7,2,2,'#f3cba6')}
+ box(20,99,93,3,gold);box(89,105,14,3,B);box(147,114,20,6,'#b29b8c');glow(162,107,30,'#ffd86988')
+ line(48,67,34,91,'#b6aed333',5);line(55,67,41,91,'#b6aed322',2)
+ for(let i=0;i<5;i++)box(37+i*18,55,7,4,gold)
+ if(scene==='gas'){
+ for(let x=200;x<455;x+=43){box(x,73,37,2,'#8e483d');box(x+17,66,2,48,'#71394a');glow(x+15,83,31,'#ffab5444')}
+ for(let x of [217,399]){
+ box(x,108,39,2,'#762536');label('★',x+20,127,13,'#fff5b0')
+ box(x-5,141,49,4,B);line(x+40,95,x+48,120,B,3);line(x+48,120,x+43,131,B,3);line(x+43,131,x+37,119,B,3)
+ glow(x+21,31,53,'#ff604c99')
+ }
+ trim(282,81,62,20,'#ff755f','#301630');label('• OPEN •',313,95,11,mint)
+ }else if(scene==='ride'){
+ for(let i=8;i<19;i++)pine(i*25,110,36+rand(i)*60,i)
+ box(369,68,4,57,B);trim(317,46,116,24,'#ffe7b0','#174245');label('PORT ALDER →',375,62,11,'#ffedbd')
+ portrait(280,62,true);trim(310,121,45,22,'#b46749','#733449');box(322,122,4,20,gold);box(342,122,4,20,gold)
+ }else{
+ for(let x=200;x<480;x+=72){
+ for(let j=0;j<9;j++)box(x+6,68+j*4,56,2,'#514259')
+ box(x+24,53,21,2,gold);glow(x+34,58,28,'#ffb74755')
+ for(let j=0;j<5;j++)box(x+6+j*11,129,6,4,gold)
+ }
+ for(let x of [209,238,394]){trim(x,112,29,30,'#ad7356','#674239');line(x+2,114,x+26,140,'#d29062',3)}
+ }
+ }}
+function paper(){
+ for(let i=0;i<600;i++)box(26+rand(i)*425,20+rand(i+44)*229,2,1,'#6a371617')
+ for(let x of [165,310]){box(x,20,2,230,'#82501a26');box(x+2,20,1,230,'#fff6ca80')}
+ for(let i=0;i<420;i++)box(29+i,196+9*sin(i*.04)+7*sin(i*.012),2,3,'#558e9866')
+ for(let i=0;i<23;i++){
+ let x=40+rand(i)*52,y=158+rand(i+5)*65
+ for(let j=0;j<6;j++)box(x-j*.55,y+j,j+1,1,'#5d7358aa')
+ }
+ disk(410,163,13,'#b4996988');disk(410,163,12,'#e7cf9f');label('N',410,146,8,B)
+ for(let i=0;i<12;i++){box(410-i*.32,152+i,i*.63+1,1,'#973d33');box(410-i*.32,175-i,i*.63+1,1,B)}
+}
+
 let miles=0,v=0,lane=.45,fuel=60,stage=0,route='',rider=false,steer=0,keys={},station=0,muted=false,started=false,paused=false,actions=[],time=0
 const stops=[1.25,2.65,4,5.3,6.6],names=['Pine Pass / Lake Road','Star Gas & Diner','Hitchhiker','Mill / River','Port Alder depot'],stations=['88.7  VELVET','96.3  SPURS','104.1  DRIFT']
 let ac,engine,beat=0,next=0
@@ -70,6 +245,7 @@ function atlas(){
  for(let i=0;i<41;i++)box(31+i*10,20,1,230,'#b4976933')
  for(let i=0;i<23;i++)box(25,21+i*10,430,1,'#b4976933')
  label('CASCADE FREIGHT   /   WAYBILL 456',240,39,13,B)
+ paper()
  label('12 CRATES  •  PORT ALDER     /     TAP TO CLOSE',240,53,8,B)
  let ink='#403440',red='#b03930',pts=[[215,226,0],[215,183,1.25],[115,183,1.8],[115,139,2.65],[115,89,5.3],[340,89,6.6]]
  line(215,183,348,183,ink,4);line(115,89,49,89,ink,4)
@@ -113,7 +289,9 @@ function passing(center,bridge,city,spur,fork,gap){
  c.save();c.translate(round(x),round(y));c.scale(h/24,h/24)
  for(let s of [-1,1])box(s*10-3,-7,6,7,B)
  box(-13,tall?-34:-15,26,tall?31:12,['#984654','#6685a1','#b97747'][car%3])
+ box(-9,tall?-29:-14,18,tall?11:5,'#33405a');box(-1,tall?-30:-15,2,tall?13:7,B);box(-13,-3,26,1,'#bda48b');for(let j=-5;j<6;j+=2)box(j,-8,1,4,'#a29796');if(tall)for(let j=-10;j<=10;j+=5)box(j,-34,2,2,gold)
  box(-10,tall?-30:-14,20,tall?14:6,B);box(-14,-10,28,8,'#55516a');box(-6,-8,12,4,B)
+ for(let side of [-1,1])glow(10*side,-7,15,'#ffce6588')
  for(let s of [-1,1]){disk(10*s,-7,7,'#ffd88340');box(s*10-3,-9,6,4,'#fffad9')}
  c.restore()
  }
@@ -121,7 +299,7 @@ function passing(center,bridge,city,spur,fork,gap){
  let h=min(58,15+500/max(7,(crossings[animal]-miles)*1609)),s=animal%2?-1:1
  c.save();c.translate(center(h)+s*h*(cross-3)*1.02,110+h);c.scale(s*h/29,h/29)
  for(let i=0;i<4;i++){let x=i<2?-8:7;line(x,-10,x+sin(cross*14+i*3)*6,0,'#63362d',2)}
- box(-12,-19,23,10,'#c27645');box(-14,-20,4,5,gold);line(7,-14,13,-25,'#c27645',6);box(11,-28,10,6,'#de9350');box(16,-27,2,2,B);line(12,-27,8,-33,'#874530',3);c.restore()
+ box(-12,-19,23,10,'#c27645');box(-14,-20,4,5,gold);line(7,-14,13,-25,'#c27645',6);box(11,-28,10,6,'#de9350');box(16,-27,2,2,B);line(12,-27,8,-33,'#874530',3);box(-10,-12,16,3,'#f3bc75');box(19,-26,3,2,B);for(let i=0;i<5;i++)box(-8+i*3,-17+i%2,1,1,gold);c.restore()
  }
 }
 function skyline(){
@@ -229,14 +407,16 @@ function drive(dt){if(mapOpen){msg.textContent="";return}
  }
  msg.textContent=actions.length?'':paused?'PAUSED • P to resume':!started?'W / ↑ Start engine   •   Q Route map':cross?'DEER • BRAKE NOW [S]':fork&&gap<.15?'Q Map  •  A Left / D Right  •  '+(turn?(turn==='a'?'LEFT':'RIGHT')+(v?'':' • W to go'):'Choose turn'):ttl>0?notice:gap<.23?fork?'Junction ahead • Check MAP [Q]':names[stage]+' • '+(gap<.08?'Brake to stop':round(gap*5280)+' ft • Slow down'):!v?'Hold W to drive':lane<0?'Oncoming lane • Keep right':lane>1?'Gravel shoulder • Steer left':sharp&&v>52?'Bend '+(bend>0?'right':'left')+' • 45 MPH':''
 }
-function paint(){if(mapOpen)return atlas();if(scene)return locationView()
+function paint(){if(mapOpen)return atlas();if(scene){locationView();stopsArt();return}
  let dawn=min(1,miles/5),z=miles*1609,gap=stops[stage]-miles,fork=stage===0||stage===3,bend=sin(miles*9+((stage===4?route.endsWith('River'):route.startsWith('Lake'))?2:0))
  function sky(colors){let g=c.createLinearGradient(0,0,0,111);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));box(0,0,480,112,g)}
  sky(['#090e31','#272352','#684378','#ee786e'])
  c.globalAlpha=dawn;sky(['#424286','#aa6393','#ff936c','#ffe19a']);c.globalAlpha=1
  for(let i=1;i<170;i++){let x=rand(i)*480,y=rand(i+77)*83;c.globalAlpha=(1-dawn)*(.6+.3*sin(time+i));box(x,y,1,1,'white');if(i%21===0){box(x-1,y,3,1,gold);box(x,y-1,1,3,gold)}}c.globalAlpha=1
+ glow(302,51+round(dawn*41),46,'#ffbb6c66')
  disk(302,51+round(dawn*41),12,'#ffb99022');disk(302,51+round(dawn*41),9,'#ffedbc')
  for(let i=0;i<34;i++){let x=(rand(i)*540+z*.003)%540-50,y=61+rand(77+i)*36;box(x,y,rand(i+3)*47,2,'#ff92a045');box(x+6,y-2,rand(i+6)*21,2,'#ff92a045')}
+ peaks(z,dawn)
  for(let j=0;j<3;j++)for(let x=0;x<480;x++){
  let a=x+j*89+z*.003,h=9+8*sin(a*.045)+3*sin(a*.14)+rand(floor(a))*3+abs(x-240)*.085-j*5
  box(x,110-max(0,h),1,max(0,h)+2,['#74426b','#422f59','#241e40'][j])}
@@ -264,6 +444,7 @@ function paint(){if(mapOpen)return atlas();if(scene)return locationView()
  }
  let light=c.createLinearGradient(110,0,370,0);['#ffba6400','#ffcf8544','#ffcb8122','#ffcf8544','#ffba6400'].forEach((f,i)=>light.addColorStop(i/4,f));if(h>9)box(110,y,260,1,light)
  }
+ if(!junctionView)roadDetail(z,center,bridge,city)
  if(!junctionView&&!bridge&&!spur&&!city){
  let last
  for(let i=floor(z/5)+62;i>=floor(z/5)+1;i--){
@@ -272,8 +453,8 @@ function paint(){if(mapOpen)return atlas();if(scene)return locationView()
  for(let side of [-1,1]){
  let x=center(h)+side*h*(4+rand(i+side)*5),size=h*(1.3+rand(i)*3)
  if(x>-80&&x<560&&!(side===1&&(stage===4?route.endsWith('River'):route.startsWith('Lake')))){
- box(x-size*.03,y-size,size*.06,size,B)
- for(let t=0;t<4;t++)for(let a=0;a<size*.38;a+=1){let w=a*.44+rand(i+floor(a))*size*.025;box(x-w,y-size+t*size*.18+a,w*2+1,1,t%2?'#15132a':'#1b1732')}
+ pine(x,y,size,i)
+
  }
  x=center(h)+side*h*2.65
  if(i%3===0){box(x,y-h*.39,max(1,h*.063),h*.39,B);box(x,y-h*.38,max(1,h*.065),max(1,h*.09),gold)}
@@ -317,6 +498,7 @@ function paint(){if(mapOpen)return atlas();if(scene)return locationView()
  gauge(80,18,fuel/100,'FUEL');gauge(136,29,v/80,'MPH');gauge(207,26,v/92,'RPM');gauge(263,16,.47,'OIL')
  c.save();c.translate(170,268);c.rotate(steer*.42)
  for(let i=0;i<360;i++){let a=i*.01745;disk(round(89*cos(a)),round(82*sin(a)),7,B)}
+ for(let i=-85;i<86;i+=4)box(i,-Math.sqrt(1-(i/89)**2)*82+2,2,1,'#895650')
  for(let i=-85;i<86;i++)box(i,-Math.sqrt(1-(i/89)**2)*82-6,2,2,'#654052')
  line(-83,-12,83,-12,B,12);box(-32,-26,64,32,'#332335');box(-29,-23,58,21,B);label('◆ WESTERN ◆',0,-10,7,'#db9470');c.restore()
  box(300,204,137,56,B);box(317,210,103,23,'#123131');label(stations[station],368,221,11,mint)
@@ -325,6 +507,7 @@ function paint(){if(mapOpen)return atlas();if(scene)return locationView()
  for(let i=0;i<6;i++)box(313+i*19,237,16,6,i===station?'#d97146':'#514055')
  label((6.6-miles).toFixed(2)+' MI  •  PORT ALDER',368,255,9)
  box(446,224,29,41,'#b4674a');box(444,221,33,6,'#ffe0ae');box(446,237,29,18,'#8e3841');label('JOE',460,249,10)
+ cabLight()
  label('N I G H T   H A U L    /    1 9 8 6',108,9,8)
  label(round(v)+' MPH',449,9,9,gold);label(rider?'PASSENGER • ON BOARD':'CARGO • RADIO PARTS',272,9,8,mint)
 }
