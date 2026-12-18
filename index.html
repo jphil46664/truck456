@@ -1,0 +1,177 @@
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Haul • Cascade Freight</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090914;color:#ffdea4;font:bold clamp(11px,1.3vw,19px) monospace;display:grid;place-items:center;min-height:100dvh}main{width:min(100vw,158dvh);position:relative}canvas{display:block;width:100%;image-rendering:pixelated}nav{display:flex;gap:3px;padding:4px}button{background:#242036;color:#f6cb98;border:0;border-bottom:3px solid #493345;padding:.7em .4em;font:inherit;cursor:pointer;flex:1}button:hover,button:active{background:#67354b;color:white}#panel{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);background:#121022f5;padding:2%;border:2px solid #c57d63;width:min(90%,38em);line-height:1.5}#panel:empty{display:none}#panel button{display:block;width:100%;margin-top:5px;text-align:left;color:#88e8cd}b{color:#ff9971;letter-spacing:.15em}#hint{position:absolute;top:8%;width:100%;text-align:center;pointer-events:none}span{background:#100f21e8;padding:.5em 1em}span:empty{display:none}
+</style>
+<main><canvas id="screen1" width="480" height="270"></canvas><div id="hint"><span id="msg"></span></div><div id="panel"></div>
+<nav><button data-k="a">◀ A</button><button data-k="d">D ▶</button><button data-k="s">S BRAKE</button><button data-k="w">W GAS</button><button data-k="r">R RADIO</button><button data-k="m">M MUTE</button><button data-k="p">P II</button></nav></main>
+<script>
+const c=screen1.getContext('2d'),{sin,cos,abs,round,floor,min,max}=Math,B='#0d0b19',gold='#ffd08a',mint='#84fbd0'
+function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(round(x),round(y),round(w),round(h))}
+function line(x,y,u,v,f,w=1){let n=max(abs(x-u),abs(y-v),1);for(let i=0;i<=n;i++)box(x+(u-x)*i/n-w/2,y+(v-y)*i/n-w/2,w,w,f)}
+function disk(x,y,r,f){for(let j=-r;j<=r;j++){let w=round(Math.sqrt(r*r-j*j));box(x-w,y+j,2*w+1,1,f)}}
+function label(t,x,y,size=8,f=gold){c.fillStyle=f;c.font='bold '+size+'px monospace';c.textAlign='center';c.fillText(t,round(x),round(y))}
+const rand=i=>abs(sin(i*234.12)*12345)%1
+let miles=0,v=0,lane=.45,fuel=60,stage=0,route='',rider=false,steer=0,keys={},station=0,muted=false,started=false,paused=false,actions=[],time=0
+const stops=[1.25,2.65,4,5.3,6.6],names=['Pine Pass / Lake Road','Star Gas & Diner','Hitchhiker','Mill / River','Port Alder depot'],stations=['88.7  VELVET','96.3  SPURS','104.1  DRIFT']
+let ac,engine,beat=0,next=0
+function sound(){
+ if(ac){ac.resume();return}
+ ac=new AudioContext();engine=ac.createOscillator();let g=ac.createGain();g.gain.value=.045;engine.type='triangle';engine.connect(g).connect(ac.destination);engine.start()
+ setInterval(()=>{
+ engine.frequency.value=43+v*.48
+ if(next<ac.currentTime)next=ac.currentTime+.02
+ while(next<ac.currentTime+.13){
+ let s=station,i=beat%16,bar=floor(beat/16),root=[[45,41,48,43,45,41,43,40],[43,48,43,50],[38,41,36,43]][s][bar%(s?4:8)],step=[.18,.145,.25][s]
+ function note(n,d,a,type='sine'){
+ if(muted)return
+ let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=440*2**((n-69)/12);g.gain.setValueAtTime(0,next);g.gain.linearRampToValueAtTime(a,next+.018);g.gain.exponentialRampToValueAtTime(.0001,next+d);o.connect(g).connect(ac.destination);o.start(next);o.stop(next+d)}
+ let chord=[0,[45,40,38].includes(root)?3:4,7,12,14,19]
+ if(i%4===0)note(root+(i===8&&s===1?7:0),step*5,.11,'triangle')
+ if(!i)for(let k of chord.slice(0,3))note(root+12+k,step*20,.036)
+ if(s!==2&&i%4===0)note(i%8?50:34,.11,.08)
+ if(s===1||rand(beat%128)>.48)note(root+12+chord[s===1?[0,2,1,3,2,4,3,1][i%8]:floor(rand(beat%64+6)*6)],step*(s===2?9:3),.045,s===1?'triangle':'sine')
+ next+=step;beat++}
+ },45)
+}
+function menu(title,body,...choices){
+ actions=choices.map(x=>x[1]);panel.innerHTML='<b>'+title+'</b><br>'+body
+ choices.forEach(([t,fn],i)=>{let b=document.createElement('button');b.textContent=(i+1)+'   '+t;b.onclick=()=>choose(i);panel.append(b)})
+}
+function choose(i){let fn=actions[i];if(fn){actions=[];panel.innerHTML='';keys={};fn()}}
+function road(){stage++;v=15}
+function diner(){
+ let back=()=>menu('MAY • STAR DINER','“Top you off with coffee?”',['Ask another question',diner],['Back to the truck',road])
+ function reply(t){menu('MAY • STAR DINER',t,['Set down your cup',back])}
+ menu('MAY • STAR DINER','“You drive nights? Sheriff’s asking around. Somebody robbed the mill payroll truck last Friday.”',
+ ['Did you see the driver?',()=>reply('“Sure. Came in for pie at four. Still had both hands cuffed together. I cut his pie for him.”')],
+ ['Which way did they go?',()=>reply('“Folks say Pine Pass. Funny thing, though. The plow only came through Saturday.”')],['Pay and leave',road])
+}
+function encounter(){
+ v=0
+ if(stage===1)menu('STAR GAS • OPEN 24 H','The pump clicks off. Tank full. There’s a light on in the diner.',["Go inside",diner],['Keep driving',road])
+ if(stage===2)menu('MILE 4 • A WOMAN WITH A DUFFEL','“Port Alder? My shift starts at six. I can chip in for diesel.”',[ 'Give her a ride',()=>{rider=true;road()}],['Sorry, company rules',road])
+ if(stage===4)menu('PORT ALDER • DELIVERY SIGNED','12 crates of radio parts delivered via '+route+'. '+(rider?'Your passenger clocks in just in time.':'The docks are quiet.'),['Drive again',()=>location.reload()])
+}
+function press(k){
+ sound();started=true
+ if(k==='r')station=(station+1)%3
+ if(k==='m'){muted=!muted;document.querySelector('[data-k=m]').textContent=muted?'M ON':'M MUTE'}
+ if(actions.length)return choose(+k-1)
+ if(k==='p')paused=!paused
+ keys[k]=true
+}
+const key=e=>({ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s'}[e.key]||e.key.toLowerCase())
+onkeydown=e=>{if(!e.repeat)press(key(e))}
+onkeyup=e=>keys[key(e)]=false
+onblur=()=>{keys={};if(v)paused=true}
+for(let b of document.querySelectorAll('nav button')){
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.dataset.k)}
+ b.onlostpointercapture=()=>keys[b.dataset.k]=false
+}
+screen1.onpointerdown=e=>{screen1.setPointerCapture(e.pointerId);press(e.offsetY/screen1.clientHeight>.75&&e.offsetX/screen1.clientWidth>.58?'r':'w')}
+screen1.onpointerup=screen1.onpointercancel=()=>keys.w=false
+function drive(dt){
+ let gap=stops[stage]-miles,fork=stage===0||stage===3,bend=sin(miles*9+((stage===4?route.endsWith('River'):route.startsWith('Lake'))?2:0)),sharp=abs(bend)>.92
+ if(!paused&&!actions.length){
+ steer+=(Number(!!keys.d)-Number(!!keys.a)-steer)*min(1,dt*7)
+ v=max(0,min(75,v+dt*(keys.s?-24:keys.w?11:0)))
+ lane=max(-1.25,min(1.25,lane+dt*(steer*1.35-bend*(sharp?.17:.018)*v/60)*min(1,v/8)))
+ if(sharp&&v>52)lane=max(-1.25,min(1.25,lane-bend*dt*(v-52)*.009));if(abs(lane)>1&&v>24)v=max(24,v-30*dt)
+ let dx=v*dt/3600;miles+=dx;fuel=max(0,fuel-dx*14)
+ if(fork&&gap<=0){route+=(stage?' / ':'')+(stage?(lane<0?'Mill':'River'):(lane<0?'Pine Pass':'Lake Road'));stage++;lane=.4}
+ else if(!fork&&gap<.08&&(!v||gap<=0&&stage!==2)){if(stage===1)fuel=100;encounter()}
+ else if(stage===2&&gap<-.02)stage++
+ }
+ msg.textContent=actions.length?'':paused?'PAUSED   •   P to resume':!started?'W / ↑   Hold to start engine & radio':gap<.23?fork?(stage?'◀ Mill   /   River ▶':'◀ Pine Pass   /   Lake Road ▶')+'   •   Steer '+(lane<0?'LEFT':'RIGHT'):names[stage]+'   •   '+(gap<.065?'Brake to stop':round(gap*5280)+' ft • Slow down') :!v?'Hold W to drive':abs(lane)>1?'Gravel shoulder • Steer '+(lane<0?'right':'left'):sharp&&v>52?'Bend '+(bend>0?'right':'left')+' • 45 MPH':''
+}
+function paint(){
+ let dawn=min(1,miles/5),z=miles*1609,gap=stops[stage]-miles,fork=stage===0||stage===3,bend=sin(miles*9+((stage===4?route.endsWith('River'):route.startsWith('Lake'))?2:0))
+ function sky(colors){let g=c.createLinearGradient(0,0,0,111);colors.forEach((f,i)=>g.addColorStop(i/(colors.length-1),f));box(0,0,480,112,g)}
+ sky(['#090e31','#272352','#684378','#ee786e'])
+ c.globalAlpha=dawn;sky(['#424286','#aa6393','#ff936c','#ffe19a']);c.globalAlpha=1
+ for(let i=1;i<170;i++){let x=rand(i)*480,y=rand(i+77)*83;c.globalAlpha=(1-dawn)*(.6+.3*sin(time+i));box(x,y,1,1,'white');if(i%21===0){box(x-1,y,3,1,gold);box(x,y-1,1,3,gold)}}c.globalAlpha=1
+ disk(302,51+round(dawn*41),12,'#ffb99022');disk(302,51+round(dawn*41),9,'#ffedbc')
+ for(let i=0;i<34;i++){let x=(rand(i)*540+z*.003)%540-50,y=61+rand(77+i)*36;box(x,y,rand(i+3)*47,2,'#ff92a045');box(x+6,y-2,rand(i+6)*21,2,'#ff92a045')}
+ for(let j=0;j<3;j++)for(let x=0;x<480;x++){
+ let a=x+j*89+z*.003,h=9+8*sin(a*.045)+3*sin(a*.14)+rand(floor(a))*3+abs(x-240)*.085-j*5
+ box(x,110-max(0,h),1,max(0,h)+2,['#74426b','#422f59','#241e40'][j])}
+ for(let i=0;i<85;i++)box(rand(i)*480,105+rand(i+2)*5,2,1,i%3?gold:'#ff7870')
+ box(0,111,480,80,(stage===4?route.endsWith('River'):route.startsWith('Lake'))?'#394f68':'#251d34')
+ const center=h=>240-lane*h*2.35+bend*36*(1-h/80)**2
+ for(let h=1;h<=80;h++){
+ let y=110+h,d=500/h,x=center(h),w=h*2.35
+ if((z+d)%5<2)box(0,y,480,1,'#23192988')
+ for(let k of fork&&gap<.18?[-1,1]:[0]){
+ let u=x+k*max(0,1-gap*1609/d)*92
+ box(u-w*1.14,y,w*2.28,1,'#614152')
+ box(u-w,y,w*2,1,(z+d)%6<3?'#333048':'#363149')
+ for(let t of [-1,1]){box(u+t*w*.95,y,max(1,h*.053),1,'#d7ad99');if((z+d)%9<5)box(u+t*w*.026,y,max(1,h*.032),1,'#ffb552')}
+ }
+ let light=c.createLinearGradient(110,0,370,0);['#ffba6400','#ffcf8544','#ffcb8122','#ffcf8544','#ffba6400'].forEach((f,i)=>light.addColorStop(i/4,f));if(h>9)box(110,y,260,1,light)
+ }
+ let last
+ for(let i=floor(z/5)+62;i>=floor(z/5)+1;i--){
+ let d=i*5-z;if(d<6)continue
+ let h=500/d,y=110+h
+ for(let side of [-1,1]){
+ let x=center(h)+side*h*(4+rand(i+side)*5),size=h*(1.3+rand(i)*3)
+ if(x>-80&&x<560&&!(side===1&&(stage===4?route.endsWith('River'):route.startsWith('Lake')))){
+ box(x-size*.03,y-size,size*.06,size,B)
+ for(let t=0;t<4;t++)for(let a=0;a<size*.38;a+=1){let w=a*.44+rand(i+floor(a))*size*.025;box(x-w,y-size+t*size*.18+a,w*2+1,1,t%2?'#15132a':'#1b1732')}
+ }
+ x=center(h)+side*h*2.65
+ if(i%3===0){box(x,y-h*.39,max(1,h*.063),h*.39,B);box(x,y-h*.38,max(1,h*.065),max(1,h*.09),gold)}
+ if(side<0&&i%8===4){
+ let top=y-h*3.6
+ box(x,top,max(1,h*.12),h*3.6,B);box(x-h*.5,top+h*.2,h,h*.09+1,B)
+ if(last)for(let t of [-.4,.4])line(last[0]+last[2]*t,last[1],x+h*t,top,B)
+ last=[x,top,h]
+ }
+ }}
+ if(gap<.23&&!fork){
+ let h=min(31,500/max(14,gap*360)),x=center(h)+3*h,y=110+h
+ if(stage===2){
+ for(let t of [-1,1])line(x+t*h*.09,y,x,y-h*.42,B,h*.13)
+ box(x-h*.16,y-h*.8,h*.32,h*.46,'#dd5746');disk(x,y-h*.91,round(h*.14),gold);box(x-h*.16,y-h*1.08,h*.32,h*.11,B);line(x,y-h*.6,x-h*.45,y-h*.86,'#fc9261',h*.09)
+ }else{
+ box(x,y-h*1.65,h*4,h*1.65,'#763850');box(x-3,y-h*1.7,h*4.2,3,'#ff7769')
+ for(let t=0;t<5;t++)box(x+h*(t*.75+.2),y-h*.95,h*.56,h*.68,gold)
+ label(stage===1?'GAS • DINER':'PORT ALDER',x+h*2,y-h*1.15,max(5,h*.48),mint)
+ }}
+ // Cab
+ box(0,0,480,12,B)
+ for(let i=0;i<180;i++){box(0,i,10+i*.18,1,B);box(470-i*.16,i,40,1,B)}
+ box(12,75,35,78,B);box(15,79,29,69,'#514265');box(15,100,29,48,'#221e38');line(42,102,19,147,'#bc9188',2);box(31,108,3,2,gold);box(36,108,3,2,gold)
+ box(337,7,90,25,B);box(340,11,84,17,'#483356');box(340,21,84,7,'#221b32');box(369,23,2,1,gold);box(375,23,2,1,gold)
+ let tx=384+round(sin(time*2)*2+steer*5);line(384,30,tx,49,B)
+ for(let j=0;j<3;j++)for(let i=0;i<9;i++)box(tx-i,46+j*6+i,2*i+1,1,'#164440')
+ box(tx-2,66,4,4,B)
+ box(0,182,480,88,B);box(0,182,480,3,'#945359');box(0,185,480,9,'#42283b')
+ for(let i of [66,290]){line(i,181,i+81,173,B,3);line(i+44,175,i+136,171,B,2)}
+ box(0,198,480,72,'#502933')
+ for(let i=0;i<102;i++)box(rand(i)*480,200+rand(i+5)*70,rand(i+9)*64,1,'#844437')
+ box(45,201,245,69,B)
+ function gauge(x,r,val,t){
+ disk(x,237,r+2,'#845054');disk(x,237,r,'#171423')
+ for(let i=0;i<=24;i++){let a=2.5+i*.185;box(x+cos(a)*(r-3),237+sin(a)*(r-3),1,i%3?1:3,i>20?'#f76953':gold)}
+ let a=2.5+val*4.44;line(x,237,x+cos(a)*(r-6),237+sin(a)*(r-6),'#ff6541',2);disk(x,237,3,B);label(t,x,244,6)
+ }
+ gauge(80,18,fuel/100,'FUEL');gauge(136,29,v/80,'MPH');gauge(207,26,v/92,'RPM');gauge(263,16,.47,'OIL')
+ c.save();c.translate(170,268);c.rotate(steer*.42)
+ for(let i=0;i<360;i++){let a=i*.01745;disk(round(89*cos(a)),round(82*sin(a)),7,B)}
+ for(let i=-85;i<86;i++)box(i,-Math.sqrt(1-(i/89)**2)*82-6,2,2,'#654052')
+ line(-83,-12,83,-12,B,12);box(-32,-26,64,32,'#332335');box(-29,-23,58,21,B);label('◆ WESTERN ◆',0,-10,7,'#db9470');c.restore()
+ box(300,204,137,56,B);box(317,210,103,23,'#123131');label(stations[station],368,221,11,mint)
+ for(let i=0;i<30;i++)box(323+i*3,229,2,-(muted||!started?1:2+sin(time*7+i)*2),mint)
+ for(let x of [310,427]){disk(x,221,7,'#574453');disk(x,221,5,'#201929');box(x,216,1,4,gold)}
+ for(let i=0;i<6;i++)box(313+i*19,237,16,6,i===station?'#d97146':'#514055')
+ label((6.6-miles).toFixed(2)+' MI  •  PORT ALDER',368,255,9)
+ box(446,224,29,41,'#b4674a');box(444,221,33,6,'#ffe0ae');box(446,237,29,18,'#8e3841');label('JOE',460,249,10)
+ label('N I G H T   H A U L    /    1 9 8 6',108,9,8)
+ label(round(v)+' MPH',449,9,9,gold);label(rider?'PASSENGER • ON BOARD':'CARGO • RADIO PARTS',272,9,8,mint)
+}
+let prev=0
+function frame(t){let dt=min(.08,(t-prev)/1000);prev=t;time=t/1000;drive(dt);paint();requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script>
