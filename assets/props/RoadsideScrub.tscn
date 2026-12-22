@@ -1,0 +1,152 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/trunk.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/leaves.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.46
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.495
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.53
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.5650000000000001
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.6000000000000001
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.635
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+bottom_radius = 0.024
+top_radius = 0.012
+height = 0.67
+radial_segments = 12
+rings = 1
+
+[node name="RoadsideScrub" type="Node3D"]
+
+[node name="Stalk0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(0.3, 0.23, 0)
+rotation_degrees = Vector3(20, 0, 16)
+
+[node name="LeafCluster0" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.3, 0.51, 0)
+
+[node name="Stalk1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(-0.21918, 0.25, 0.20484)
+rotation_degrees = Vector3(20, 33, 16)
+
+[node name="LeafCluster1" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.21918, 0.534, 0.20484)
+
+[node name="Stalk2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(0.020268, 0.27, -0.29931)
+rotation_degrees = Vector3(20, 66, 16)
+
+[node name="LeafCluster2" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.020268, 0.558, -0.29931)
+
+[node name="Stalk3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(0.18957, 0.29, 0.23252)
+rotation_degrees = Vector3(20, 99, 16)
+
+[node name="LeafCluster3" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.18957, 0.582, 0.23252)
+
+[node name="Stalk4" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(-0.29726, 0.31, -0.040443)
+rotation_degrees = Vector3(20, 132, 16)
+
+[node name="LeafCluster4" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.29726, 0.606, -0.040443)
+
+[node name="Stalk5" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_7")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(0.24479, 0.33, -0.17342)
+rotation_degrees = Vector3(20, 165, 16)
+
+[node name="LeafCluster5" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.24479, 0.63, -0.17342)
+
+[node name="Stalk6" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_8")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(-0.060434, 0.35, 0.29385)
+rotation_degrees = Vector3(20, 198, 16)
+
+[node name="LeafCluster6" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.060434, 0.654, 0.29385)

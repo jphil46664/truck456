@@ -1,0 +1,1035 @@
+[gd_scene load_steps=58 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01.glb" id="Dress_1"]
+[ext_resource type="PackedScene" path="res://assets/models/metal_toolbox.glb" id="Dress_0"]
+[ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/white.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/gravel.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/concrete.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/deck.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="7"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceDoor.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://assets/props/MillSign.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://assets/props/SteelShelf.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/props/DispatchDesk.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://assets/props/Ledger.tscn" id="12"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="13"]
+[ext_resource type="PackedScene" path="res://assets/props/FreightCrate.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://assets/props/FluorescentFixture.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://assets/props/FuseCabinet.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://assets/props/WaterTank.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://assets/props/VentStack.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://assets/props/NoTrespass.tscn" id="19"]
+[ext_resource type="AudioStream" path="res://assets/audio/mill_drip.wav" id="20"]
+[ext_resource type="Material" path="res://assets/materials/trunk.tres" id="21"]
+[ext_resource type="PackedScene" path="res://assets/props/Pine.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://assets/props/RoadsideScrub.tscn" id="23"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(55, 0.012, 27)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.075, 0.006, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(8, 0.012, 13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(17, 0.085, 15.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(17, 0.015, 15.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(17, 5.6, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(17, 5.6, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.21, 5.6, 15.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(0.21, 5.6, 15.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(3.86, 5.6, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(3.86, 5.6, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(9.52, 0.14, 15.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(11.86, 5.6, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(11.86, 5.6, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(1.28, 0.28, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(1.28, 0.28, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.17, 0.13, 15.91)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(9.5, 0.12, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(9.5, 0.12, 1.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_20"]
+bottom_radius = 0.088
+top_radius = 0.088
+height = 1.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(5.7, 0.085, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(5.7, 0.015, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(5.7, 2.95, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(5.7, 2.95, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.21, 2.95, 5.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(0.21, 2.95, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(2.21, 2.95, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(2.21, 2.95, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(3.192, 0.14, 5.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.17, 0.13, 5.81)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(31, 0.012, 2.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_32"]
+bottom_radius = 0.335
+top_radius = 0.34
+height = 4.6
+radial_segments = 12
+rings = 1
+
+[node name="OldSawmill" type="Node3D"]
+
+[node name="MillYard" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-615, 0.008, -1392)
+
+[node name="MillYardStripe0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-640.2, 0.018, -1383.1)
+
+[node name="MillYardStripe1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-637, 0.018, -1383.1)
+
+[node name="MillYardStripe2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-633.8, 0.018, -1383.1)
+
+[node name="MillYardStripe3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-630.6, 0.018, -1383.1)
+
+[node name="MillYardStripe4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-627.4, 0.018, -1383.1)
+
+[node name="MillYardStripe5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-624.2, 0.018, -1383.1)
+
+[node name="MillYardStripe6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-621, 0.018, -1383.1)
+
+[node name="MillYardStripe7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-617.8, 0.018, -1383.1)
+
+[node name="MillYardStripe8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-614.6, 0.018, -1383.1)
+
+[node name="MillYardStripe9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-611.4, 0.018, -1383.1)
+
+[node name="MillYardStripe10" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-608.2, 0.018, -1383.1)
+
+[node name="MillYardStripe11" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-605, 0.018, -1383.1)
+
+[node name="MillYardStripe12" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-601.8, 0.018, -1383.1)
+
+[node name="MillYardStripe13" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-598.6, 0.018, -1383.1)
+
+[node name="MillYardStripe14" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-595.4, 0.018, -1383.1)
+
+[node name="MillYardStripe15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-592.2, 0.018, -1383.1)
+
+[node name="YardEntrance" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-613, 0.008, -1406)
+
+[node name="SortingShed" type="Node3D" parent="."]
+position = Vector3(-617, 0, -1373)
+
+[node name="Foundation" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, -0.043, 0)
+
+[node name="RoughFloor" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("5")
+position = Vector3(0, 0.009, 0)
+
+[node name="BackWall" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 2.8, -7.6)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/BackWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/BackWall/Solid"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="SideWall-1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("5")
+position = Vector3(-8.5, 2.8, 0)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/SideWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/SideWall-1/Solid"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="FrontWall-1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("5")
+position = Vector3(-6.57, 2.8, 7.6)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/FrontWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/FrontWall-1/Solid"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="SlopingRoof-1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("6")
+position = Vector3(-4.352, 6.96, 0)
+rotation_degrees = Vector3(0, 0, 17)
+
+[node name="SideWall1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("5")
+position = Vector3(8.5, 2.8, 0)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/SideWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/SideWall1/Solid"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="FrontWall1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+position = Vector3(2.57, 2.8, 7.6)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/FrontWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/FrontWall1/Solid"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="SlopingRoof1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("6")
+position = Vector3(4.352, 6.96, 0)
+rotation_degrees = Vector3(0, 0, -17)
+
+[node name="Header" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("5")
+position = Vector3(-4, 5.46, 7.6)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/Header"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/Header/Solid"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="Ridge" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("7")
+position = Vector3(0, 8.269, 0)
+
+[node name="Door" parent="SortingShed" instance=ExtResource("8")]
+scale = Vector3(0.9, 1, 1)
+position = Vector3(-4.66, 0, 7.07)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="MillSign" parent="SortingShed" instance=ExtResource("9")]
+position = Vector3(-3.9, 4.82, 7.73)
+
+[node name="CoveredStock" parent="SortingShed" instance=ExtResource("10")]
+position = Vector3(-6.3, 0, -5.24)
+
+[node name="SortingDesk" parent="SortingShed" instance=ExtResource("11")]
+position = Vector3(4.2, 0, -4.86)
+
+[node name="MillLedgerProp" parent="SortingShed" instance=ExtResource("12")]
+position = Vector3(4.2, 0.793, -4.85)
+
+[node name="MillLedger" type="Marker3D" parent="SortingShed" groups=["interaction_points"]]
+metadata/answer = "The handover log ends midway through a line. The rest of the sheet is dry."
+position = Vector3(4.2, 0.793, -4.4)
+
+[node name="RollerFrame" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("7")
+position = Vector3(0, 0.63, -0.8)
+
+[node name="Solid" type="StaticBody3D" parent="SortingShed/RollerFrame"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SortingShed/RollerFrame/Solid"]
+shape = SubResource("BoxShape3D_19")
+
+[node name="ConveyorRoller0" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-4.48, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller1" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-3.92, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller2" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-3.36, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller3" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-2.8, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller4" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-2.24, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller5" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-1.68, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller6" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-1.12, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller7" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(-0.56, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller8" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(0, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller9" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(0.56, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller10" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(1.12, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller11" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(1.68, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller12" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(2.24, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller13" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(2.8, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller14" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(3.36, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller15" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(3.92, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ConveyorRoller16" type="MeshInstance3D" parent="SortingShed"]
+mesh = SubResource("CylinderMesh_20")
+material_override = ExtResource("13")
+position = Vector3(4.48, 0.78, -0.8)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="FreightCrate69" parent="SortingShed" instance=ExtResource("14")]
+position = Vector3(-5.3, 0, 2.7)
+
+[node name="FreightCrate70" parent="SortingShed" instance=ExtResource("14")]
+position = Vector3(-4.25, 0, 2.7)
+
+[node name="FreightCrate71" parent="SortingShed" instance=ExtResource("14")]
+position = Vector3(-3.2, 0, 2.7)
+
+[node name="FreightCrate72" parent="SortingShed" instance=ExtResource("14")]
+position = Vector3(-2.15, 0, 2.7)
+
+[node name="FreightCrate73" parent="SortingShed" instance=ExtResource("14")]
+position = Vector3(-1.1, 0, 2.7)
+
+[node name="SortingLight" parent="SortingShed" instance=ExtResource("15")]
+position = Vector3(4.2, 5.1, -3.6)
+
+[node name="ExternalFlood" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 2.7
+omni_range = 42
+shadow_enabled = false
+position = Vector3(-622, 4.85, -1382)
+
+[node name="PumpHouse" type="Node3D" parent="."]
+position = Vector3(-649, 0, -1372)
+
+[node name="Foundation" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_21")
+material_override = ExtResource("4")
+position = Vector3(0, -0.043, 0)
+
+[node name="RoughFloor" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("5")
+position = Vector3(0, 0.009, 0)
+
+[node name="BackWall" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("6")
+position = Vector3(0, 1.475, -2.55)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/BackWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/BackWall/Solid"]
+shape = SubResource("BoxShape3D_24")
+
+[node name="SideWall-1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("6")
+position = Vector3(-2.85, 1.475, 0)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/SideWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/SideWall-1/Solid"]
+shape = SubResource("BoxShape3D_26")
+
+[node name="FrontWall-1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("6")
+position = Vector3(-1.745, 1.475, 2.55)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/FrontWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/FrontWall-1/Solid"]
+shape = SubResource("BoxShape3D_28")
+
+[node name="SlopingRoof-1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("6")
+position = Vector3(-1.4592, 3.406, 0)
+rotation_degrees = Vector3(0, 0, 17)
+
+[node name="SideWall1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("6")
+position = Vector3(2.85, 1.475, 0)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/SideWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/SideWall1/Solid"]
+shape = SubResource("BoxShape3D_26")
+
+[node name="FrontWall1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("6")
+position = Vector3(1.745, 1.475, 2.55)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/FrontWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/FrontWall1/Solid"]
+shape = SubResource("BoxShape3D_28")
+
+[node name="SlopingRoof1" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("6")
+position = Vector3(1.4592, 3.406, 0)
+rotation_degrees = Vector3(0, 0, -17)
+
+[node name="Header" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("6")
+position = Vector3(0, 2.81, 2.55)
+
+[node name="Solid" type="StaticBody3D" parent="PumpHouse/Header"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PumpHouse/Header/Solid"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="Ridge" type="MeshInstance3D" parent="PumpHouse"]
+mesh = SubResource("BoxMesh_30")
+material_override = ExtResource("7")
+position = Vector3(0, 3.8449, 0)
+
+[node name="Door" parent="PumpHouse" instance=ExtResource("8")]
+scale = Vector3(0.9, 1, 1)
+position = Vector3(-0.66, 0, 2.02)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="MainPanel" parent="PumpHouse" instance=ExtResource("16")]
+position = Vector3(-1.45, 0, -1.92)
+
+[node name="BufferTank" parent="PumpHouse" instance=ExtResource("17")]
+position = Vector3(1.13, 0, -1.49)
+
+[node name="PipeRiser" parent="PumpHouse" instance=ExtResource("18")]
+position = Vector3(-2.05, 0, -2.07)
+
+[node name="PrivateSign" parent="PumpHouse" instance=ExtResource("19")]
+position = Vector3(0, 2.58, 2.66)
+
+[node name="WornFixture" parent="PumpHouse" instance=ExtResource("15")]
+position = Vector3(0.96, 2.71, -0.58)
+
+[node name="WaterInPipe" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("20")
+volume_db = -10
+max_distance = 23
+unit_size = 6.0
+autoplay = true
+position = Vector3(-649, 1.6, -1372)
+
+[node name="PumphouseTrack" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_31")
+material_override = ExtResource("3")
+position = Vector3(-638, 0.008, -1377)
+
+[node name="TimberStack0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-635, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-634.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-635, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack0_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-634.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-632, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-631.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-632, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-631.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-629, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-628.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-629, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-628.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack3_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-626, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack3_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-625.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack3_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-626, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack3_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-625.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack4_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-623, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack4_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-622.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack4_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-623, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack4_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-622.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack5_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-620, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack5_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-619.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack5_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-620, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack5_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-619.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack6_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-617, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack6_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-616.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack6_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-617, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack6_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-616.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack7_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-614, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack7_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-613.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack7_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-614, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack7_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-613.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack8_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-611, 0.37, -1397)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack8_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-610.33, 0.37, -1396.9)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack8_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-611, 0.95, -1396.7)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="TimberStack8_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_32")
+material_override = ExtResource("21")
+position = Vector3(-610.33, 0.95, -1396.6)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="MillTreeline" type="Node3D" parent="."]
+position = Vector3(-690, 0, -1368)
+
+[node name="Pine00" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1649, 1.1649, 1.1649)
+position = Vector3(15.872, 0, -34.765)
+rotation_degrees = Vector3(0, 145, 0)
+
+[node name="Scrub00" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(18.572, 0, -33.165)
+
+[node name="Pine01" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.97829, 0.97829, 0.97829)
+position = Vector3(-13.083, 0, -40.151)
+rotation_degrees = Vector3(0, 276, 0)
+
+[node name="Pine02" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0612, 1.0612, 1.0612)
+position = Vector3(14.391, 0, -43.908)
+rotation_degrees = Vector3(0, 97, 0)
+
+[node name="Pine03" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.91388, 0.91388, 0.91388)
+position = Vector3(-3.2238, 0, 25.317)
+rotation_degrees = Vector3(0, 241, 0)
+
+[node name="Pine04" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.9043, 0.9043, 0.9043)
+position = Vector3(-4.8671, 0, -2.0457)
+rotation_degrees = Vector3(0, 113, 0)
+
+[node name="Pine05" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0096, 1.0096, 1.0096)
+position = Vector3(5.921, 0, 33.404)
+rotation_degrees = Vector3(0, 145, 0)
+
+[node name="Scrub05" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(8.621, 0, 35.004)
+
+[node name="Pine06" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.88134, 0.88134, 0.88134)
+position = Vector3(7.4062, 0, -1.6272)
+rotation_degrees = Vector3(0, 53, 0)
+
+[node name="Pine07" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2448, 1.2448, 1.2448)
+position = Vector3(-19.685, 0, 33.687)
+rotation_degrees = Vector3(0, 143, 0)
+
+[node name="Pine08" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.77515, 0.77515, 0.77515)
+position = Vector3(-11.412, 0, -18.83)
+rotation_degrees = Vector3(0, 290, 0)
+
+[node name="Pine09" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1772, 1.1772, 1.1772)
+position = Vector3(9.0459, 0, -36.114)
+rotation_degrees = Vector3(0, 32, 0)
+
+[node name="Pine10" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1879, 1.1879, 1.1879)
+position = Vector3(-10.846, 0, 0.49067)
+rotation_degrees = Vector3(0, 91, 0)
+
+[node name="Scrub10" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(-8.1458, 0, 2.0907)
+
+[node name="Pine11" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1966, 1.1966, 1.1966)
+position = Vector3(-17.761, 0, -26.64)
+rotation_degrees = Vector3(0, 320, 0)
+
+[node name="Pine12" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.90492, 0.90492, 0.90492)
+position = Vector3(-15.037, 0, 26.36)
+rotation_degrees = Vector3(0, 276, 0)
+
+[node name="Pine13" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2284, 1.2284, 1.2284)
+position = Vector3(2.1387, 0, -7.8699)
+rotation_degrees = Vector3(0, 288, 0)
+
+[node name="Pine14" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.6118, 0.6118, 0.6118)
+position = Vector3(12.089, 0, -32.416)
+rotation_degrees = Vector3(0, 71, 0)
+
+[node name="Pine15" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2445, 1.2445, 1.2445)
+position = Vector3(-13.864, 0, -42.903)
+rotation_degrees = Vector3(0, 168, 0)
+
+[node name="Scrub15" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(-11.164, 0, -41.303)
+
+[node name="Pine16" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2125, 1.2125, 1.2125)
+position = Vector3(-3.4927, 0, -29.803)
+rotation_degrees = Vector3(0, 328, 0)
+
+[node name="Pine17" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0159, 1.0159, 1.0159)
+position = Vector3(-5.6099, 0, -37.311)
+rotation_degrees = Vector3(0, 175, 0)
+
+[node name="Pine18" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0831, 1.0831, 1.0831)
+position = Vector3(15.336, 0, -13.309)
+rotation_degrees = Vector3(0, 271, 0)
+
+[node name="Pine19" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.81521, 0.81521, 0.81521)
+position = Vector3(0.885, 0, 0.48903)
+rotation_degrees = Vector3(0, 302, 0)
+
+[node name="Pine20" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.78276, 0.78276, 0.78276)
+position = Vector3(17.475, 0, 34.991)
+
+[node name="Scrub20" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(20.175, 0, 36.591)
+
+[node name="Pine21" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0063, 1.0063, 1.0063)
+position = Vector3(-14.969, 0, -4.0975)
+rotation_degrees = Vector3(0, 9, 0)
+
+[node name="Pine22" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0333, 1.0333, 1.0333)
+position = Vector3(-15.242, 0, 30.696)
+rotation_degrees = Vector3(0, 319, 0)
+
+[node name="Pine23" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1553, 1.1553, 1.1553)
+position = Vector3(-10.486, 0, 30.005)
+rotation_degrees = Vector3(0, 335, 0)
+
+[node name="Pine24" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.83313, 0.83313, 0.83313)
+position = Vector3(4.0369, 0, -28.741)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="Pine25" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.83858, 0.83858, 0.83858)
+position = Vector3(-3.3124, 0, 32.061)
+rotation_degrees = Vector3(0, 250, 0)
+
+[node name="Scrub25" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(-0.61242, 0, 33.661)
+
+[node name="Pine26" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.91325, 0.91325, 0.91325)
+position = Vector3(-17.306, 0, 32.109)
+rotation_degrees = Vector3(0, 154, 0)
+
+[node name="Pine27" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.65302, 0.65302, 0.65302)
+position = Vector3(17.977, 0, 8.0731)
+rotation_degrees = Vector3(0, 302, 0)
+
+[node name="Pine28" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1921, 1.1921, 1.1921)
+position = Vector3(-5.2977, 0, 6.8542)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Pine29" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.92504, 0.92504, 0.92504)
+position = Vector3(-16.416, 0, -17.07)
+rotation_degrees = Vector3(0, 18, 0)
+
+[node name="Pine30" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2583, 1.2583, 1.2583)
+position = Vector3(-3.8038, 0, 30.407)
+rotation_degrees = Vector3(0, 249, 0)
+
+[node name="Scrub30" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(-1.1038, 0, 32.007)
+
+[node name="Pine31" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1752, 1.1752, 1.1752)
+position = Vector3(-6.8042, 0, -10.097)
+rotation_degrees = Vector3(0, 203, 0)
+
+[node name="Pine32" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.8341, 0.8341, 0.8341)
+position = Vector3(12.424, 0, 29.568)
+rotation_degrees = Vector3(0, 310, 0)
+
+[node name="Pine33" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.9655, 0.9655, 0.9655)
+position = Vector3(3.3488, 0, -26.919)
+rotation_degrees = Vector3(0, 48, 0)
+
+[node name="Pine34" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(0.75832, 0.75832, 0.75832)
+position = Vector3(7.8142, 0, -23.765)
+rotation_degrees = Vector3(0, 316, 0)
+
+[node name="Pine35" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.1355, 1.1355, 1.1355)
+position = Vector3(15.152, 0, 12.437)
+rotation_degrees = Vector3(0, 15, 0)
+
+[node name="Scrub35" parent="MillTreeline" instance=ExtResource("23")]
+position = Vector3(17.852, 0, 14.037)
+
+[node name="Pine36" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.2872, 1.2872, 1.2872)
+position = Vector3(8.5271, 0, 21.218)
+rotation_degrees = Vector3(0, 308, 0)
+
+[node name="Pine37" parent="MillTreeline" instance=ExtResource("22")]
+scale = Vector3(1.0021, 1.0021, 1.0021)
+position = Vector3(7.1668, 0, -16.688)
+rotation_degrees = Vector3(0, 131, 0)
+
+
+[node name="DroppedToolbox" parent="SortingShed" instance=ExtResource("Dress_0")]
+position = Vector3(4.01, 0.793, -4.59)
+rotation_degrees = Vector3(0, -40, 0)
+
+[node name="SealedSampleBox" parent="PumpHouse" instance=ExtResource("Dress_1")]
+position = Vector3(-0.4, 0.03, -1.03)
+rotation_degrees = Vector3(0, 27, 0)

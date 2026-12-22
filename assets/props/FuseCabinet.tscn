@@ -1,0 +1,48 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.61, 0.86, 0.27)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.5795, 0.054, 0.2511)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.55, 0.75, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.22, 0.15, 0.022)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.045, 0.16, 0.061)
+
+[node name="FuseCabinet" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.43, 0)
+
+[node name="Base" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.027, 0)
+
+[node name="Door" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.46, 0.143)
+
+[node name="Meter" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 0.7, 0.168)
+
+[node name="Pull" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0.21, 0.38, 0.176)

@@ -1,0 +1,97 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.061, 0.57, 0.172)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.056
+top_radius = 0.056
+height = 1.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.07
+top_radius = 0.07
+height = 0.08
+radial_segments = 12
+rings = 1
+
+[node name="Radiator" type="Node3D"]
+
+[node name="Fin0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.47, 0.33, 0)
+
+[node name="Fin1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.376, 0.33, 0)
+
+[node name="Fin2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.282, 0.33, 0)
+
+[node name="Fin3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.188, 0.33, 0)
+
+[node name="Fin4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.094, 0.33, 0)
+
+[node name="Fin5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.33, 0)
+
+[node name="Fin6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.094, 0.33, 0)
+
+[node name="Fin7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.188, 0.33, 0)
+
+[node name="Fin8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.282, 0.33, 0)
+
+[node name="Fin9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.376, 0.33, 0)
+
+[node name="Fin10" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.47, 0.33, 0)
+
+[node name="Manifold0_14" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.14, 0)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Manifold0_53" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.53, 0)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Valve" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0.58, 0.15, 0)
+rotation_degrees = Vector3(0, 0, 90)

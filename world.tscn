@@ -1,8 +1,71 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://world.gd" id="1"]
+[ext_resource type="Material" path="res://assets/materials/cool.tres" id="2"]
+[ext_resource type="PackedScene" path="res://areas/road_network.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://areas/pine_turnout.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://areas/star_diner.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://areas/meadow_farm.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://areas/alder_crossing.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://areas/old_sawmill.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://areas/reservoir.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://areas/port_alder.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://areas/hitchhiker.tscn" id="11"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.074, 0.095, 0.16, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.57, 0.65, 0.82, 1)
+ambient_light_energy = 0.76
+fog_enabled = true
+fog_density = 0.0052
+fog_light_color = Color(0.13, 0.16, 0.23, 1)
+tonemap_mode = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 14
+height = 28
+radial_segments = 12
+rings = 6
 
 [node name="FreightRoute" type="Node3D"]
 script = ExtResource("1")
 
+[node name="Atmosphere" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+light_color = Color(0.58, 0.69, 1, 1)
+light_energy = 0.34
+shadow_enabled = true
+directional_shadow_max_distance = 53.0
+rotation_degrees = Vector3(-32, -53, 0)
+
+[node name="Moon" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-520, 235, -1250)
+
+[node name="RoadNetwork" parent="." instance=ExtResource("3")]
+
+[node name="PineTurnout" parent="." instance=ExtResource("4")]
+
+[node name="StarDiner" parent="." instance=ExtResource("5")]
+
+[node name="MeadowFarm" parent="." instance=ExtResource("6")]
+
+[node name="AlderCrossing" parent="." instance=ExtResource("7")]
+
+[node name="Sawmill" parent="." instance=ExtResource("8")]
+
+[node name="Reservoir" parent="." instance=ExtResource("9")]
+
+[node name="PortAlder" parent="." instance=ExtResource("10")]
+
+[node name="Hitchhiker" parent="." instance=ExtResource("11")]
+
 [node name="CustomScenery" type="Node3D" parent="."]
+
+[node name="StartTruck" type="Marker3D" parent="."]
+position = Vector3(1.86, 0, 0)

@@ -1,0 +1,664 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/gravel.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/concrete.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/deck.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="8"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceDoor.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://assets/props/FieldSign.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/props/Pallet.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://assets/props/FreightCrate.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://assets/props/DispatchDesk.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://assets/props/Ledger.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://assets/props/FluorescentFixture.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://assets/props/WaterTank.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://assets/props/SplitRailFence.tscn" id="18"]
+[ext_resource type="AudioStream" path="res://assets/audio/wind.wav" id="19"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(144, 0.014, 246)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.32, 0.022, 242)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.59
+top_radius = 0.59
+height = 1.04
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(40, 0.012, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(21, 0.012, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(10, 0.085, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(10, 0.015, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(10, 4.56, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(10, 4.56, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.21, 4.56, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.21, 4.56, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(5.86, 4.56, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(5.86, 4.56, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(5.6, 0.14, 9.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(2.86, 4.56, 0.21)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(2.86, 4.56, 0.21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(1.28, 0.28, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(1.28, 0.28, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.17, 0.13, 9.71)
+
+[node name="MeadowFarm" type="Node3D"]
+
+[node name="PloughedSoil" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-299, 0.009, -873)
+
+[node name="Furrow0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-364, 0.025, -873)
+
+[node name="Furrow1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-358.55, 0.025, -873)
+
+[node name="Furrow2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-353.1, 0.025, -873)
+
+[node name="Furrow3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-347.65, 0.025, -873)
+
+[node name="Furrow4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-342.2, 0.025, -873)
+
+[node name="Furrow5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-336.75, 0.025, -873)
+
+[node name="Furrow6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-331.3, 0.025, -873)
+
+[node name="Furrow7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-325.85, 0.025, -873)
+
+[node name="Furrow8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-320.4, 0.025, -873)
+
+[node name="Furrow9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-314.95, 0.025, -873)
+
+[node name="Furrow10" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-309.5, 0.025, -873)
+
+[node name="Furrow11" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-304.05, 0.025, -873)
+
+[node name="Furrow12" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-298.6, 0.025, -873)
+
+[node name="Furrow13" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-293.15, 0.025, -873)
+
+[node name="Furrow14" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-287.7, 0.025, -873)
+
+[node name="Furrow15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-282.25, 0.025, -873)
+
+[node name="Furrow16" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-276.8, 0.025, -873)
+
+[node name="Furrow17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-271.35, 0.025, -873)
+
+[node name="Furrow18" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-265.9, 0.025, -873)
+
+[node name="Furrow19" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-260.45, 0.025, -873)
+
+[node name="Furrow20" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-255, 0.025, -873)
+
+[node name="Furrow21" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-249.55, 0.025, -873)
+
+[node name="Furrow22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-244.1, 0.025, -873)
+
+[node name="Furrow23" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-238.65, 0.025, -873)
+
+[node name="HayRoll0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-246.64, 0.61, -785.42)
+rotation_degrees = Vector3(0, 25, 90)
+
+[node name="HayRoll1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-316.35, 0.61, -775.25)
+rotation_degrees = Vector3(0, 173, 90)
+
+[node name="HayRoll2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-249.6, 0.61, -798.43)
+rotation_degrees = Vector3(0, 1, 90)
+
+[node name="HayRoll3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-286.43, 0.61, -861.27)
+rotation_degrees = Vector3(0, 53, 90)
+
+[node name="HayRoll4" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-352.13, 0.61, -935.2)
+rotation_degrees = Vector3(0, 162, 90)
+
+[node name="HayRoll5" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-336.88, 0.61, -764.09)
+rotation_degrees = Vector3(0, 8, 90)
+
+[node name="HayRoll6" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-271.85, 0.61, -897.05)
+rotation_degrees = Vector3(0, 53, 90)
+
+[node name="HayRoll7" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-302.51, 0.61, -861.37)
+rotation_degrees = Vector3(0, 169, 90)
+
+[node name="HayRoll8" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-327.92, 0.61, -836.85)
+rotation_degrees = Vector3(0, 10, 90)
+
+[node name="HayRoll9" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-329.13, 0.61, -847.05)
+rotation_degrees = Vector3(0, 63, 90)
+
+[node name="HayRoll10" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-318.54, 0.61, -770.14)
+rotation_degrees = Vector3(0, 130, 90)
+
+[node name="HayRoll11" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-305.38, 0.61, -798.71)
+rotation_degrees = Vector3(0, 118, 90)
+
+[node name="HayRoll12" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-325.91, 0.61, -907.6)
+rotation_degrees = Vector3(0, 59, 90)
+
+[node name="HayRoll13" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-301.37, 0.61, -855.87)
+rotation_degrees = Vector3(0, 4, 90)
+
+[node name="HayRoll14" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-315.92, 0.61, -819.41)
+rotation_degrees = Vector3(0, 107, 90)
+
+[node name="HayRoll15" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-241.42, 0.61, -872.85)
+rotation_degrees = Vector3(0, 109, 90)
+
+[node name="HayRoll16" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-339.63, 0.61, -858.27)
+rotation_degrees = Vector3(0, 47, 90)
+
+[node name="HayRoll17" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-243.62, 0.61, -852.91)
+rotation_degrees = Vector3(0, 31, 90)
+
+[node name="HayRoll18" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-299.44, 0.61, -803.27)
+rotation_degrees = Vector3(0, 90, 90)
+
+[node name="HayRoll19" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-264.05, 0.61, -806.87)
+rotation_degrees = Vector3(0, 133, 90)
+
+[node name="HayRoll20" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-234.76, 0.61, -870.23)
+rotation_degrees = Vector3(0, 160, 90)
+
+[node name="HayRoll21" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-270.3, 0.61, -914.77)
+rotation_degrees = Vector3(0, 20, 90)
+
+[node name="HayRoll22" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-270.1, 0.61, -904.43)
+rotation_degrees = Vector3(0, 100, 90)
+
+[node name="HayRoll23" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-274.06, 0.61, -774.02)
+rotation_degrees = Vector3(0, 96, 90)
+
+[node name="HayRoll24" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-303.34, 0.61, -776.71)
+rotation_degrees = Vector3(0, 59, 90)
+
+[node name="HayRoll25" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-265.57, 0.61, -849.56)
+rotation_degrees = Vector3(0, 103, 90)
+
+[node name="HayRoll26" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-318.27, 0.61, -902.59)
+rotation_degrees = Vector3(0, 95, 90)
+
+[node name="HayRoll27" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-238.33, 0.61, -849.56)
+rotation_degrees = Vector3(0, 134, 90)
+
+[node name="HayRoll28" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-328.89, 0.61, -766.61)
+rotation_degrees = Vector3(0, 4, 90)
+
+[node name="HayRoll29" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-248.71, 0.61, -836.7)
+rotation_degrees = Vector3(0, 128, 90)
+
+[node name="HayRoll30" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-274.06, 0.61, -788.2)
+rotation_degrees = Vector3(0, 158, 90)
+
+[node name="HayRoll31" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-285.72, 0.61, -927.54)
+rotation_degrees = Vector3(0, 126, 90)
+
+[node name="HayRoll32" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-277.33, 0.61, -893.94)
+rotation_degrees = Vector3(0, 83, 90)
+
+[node name="HayRoll33" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-264.21, 0.61, -761.25)
+rotation_degrees = Vector3(0, 35, 90)
+
+[node name="FarmTrack" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("1")
+position = Vector3(-371, 0.008, -778)
+
+[node name="BarnYard" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("1")
+position = Vector3(-361, 0.008, -773)
+
+[node name="HayBarn" type="Node3D" parent="."]
+position = Vector3(-358, 0, -765)
+
+[node name="Foundation" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+position = Vector3(0, -0.043, 0)
+
+[node name="RoughFloor" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("5")
+position = Vector3(0, 0.009, 0)
+
+[node name="BackWall" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("6")
+position = Vector3(0, 2.28, -4.5)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/BackWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/BackWall/Solid"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="SideWall-1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("6")
+position = Vector3(-5, 2.28, 0)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/SideWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/SideWall-1/Solid"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="FrontWall-1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("6")
+position = Vector3(-2.07, 2.28, 4.5)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/FrontWall-1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/FrontWall-1/Solid"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="SlopingRoof-1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("7")
+position = Vector3(-2.56, 5.36, 0)
+rotation_degrees = Vector3(0, 0, 17)
+
+[node name="SideWall1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("6")
+position = Vector3(5, 2.28, 0)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/SideWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/SideWall1/Solid"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="FrontWall1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("6")
+position = Vector3(3.57, 2.28, 4.5)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/FrontWall1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/FrontWall1/Solid"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="SlopingRoof1" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("7")
+position = Vector3(2.56, 5.36, 0)
+rotation_degrees = Vector3(0, 0, -17)
+
+[node name="Header" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("6")
+position = Vector3(1.5, 4.42, 4.5)
+
+[node name="Solid" type="StaticBody3D" parent="HayBarn/Header"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HayBarn/Header/Solid"]
+shape = SubResource("BoxShape3D_18")
+
+[node name="Ridge" type="MeshInstance3D" parent="HayBarn"]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("8")
+position = Vector3(0, 6.13, 0)
+
+[node name="Door" parent="HayBarn" instance=ExtResource("9")]
+scale = Vector3(0.9, 1, 1)
+position = Vector3(0.84, 0, 3.97)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="FarmSign" parent="HayBarn" instance=ExtResource("10")]
+position = Vector3(0, 3.98, 4.62)
+
+[node name="Pallet88" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-3.3, 0, -3.3)
+
+[node name="FreightCrate89" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-3.3, 0.17, -3.3)
+
+[node name="Pallet90" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-1.95, 0, -3.3)
+
+[node name="FreightCrate91" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-1.95, 0.17, -3.3)
+
+[node name="Pallet92" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-0.6, 0, -3.3)
+
+[node name="FreightCrate93" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-0.6, 0.17, -3.3)
+
+[node name="Pallet94" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-3.3, 0, -2.28)
+
+[node name="FreightCrate95" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-3.3, 0.17, -2.28)
+
+[node name="Pallet96" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-1.95, 0, -2.28)
+
+[node name="FreightCrate97" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-1.95, 0.17, -2.28)
+
+[node name="Pallet98" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-0.6, 0, -2.28)
+
+[node name="FreightCrate99" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-0.6, 0.17, -2.28)
+
+[node name="Pallet100" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-3.3, 0, -1.26)
+
+[node name="FreightCrate101" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-3.3, 0.17, -1.26)
+
+[node name="Pallet102" parent="HayBarn" instance=ExtResource("11")]
+position = Vector3(-1.95, 0, -1.26)
+
+[node name="FreightCrate103" parent="HayBarn" instance=ExtResource("12")]
+position = Vector3(-1.95, 0.17, -1.26)
+
+[node name="FarmDesk" parent="HayBarn" instance=ExtResource("13")]
+position = Vector3(3.6, 0, -2.62)
+
+[node name="BarnLogProp" parent="HayBarn" instance=ExtResource("14")]
+position = Vector3(3.6, 0.79, -2.58)
+
+[node name="BarnLog" type="Marker3D" parent="HayBarn" groups=["interaction_points"]]
+metadata/answer = "One bale count was erased and written again. The pencil tore through the paper."
+position = Vector3(3.6, 0.79, -2.13)
+
+[node name="BarnTube" parent="HayBarn" instance=ExtResource("15")]
+position = Vector3(0, 4.21, 0.2)
+
+[node name="WaterCistern" parent="." instance=ExtResource("16")]
+position = Vector3(-350, 0, -769)
+
+[node name="DieselDrum" parent="." instance=ExtResource("17")]
+position = Vector3(-351.5, 0, -768.9)
+
+[node name="Fence0" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -815)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence1" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -817.08)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence2" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -819.16)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence3" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -821.24)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence4" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -823.32)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence5" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -825.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence6" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -827.48)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence7" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -829.56)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence8" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -831.64)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence9" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -833.72)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence10" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -835.8)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence11" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -837.88)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence12" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -839.96)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence13" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -842.04)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence14" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -844.12)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence15" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -846.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Fence16" parent="." instance=ExtResource("18")]
+position = Vector3(-380, 0, -848.28)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="MeadowWind" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("19")
+volume_db = -15
+max_distance = 52
+unit_size = 6.0
+autoplay = true
+position = Vector3(-369, 2, -787)

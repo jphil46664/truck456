@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/trunk.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/deck.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.18
+top_radius = 0.12
+height = 7.6
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(2.34, 0.14, 0.16)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.09
+top_radius = 0.064
+height = 0.24
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.21
+top_radius = 0.21
+height = 0.72
+radial_segments = 12
+rings = 1
+
+[node name="UtilityPole" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 3.8, 0)
+
+[node name="Crossarm" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 6.76, 0)
+
+[node name="Insulator-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-1, 6.94, 0)
+
+[node name="Insulator0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 6.94, 0)
+
+[node name="Insulator1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(1, 6.94, 0)
+
+[node name="Transformer" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(-0.275, 5.82, 0.14)

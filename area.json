@@ -1,21 +1,248 @@
 {
   "roads": [
-    {"name":"Pine Highway","from":[0,18],"to":[0,-365]},
-    {"name":"Mill Road","from":[0,-104],"to":[-56,-104]},
-    {"name":"Meadow Road","from":[-56,-104],"to":[-56,-268]},
-    {"name":"Alder Street","from":[-56,-268],"to":[0,-268]},
-    {"name":"School Lane","from":[-56,-205],"to":[0,-205]}
+    {
+      "name": "Pine Highway",
+      "from": [
+        0,
+        80
+      ],
+      "to": [
+        0,
+        -2270
+      ]
+    },
+    {
+      "name": "Mill Road",
+      "from": [
+        0,
+        -525
+      ],
+      "to": [
+        -390,
+        -525
+      ]
+    },
+    {
+      "name": "Meadow Road",
+      "from": [
+        -390,
+        -525
+      ],
+      "to": [
+        -390,
+        -1720
+      ]
+    },
+    {
+      "name": "School Lane",
+      "from": [
+        -390,
+        -1080
+      ],
+      "to": [
+        0,
+        -1080
+      ]
+    },
+    {
+      "name": "Alder Street",
+      "from": [
+        -390,
+        -1720
+      ],
+      "to": [
+        0,
+        -1720
+      ]
+    },
+    {
+      "name": "Sawmill Spur",
+      "from": [
+        -390,
+        -1410
+      ],
+      "to": [
+        -660,
+        -1410
+      ]
+    },
+    {
+      "name": "Reservoir Track",
+      "from": [
+        -660,
+        -1410
+      ],
+      "to": [
+        -660,
+        -1720
+      ]
+    },
+    {
+      "name": "Old Mill Grade",
+      "from": [
+        -660,
+        -1720
+      ],
+      "to": [
+        -390,
+        -1720
+      ]
+    }
   ],
   "places": [
-    {"name":"Star Diner & Diesel","at":[16,-78]},
-    {"name":"Meadow Fields","at":[-38,-154]},
-    {"name":"Alder Crossing","at":[-37,-230]},
-    {"name":"Port Alder Freight","at":[16,-315]}
+    {
+      "name": "Pine turnout",
+      "at": [
+        18,
+        -138
+      ]
+    },
+    {
+      "name": "Star Diner",
+      "at": [
+        29,
+        -345
+      ]
+    },
+    {
+      "name": "Meadow farms",
+      "at": [
+        -369,
+        -805
+      ]
+    },
+    {
+      "name": "Alder Crossing",
+      "at": [
+        -367,
+        -1265
+      ]
+    },
+    {
+      "name": "Old sawmill",
+      "at": [
+        -620,
+        -1378
+      ]
+    },
+    {
+      "name": "Reservoir",
+      "at": [
+        -634,
+        -1607
+      ]
+    },
+    {
+      "name": "Port Alder freight",
+      "at": [
+        37,
+        -2039
+      ]
+    }
   ],
   "cb": [
-    ["RED FOX","Fog by Mill Road. How's Pine Highway looking?","Clear so far.","I'm taking the back road.","Keep an eye on the shoulders.","Meadow Road takes you through town."],
-    ["BLUE JAY","Deer in the fields tonight, driver.","Thanks, I'll slow down.","Which way to freight?","Much appreciated. Safe travels.","Alder Street takes you back to Pine. Head north from there."],
-    ["TIN CAN","Anybody know if Star Diner is open?","The lights are on.","Haven't been there yet.","Copy. I'll pull in for coffee.","Guess I'll find out. See you up the road."]
+    [
+      "RED FOX",
+      "Fog by Mill Road. How's Pine Highway looking?",
+      "Clear so far.",
+      "I'm taking the back road.",
+      "Keep an eye on the shoulders.",
+      "Meadow Road takes you through town."
+    ],
+    [
+      "BLUE JAY",
+      "Deer in the fields tonight, driver.",
+      "Thanks, I'll slow down.",
+      "Which way to freight?",
+      "Much appreciated. Safe travels.",
+      "Alder Street takes you back to Pine. Head north from there."
+    ],
+    [
+      "TIN CAN",
+      "Anybody know if Star Diner is open?",
+      "The lights are on.",
+      "Haven't been there yet.",
+      "Copy. I'll pull in for coffee.",
+      "Guess I'll find out. See you up the road."
+    ]
   ],
-  "crossings": [[0,-146],[-56,-176],[0,-247]]
+  "crossings": [
+    [
+      0,
+      -670
+    ],
+    [
+      -390,
+      -920
+    ],
+    [
+      0,
+      -1495
+    ],
+    [
+      -660,
+      -1580
+    ],
+    [
+      0,
+      -1885
+    ]
+  ],
+  "traffic": [
+    [
+      [
+        -1.85,
+        -2215
+      ],
+      [
+        -1.85,
+        62
+      ],
+      12.0
+    ],
+    [
+      [
+        1.85,
+        62
+      ],
+      [
+        1.85,
+        -2215
+      ],
+      11.0
+    ],
+    [
+      [
+        -391.8,
+        -538
+      ],
+      [
+        -391.8,
+        -1706
+      ],
+      8.0
+    ],
+    [
+      [
+        -388.2,
+        -1706
+      ],
+      [
+        -388.2,
+        -538
+      ],
+      7.5
+    ],
+    [
+      [
+        1.85,
+        58
+      ],
+      [
+        1.85,
+        -2205
+      ],
+      9.5
+    ]
+  ]
 }

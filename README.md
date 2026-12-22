@@ -1,50 +1,79 @@
-# Night Haul 3D
+# Night Haul 3D — Port Alder district
 
-Godot 4.7 desktop prototype. Import project.godot, then press F5.
+A first-person night freight run. The job still takes you from Pine Highway to
+Port Alder Freight, with Star Diner, fuel, a hitchhiker, traffic, deer, music,
+CB replies and changing weather. This expansion adds optional stops, shortcuts
+and small details to examine. There is no new authored crime plot.
 
-## Drive the district
+## Play
 
-Start on Pine Highway. Use the paper map (M) and signs to find the depot.
-Turn at Mill Road for the fields and town via Meadow Road. Alder Street
-returns to Pine Highway. School Lane connects back midway.
+Import `project.godot` in Godot 4.7 and press **F5**. To explore the whole district,
+take the Mill Road turnoff after the diner and follow Meadow Road through the
+farms and Alder Crossing. Sawmill Spur leads to the mill and reservoir.
+Old Mill Grade reconnects to Alder Street. You can also stay on Pine Highway
+or cut back via School Lane.
 
-- W/S accelerate and reverse, A/D steer, Space brakes.
-- E enters/exits a stopped truck or interacts at a nearby spot.
-- Walk with WASD, hold Shift to run, F toggles the flashlight.
-- R tunes the music radio, V mutes it. CB is a separate channel.
-- 1 and 2 answer CB messages while driving. Calls are text with an audio squelch.
-- T previews the next weather mode. Weather also cycles during the drive.
-- Esc releases the mouse, click the game to capture it again.
-
-## Make it yours
-
-| File | Purpose |
+| Key | Action |
 | --- | --- |
-| project.godot | Startup scene, resolution and renderer |
-| world.tscn | Main scene and CustomScenery node for your assets |
-| world.gd | Cab, driving, walking, interaction, diner, fuel, depot and music |
-| area.json | Road endpoints and names, paper map landmarks, deer crossings and CB lines |
-| district.gd | Roads, scenery, traffic, deer, CB, weather and ambience |
-| atlas.gd | Paper map drawing and rain overlay |
-| content.json | Placeholder stop dialogue and music station names |
-| export_presets.cfg | macOS export configuration |
+| Mouse | Look |
+| W/S / A/D | Accelerate or reverse / steer. WASD walks when on foot. |
+| Space | Brake |
+| E | Enter or exit a stopped truck, use a stop, or inspect a nearby object |
+| M | Open the area map. Road signs are your reference. |
+| Shift / F | Run / flashlight |
+| R / V | Tune music / mute music |
+| 1 / 2 | Answer a CB call while driving |
+| T | Cycle the weather for preview |
+| Esc | Release the cursor. Click to recapture. |
 
-Road endpoints in area.json are [X,Z]. Roads are axis-aligned. Negative Z is
-north on the paper map. Map landmarks are labels. To physically move the diner
-or depot too, update build_route in world.gd. Traffic currently follows four
-scripted lane paths in build_traffic in district.gd. If changing a road there,
-adjust its traffic paths and junction signs as needed.
+## Edit in Godot
 
-Add visible, editable objects under CustomScenery in the Godot editor. The demo
-scenery is generated at launch. Give buildings StaticBody3D collision shapes
-if you want them to block the player. Keep your artwork in an assets folder
-and commit its source files and Godot UID files. Ignore the .godot cache and builds.
+- `world.tscn` composes the district. Each child under the root points to a source
+  scene under `areas/`. Open an area scene directly to move its doors, walls,
+  light fixtures, furniture and markers. Read the scene name in the Inspector
+  before editing an instance. Edit the prop source to change every instance,
+  or enable Editable Children if you need an override on one instance.
+- `areas/road_network.tscn` holds the terrain, roads, painted lines and signage.
+  `area.json` holds the separate map plans, CB lines, lanes and deer spawn
+  coordinates. After relocating a junction, update its matching entries in the
+  JSON. Positions use meters and `[X,Z]`, with negative Z pointing north.
+- `assets/props/` contains reusable PackedScenes for furniture, doors, lights,
+  signage, vegetation, vehicles and more. `assets/models/` contains imported
+  GLBs. `assets/materials/` holds shared materials.
+- For an inspectable object, create a Marker3D, put it in the
+  `interaction_points` group, give it a unique node name, and add string metadata
+  named `answer`. Put the marker within reach of where the player stands.
+  The built-in diner, fuel, passenger and depot markers have fixed names used
+  by the interaction logic.
+- Adjust max truck speed, fuel consumption, and reach on the scene root in the
+  Inspector. Change lamp energy or range on a light node. `content.json` still
+  owns the original stop dialogue and station names.
+- `world.gd` manages drive, walk and stop interactions. `district.gd` manages traffic,
+  deer, audio and weather. `atlas.gd` draws the paper map and rain. These scripts
+  do not generate or overwrite the area scenes.
+- The previous PDF guide in `docs/` covers the earlier prototype. Use this README
+  for the current scene layout.
 
-## Work together on GitHub
+Use GitHub Desktop to fetch and switch branches, edit in Godot, then commit and
+push your scenes. Keep `.godot/` and exported builds out of Git. For collaboration,
+branch from the latest agreed desktop commit and review larger changes in pull
+requests. The existing browser demo on `gh-pages` has its own files.
 
-Keep the desktop project on the desktop-3d branch of truck456. Pull the latest
-commit before opening Godot. After saving a change, review the files, commit,
-and push with GitHub Desktop. For a larger change, branch from desktop-3d and
-open a pull request against desktop-3d. Share the branch or PR link and describe
-what you want the new feature to do. Changes to desktop-3d are separate from
-the older browser game on gh-pages.
+## Build and validate
+
+The project uses Godot 4.7 Compatibility. Install matching export templates,
+then use the macOS or Web presets in Project → Export. The Web preset disables
+threads and GDExtensions, so it can be served by static hosting without
+cross-origin isolation. Serve the full exported directory over HTTP. Click the
+game canvas once to enable pointer lock and audio.
+
+```sh
+godot --headless --path . --editor --import --quit
+godot --headless --path . --script res://tests/district_smoke.gd
+godot --headless --path . --export-release Web /absolute/export/folder/index.html
+```
+
+All area scenes are instanced at load. Shared textures, simple collisions,
+a short camera range, fog, and distance cutoffs on foliage limit rendering
+cost. Profile on target hardware before increasing light counts or draw
+distances. See [asset sources](assets/SOURCES.md) for licenses.

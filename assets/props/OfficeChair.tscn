@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/vinyl.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.037, 0.46, 0.034)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.42, 0.067, 0.39)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.42, 0.24, 0.055)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.036, 0.33, 0.036)
+
+[node name="OfficeChair" type="Node3D"]
+
+[node name="Leg-0_17_-0_17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.17, 0.23, -0.17)
+
+[node name="Leg-0_17_0_17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.17, 0.23, 0.17)
+rotation_degrees = Vector3(8, 0, 0)
+
+[node name="Leg0_17_-0_17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.17, 0.23, -0.17)
+
+[node name="Leg0_17_0_17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.17, 0.23, 0.17)
+rotation_degrees = Vector3(8, 0, 0)
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.44, 0)
+
+[node name="Backrest" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0, 0.72, -0.188)
+rotation_degrees = Vector3(-9, 0, 0)
+
+[node name="Stay-0_15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("1")
+position = Vector3(-0.15, 0.6, -0.19)
+
+[node name="Stay0_15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("1")
+position = Vector3(0.15, 0.6, -0.19)

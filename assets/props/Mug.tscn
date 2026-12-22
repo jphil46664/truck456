@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.043
+top_radius = 0.051
+height = 0.092
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.044
+top_radius = 0.044
+height = 0.004
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.021, 0.025, 0.02)
+
+[node name="CoffeeMug" type="Node3D"]
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.055, 0)
+
+[node name="Coffee" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.101, 0)
+
+[node name="Handle0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0.054, 0.078, 0)
+rotation_degrees = Vector3(0, 0, -32)
+
+[node name="Handle1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0.068, 0.056, 0)
+
+[node name="Handle2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0.054, 0.033, 0)
+rotation_degrees = Vector3(0, 0, 32)

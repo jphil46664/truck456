@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/warm.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.42, 0.117, 0.26)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.024
+top_radius = 0.024
+height = 1.23
+radial_segments = 12
+rings = 1
+
+[node name="FluorescentFixture" type="Node3D"]
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.03, 0)
+
+[node name="Tube-0_067" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, -0.045, -0.067)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="Tube0_067" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, -0.045, 0.067)
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="TubeLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 1.35
+omni_range = 8
+shadow_enabled = false
+position = Vector3(0, -0.17, 0)

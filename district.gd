@@ -24,8 +24,7 @@ var deer_parts: Array[Node3D] = []
 func setup(host: Node3D):
 	world = host
 	layout = JSON.parse_string(FileAccess.get_file_as_string("res://area.json"))
-	build_roads()
-	build_district()
+	road_material = preload("res://assets/materials/ash.tres")
 	build_traffic()
 	storm_audio = make_audio(true)
 	cb_audio = make_audio(false)
@@ -70,122 +69,14 @@ func make_audio(weather_loop: bool) -> AudioStreamPlayer:
 	add_child(player)
 	return player
 
-func slab(at: Vector3, size: Vector3, color: Color, solid := false, emission := false) -> MeshInstance3D:
-	return world.block(world,at,size,color,solid,emission)
-
-func sign_on(at: Vector3, words: String, angle := 0.0):
-	slab(at+Vector3(0,-.8,0),Vector3(.1,2.4,.1),Color("#514b4c"))
-	var board := slab(at,Vector3(3.2,.53,.12),Color("#294d42"))
-	board.rotation.y = angle
-	world.signboard(at + Vector3(sin(angle),0,cos(angle))*.065,words,angle)
-
-func build_roads():
-	road_material = StandardMaterial3D.new()
-	road_material.albedo_color = Color("#353744")
-	road_material.roughness = .86
-	for segment in layout.roads:
-		var a := Vector3(segment.from[0],.02,segment.from[1])
-		var b := Vector3(segment.to[0],.02,segment.to[1])
-		var length := a.distance_to(b)
-		var heading := (b-a).normalized()
-		var axis := heading.cross(Vector3.UP)
-		var asphalt := slab((a+b)/2,Vector3(8,.018,length),Color.WHITE)
-		asphalt.rotation.y = atan2(heading.x,heading.z)
-		asphalt.material_override = road_material
-		for i in range(1,int(length/5)):
-			var center := a+heading*(i*5)
-			if at_junction(center):
-				continue
-			var dash := slab(center+Vector3.UP*.016,Vector3(.12,.008,2.6),Color("#bf9e62"))
-			dash.rotation.y = asphalt.rotation.y
-			for side in [-1,1]:
-				var edge := slab(center+axis*side*3.73+Vector3.UP*.016,Vector3(.075,.008,4.99),Color("#857b75"))
-				edge.rotation.y = asphalt.rotation.y
-	for i in range(1,layout.roads.size()):
-		var segment: Dictionary = layout.roads[i]
-		var at: Array = segment.from
-		var end: Array = segment.to
-		sign_on(Vector3(at[0]+5.1,2.3,at[1]+4.9),segment.name)
-		sign_on(Vector3(end[0]+5.1,2.3,end[1]+4.9),segment.name,PI)
-
-func at_junction(p: Vector3) -> bool:
-	for z in [-104,-205,-268]:
-		if absf(p.z-z)<6 and p.x>=-61 and p.x<=5:
-			return true
-	return false
-
-func build_district():
-	var grass := Color("#383b2d")
-	slab(Vector3(-29,-.019,-155),Vector3(43,.027,80),grass)
-	for i in range(15):
-		slab(Vector3(-48+i*2.7,.008,-154),Vector3(.94,.013,76),Color("#494333") if i%2 else Color("#4c4936"))
-	for z in range(-189,-113,4):
-		for x in [-50,-8]:
-			slab(Vector3(x,.46,z),Vector3(.13,.96,.15),Color("#615244"))
-			slab(Vector3(x,.59,z-2),Vector3(.08,.095,4),Color("#594739"))
-	sign_on(Vector3(-50,2.25,-193),"MEADOW ROAD")
-	sign_on(Vector3(5,2.3,-28),"PINE HIGHWAY")
-	sign_on(Vector3(5,2.3,-99),"MILL ROAD")
-	sign_on(Vector3(5,2.3,-201),"SCHOOL LANE")
-	sign_on(Vector3(5,2.3,-264),"ALDER STREET")
-	sign_on(Vector3(-50,2.3,-214),"ALDER CROSSING")
-	for i in range(7):
-		var x := -44.0 + i*5.4
-		var height := 3.2 + i%3*.55
-		slab(Vector3(x,height*.5,-218),Vector3(4.7,height,8),Color("#514c55").lightened(i*.035),true)
-		slab(Vector3(x,height+.14,-218),Vector3(5,.28,8.35),Color("#282735"))
-		for floor_index in range(2):
-			for side in [-1,1]:
-				slab(Vector3(x+side*1.03,1.35+floor_index*1.46,-213.96),Vector3(.88,.7,.095),Color("#bb8758") if (i+side+floor_index)%3 else Color("#282731"),false,true)
-		slab(Vector3(x,.73,-213.91),Vector3(.72,1.5,.1),Color("#2b2530"))
-		if i%2==0:
-			slab(Vector3(x,1.25,-210.5),Vector3(.12,2.5,.12),Color("#383644"))
-			slab(Vector3(x,2.55,-210.5),Vector3(.35,.15,.35),Color("#ffd19a"),false,true)
-			world.light_at(Vector3(x,2.45,-210.5),Color("#ffb47a"),.85,10)
-	for x in [9.0,12.0,15.0,18.0,21.0]:
-		slab(Vector3(x,3.8,-65),Vector3(2.96,.28,5.8),Color("#923d3c"))
-		slab(Vector3(x,3.66,-62.06),Vector3(2.94,.09,.08),Color("#f18e62"),false,true)
-	for x in [9.0,21.0]:
-		slab(Vector3(x,1.8,-64),Vector3(.23,3.6,.24),Color("#8d8170"),true)
-		world.light_at(Vector3(x,3.51,-64),Color("#ffc087"),1.4,11)
-	for i in range(9):
-		slab(Vector3(12+i*1.1,.035,-306.5),Vector3(.07,.01,4.4),Color("#d6aa59"))
-	for i in range(12):
-		var hill := MeshInstance3D.new()
-		var silhouette := SphereMesh.new()
-		silhouette.radius = 1
-		silhouette.height = 2
-		silhouette.radial_segments = 8
-		silhouette.rings = 4
-		hill.mesh = silhouette
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("#323444")
-		hill.material_override = material
-		world.add_child(hill)
-		hill.position = Vector3(-120+i*23,-4,-399-i%3*13)
-		hill.scale = Vector3(27,14+i%4*5,26)
-
 func build_traffic():
-	var paths := [
-		[Vector3(-1.85,0,-361),Vector3(-1.85,0,15)],
-		[Vector3(1.85,0,15),Vector3(1.85,0,-361)],
-		[Vector3(-57.8,0,-105),Vector3(-57.8,0,-267)],
-		[Vector3(-54.2,0,-267),Vector3(-54.2,0,-105)]
-	]
-	for i in range(4):
+	for i in range(layout.traffic.size()):
+		var lane: Array = layout.traffic[i]
 		var body := CharacterBody3D.new()
 		body.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 		world.add_child(body)
-		var paint := Color(["#584d71","#7d5039","#44576c","#655d51"][i])
-		world.collider(body,Vector3(1.8,1.35,3.8),Vector3(0,.66,0))
-		world.block(body,Vector3(0,.53,0),Vector3(1.82,.61,3.8),paint)
-		world.block(body,Vector3(0,1.02,.37),Vector3(1.65,.53,1.74),Color("#303d50"))
-		world.block(body,Vector3(0,1.32,.42),Vector3(1.68,.09,1.54),paint.lightened(.2))
-		for side in [-1,1]:
-			for z in [-1.12,1.16]:
-				world.block(body,Vector3(side*.88,.3,z),Vector3(.32,.54,.56),Color("#171820"))
-			world.block(body,Vector3(side*.65,.62,-1.92),Vector3(.42,.18,.08),Color("#fff0b0"),false,true)
-			world.block(body,Vector3(side*.68,.56,1.92),Vector3(.36,.15,.08),Color("#f13f30"),false,true)
+		world.collider(body,Vector3(1.95,1.4,4.23),Vector3(0,.72,0))
+		body.add_child(preload("res://assets/props/RoadSedan.tscn").instantiate())
 		var beam := SpotLight3D.new()
 		body.add_child(beam)
 		beam.position = Vector3(0,.67,-1.98)
@@ -194,11 +85,11 @@ func build_traffic():
 		beam.light_energy = 2.4
 		beam.spot_angle = 33
 		beam.spot_range = 29
-		var from: Vector3 = paths[i][0]
-		var to: Vector3 = paths[i][1]
-		body.position = from.lerp(to,[.82,.22,.52,.45][i])
+		var from := Vector3(lane[0][0],0,lane[0][1])
+		var to := Vector3(lane[1][0],0,lane[1][1])
+		body.position = from.lerp(to,[.91,.31,.52,.45,.69][i%5])
 		body.look_at(body.position+(to-from).normalized())
-		cars.append({"body":body,"from":from,"to":to,"pace":8.0+i*.7})
+		cars.append({"body":body,"from":from,"to":to,"pace":float(lane[2])})
 
 func move_traffic():
 	for car in cars:
@@ -263,8 +154,8 @@ func update_weather(dt: float):
 		set_weather((weather+1)%3)
 	rain = move_toward(rain,[0.0,.48,1.0][weather],dt*.5)
 	var env: Environment = world.get_node("Atmosphere").environment
-	env.fog_density = lerpf(.006,.029,rain)
-	env.fog_light_color = Color("#554052").lerp(Color("#4b526a"),rain)
+	env.fog_density = lerpf(.0049,.017,rain)
+	env.fog_light_color = Color("#24293b").lerp(Color("#353f51"),rain)
 	road_material.roughness = lerpf(.89,.22,rain)
 	road_material.albedo_color = Color("#393945").lerp(Color("#242734"),rain)
 	storm_audio.volume_db = lerpf(-60,-19,rain)

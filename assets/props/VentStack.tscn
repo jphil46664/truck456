@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.143
+top_radius = 0.143
+height = 1.8
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.168
+top_radius = 0.168
+height = 0.075
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.161
+top_radius = 0.234
+height = 0.14
+radial_segments = 12
+rings = 1
+
+[node name="VentStack" type="Node3D"]
+
+[node name="VerticalStack" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.97, 0)
+
+[node name="Band0_21" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.21, 0)
+
+[node name="Band0_78" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.78, 0)
+
+[node name="Band1_66" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 1.66, 0)
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 1.95, 0)

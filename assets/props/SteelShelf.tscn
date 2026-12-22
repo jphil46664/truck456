@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.039, 1.81, 0.039)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.14, 0.033, 0.51)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.14, 0.064, 0.023)
+
+[node name="SteelShelf" type="Node3D"]
+
+[node name="Upright-0_54_-0_22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.54, 0.905, -0.22)
+
+[node name="Upright-0_54_0_22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-0.54, 0.905, 0.22)
+
+[node name="Upright0_54_-0_22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.54, 0.905, -0.22)
+
+[node name="Upright0_54_0_22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0.54, 0.905, 0.22)
+
+[node name="Shelf0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.16, 0)
+
+[node name="Lip0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 0.181, 0.246)
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.54, 0)
+
+[node name="Lip1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 0.561, 0.246)
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.92, 0)
+
+[node name="Lip2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 0.941, 0.246)
+
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 1.3, 0)
+
+[node name="Lip3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 1.321, 0.246)
+
+[node name="Shelf4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 1.68, 0)
+
+[node name="Lip4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 1.701, 0.246)
