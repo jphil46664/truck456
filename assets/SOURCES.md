@@ -1,0 +1,37 @@
+# Asset sources
+
+Poly Haven albedo images are CC0. Source asset pages and files follow.
+
+- **concrete** [asset page](https://polyhaven.com/a/concrete_floor_02) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg)
+- **road** [asset page](https://polyhaven.com/a/asphalt_02) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg)
+- **brick** [asset page](https://polyhaven.com/a/brick_wall_001) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_wall_001/brick_wall_001_diffuse_1k.jpg)
+- **wood** [asset page](https://polyhaven.com/a/wood_planks_grey) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_grey/wood_planks_grey_diff_1k.jpg)
+- **earth** [asset page](https://polyhaven.com/a/forest_floor) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_diff_1k.jpg)
+- **metal** [asset page](https://polyhaven.com/a/corrugated_iron_02) · [1K albedo](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron_02/corrugated_iron_02_diff_1k.jpg)
+
+Except for the CC0 model entries below, meshes, signs, generated textures and synthesized audio in this project are original to this project.
+
+## CC0 props
+
+Original unmodified mesh geometry from Poly Haven, repacked as GLB with 512 px textures.
+
+- [metal_toolbox](https://polyhaven.com/a/metal_toolbox) · [source glTF](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_toolbox/metal_toolbox_1k.gltf)
+- [metal_trash_can](https://polyhaven.com/a/metal_trash_can) · [source glTF](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_trash_can/metal_trash_can_1k.gltf)
+- [oil_tin](https://polyhaven.com/a/oil_tin) · [source glTF](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/oil_tin/oil_tin_1k.gltf)
+- [industrial_wall_lamp](https://polyhaven.com/a/industrial_wall_lamp) · [source glTF](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_wall_lamp/industrial_wall_lamp_1k.gltf)
+- [wooden_crate_01](https://polyhaven.com/a/wooden_crate_01) · [source glTF](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_crate_01/wooden_crate_01_1k.gltf)
+
+Poly Haven licenses these assets under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The corresponding asset pages list contributors and previews. The standalone
+build uses Godot, whose license and third-party notices accompany the app.
+
+## Remaining art work
+
+The majority of the library consists of modular original Godot scenes. Their
+silhouettes and materials are designed for the current low-poly art direction.
+The scanned props are set dressing highlights. Assets still worth commissioning
+or sourcing for a more realistic production build include an animated deer and
+human character, a period truck dashboard with rigged instruments and mirrors,
+a detailed town storefront kit, branching conifer meshes with foliage LODs, and
+custom motel, diner kitchen and warehouse assets. The sound library currently
+uses generated ambience, so real vehicle and field recordings would broaden it.

@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/paper.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.23, 0.024, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.13, 0.001, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.148, 0.001, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.166, 0.001, 0.002)
+
+[node name="Ledger" type="Node3D"]
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.012, 0)
+rotation_degrees = Vector3(0, 8, 0)
+
+[node name="Type" type="Label3D" parent="."]
+text = "DELIVERIES"
+font_size = 32
+pixel_size = 0.00125
+modulate = Color(0.29, 0.23, 0.19, 1)
+outline_size = 4
+position = Vector3(0, 0.026, -0.058)
+rotation_degrees = Vector3(-90, 0, 0)
+
+[node name="Ink0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, -0.017)
+
+[node name="Ink1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, -0.002)
+
+[node name="Ink2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.013)
+
+[node name="Ink3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.028)
+
+[node name="Ink4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.043)
+
+[node name="Ink5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.058)
+
+[node name="Ink6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.073)
+
+[node name="Ink7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0.004, 0.025, 0.088)

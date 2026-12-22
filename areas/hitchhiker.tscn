@@ -1,0 +1,140 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/gravel.tres" id="1"]
+[ext_resource type="PackedScene" path="res://assets/props/ParkingLight.tscn" id="2"]
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/paper.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="7"]
+[ext_resource type="PackedScene" path="res://assets/props/Thermos.tscn" id="8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(8, 0.012, 31)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.254
+height = 0.59
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.141
+height = 0.32
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.154
+top_radius = 0.129
+height = 0.1
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.216, 0.027, 0.154)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+bottom_radius = 0.077
+top_radius = 0.102
+height = 0.492
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+radius = 0.053
+height = 0.133
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+bottom_radius = 0.084
+top_radius = 0.106
+height = 0.802
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.18, 0.15, 0.318)
+
+[node name="RoadsideHitchhiker" type="Node3D"]
+
+[node name="RoadPullout" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(7.4, 0.008, -1567)
+
+[node name="OldPulloutLamp" parent="." instance=ExtResource("2")]
+position = Vector3(10.2, 0, -1575)
+
+[node name="Person" type="Node3D" parent="."]
+position = Vector3(7.5, 0, -1569)
+rotation_degrees = Vector3(0, -22, 0)
+
+[node name="Torso" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("SphereMesh_2")
+material_override = ExtResource("3")
+position = Vector3(0, 1.29, 0)
+
+[node name="Face" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("SphereMesh_3")
+material_override = ExtResource("4")
+position = Vector3(0, 1.655, 0.016)
+
+[node name="Cap" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("5")
+position = Vector3(0, 1.81, -0.01)
+
+[node name="Peak" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("5")
+position = Vector3(0, 1.805, 0.111)
+
+[node name="CoatSleeve-1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("3")
+position = Vector3(-0.26, 1.22, 0.004)
+rotation_degrees = Vector3(0, 0, -13)
+
+[node name="Hand-1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("SphereMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.31, 0.95, 0.011)
+
+[node name="Trouser-1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("CylinderMesh_8")
+material_override = ExtResource("6")
+position = Vector3(-0.103, 0.486, 0)
+
+[node name="Boot-1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("7")
+position = Vector3(-0.103, 0.082, 0.056)
+
+[node name="CoatSleeve1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("3")
+position = Vector3(0.26, 1.22, 0.004)
+rotation_degrees = Vector3(0, 0, 13)
+
+[node name="Hand1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("SphereMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.31, 0.95, 0.011)
+
+[node name="Trouser1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("CylinderMesh_8")
+material_override = ExtResource("6")
+position = Vector3(0.103, 0.486, 0)
+
+[node name="Boot1" type="MeshInstance3D" parent="Person"]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("7")
+position = Vector3(0.103, 0.082, 0.056)
+
+[node name="passenger" type="Marker3D" parent="." groups=["interaction_points"]]
+position = Vector3(7.5, 0, -1568.2)
+
+[node name="PassengerThermos" parent="." instance=ExtResource("8")]
+position = Vector3(8.23, 0.02, -1568.5)

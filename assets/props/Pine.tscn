@@ -1,0 +1,116 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/trunk.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/leaves.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.28
+top_radius = 0.12
+height = 6
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 2.42
+top_radius = 0.051
+height = 3.08
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 2.13
+top_radius = 0.051
+height = 2.9
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 1.8399999999999999
+top_radius = 0.051
+height = 2.72
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+bottom_radius = 1.55
+top_radius = 0.051
+height = 2.54
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+bottom_radius = 1.26
+top_radius = 0.051
+height = 2.3600000000000003
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+bottom_radius = 0.97
+top_radius = 0.051
+height = 2.18
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+bottom_radius = 0.6800000000000002
+top_radius = 0.051
+height = 2.0
+radial_segments = 12
+rings = 1
+
+[node name="Pine" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+visibility_range_end = 210.0
+position = Vector3(0, 3, 0)
+
+[node name="Whorl0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0, 3.05, 0)
+
+[node name="Whorl1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.10912, 3.93, 0)
+rotation_degrees = Vector3(0, 35, 2.5244)
+
+[node name="Whorl2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.090816, 4.81, 0)
+rotation_degrees = Vector3(0, 70, 2.7279)
+
+[node name="Whorl3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.03353, 5.69, 0)
+rotation_degrees = Vector3(0, 105, 0.42336)
+
+[node name="Whorl4" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(0.11872, 6.57, 0)
+rotation_degrees = Vector3(0, 140, -2.2704)
+
+[node name="Whorl5" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_7")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.065283, 7.45, 0)
+rotation_degrees = Vector3(0, 175, -2.8768)
+
+[node name="Whorl6" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_8")
+material_override = ExtResource("2")
+visibility_range_end = 210.0
+position = Vector3(-0.064389, 8.33, 0)
+rotation_degrees = Vector3(0, 210, -0.83825)

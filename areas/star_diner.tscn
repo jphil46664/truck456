@@ -1,0 +1,691 @@
+[gd_scene load_steps=84 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/oil_tin.glb" id="Dress_2"]
+[ext_resource type="PackedScene" path="res://assets/models/industrial_wall_lamp.glb" id="Dress_1"]
+[ext_resource type="PackedScene" path="res://assets/models/metal_trash_can.glb" id="Dress_0"]
+[ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/white.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/concrete.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/tiles.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/brick.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/window.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="8"]
+[ext_resource type="Material" path="res://assets/materials/wall.tres" id="9"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceDoor.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://assets/props/DinerSign.tscn" id="11"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="12"]
+[ext_resource type="PackedScene" path="res://assets/props/FluorescentFixture.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceCounter.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://assets/props/CounterStool.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://assets/props/MenuBoard.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://assets/props/CashRegister.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://assets/props/CoffeeBrewer.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://assets/props/CoffeePot.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://assets/props/WallClock.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://assets/props/Radiator.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://assets/props/Payphone.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://assets/props/CigaretteMachine.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://assets/props/SteelShelf.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://assets/props/CBBaseStation.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://assets/props/DinerTable.tscn" id="27"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="28"]
+[ext_resource type="PackedScene" path="res://assets/props/Ketchup.tscn" id="29"]
+[ext_resource type="PackedScene" path="res://assets/props/Mustard.tscn" id="30"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceTicket.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://assets/props/Newspaper.tscn" id="32"]
+[ext_resource type="AudioStream" path="res://assets/audio/vent.wav" id="33"]
+[ext_resource type="AudioStream" path="res://assets/audio/rain_gutter.wav" id="34"]
+[ext_resource type="PackedScene" path="res://assets/props/DieselPump.tscn" id="35"]
+[ext_resource type="PackedScene" path="res://assets/props/Bollard.tscn" id="36"]
+[ext_resource type="PackedScene" path="res://assets/props/VendingMachine.tscn" id="37"]
+[ext_resource type="PackedScene" path="res://assets/props/ParkingLight.tscn" id="38"]
+[ext_resource type="PackedScene" path="res://assets/props/TrashCan.tscn" id="39"]
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="40"]
+[ext_resource type="PackedScene" path="res://assets/props/VentStack.tscn" id="41"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(32, 0.012, 31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.075, 0.006, 5.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(13, 0.012, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(15.3, 0.09, 12.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(15, 0.015, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(15, 3.35, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(15, 3.35, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.22, 3.35, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(0.22, 3.35, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.1, 0.12, 12.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(9.85, 0.94, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(9.85, 0.94, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(9.85, 0.74, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(9.85, 0.74, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(9.85, 1.26, 0.092)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(9.85, 1.26, 0.092)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(9.85, 0.1, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.068, 1.37, 0.154)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.07, 2.46, 0.298)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(3.85, 0.94, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+size = Vector3(3.85, 0.94, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(3.85, 0.74, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
+size = Vector3(3.85, 0.74, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(3.85, 1.26, 0.092)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
+size = Vector3(3.85, 1.26, 0.092)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(3.85, 0.1, 0.33)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(1.3, 1, 0.29)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(1.3, 1, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(15.54, 0.11, 12.54)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(15.76, 0.17, 12.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(15.76, 0.2, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(15.52, 0.184, 3.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(15.52, 0.075, 0.075)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34"]
+bottom_radius = 0.1
+top_radius = 0.1
+height = 2.96
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(10, 0.016, 2.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(0.23, 4, 0.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_37"]
+size = Vector3(0.23, 4, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(11.5, 0.29, 5.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(11.5, 0.32, 0.14)
+
+[node name="StarDinerAndDiesel" type="Node3D"]
+
+[node name="Forecourt" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(19, 0.008, -327)
+
+[node name="ForecourtStripe0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(5.3, 0.018, -316.77)
+
+[node name="ForecourtStripe1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(8.5, 0.018, -316.77)
+
+[node name="ForecourtStripe2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(11.7, 0.018, -316.77)
+
+[node name="ForecourtStripe3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(14.9, 0.018, -316.77)
+
+[node name="ForecourtStripe4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(18.1, 0.018, -316.77)
+
+[node name="ForecourtStripe5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(21.3, 0.018, -316.77)
+
+[node name="ForecourtStripe6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(24.5, 0.018, -316.77)
+
+[node name="ForecourtStripe7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(27.7, 0.018, -316.77)
+
+[node name="ForecourtStripe8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(30.9, 0.018, -316.77)
+
+[node name="Driveway" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(4, 0.008, -319)
+
+[node name="Diner" type="Node3D" parent="."]
+position = Vector3(22, 0, -352)
+
+[node name="Foundation" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+position = Vector3(0, -0.045, 0)
+
+[node name="InteriorFloor" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+position = Vector3(0, 0.009, 0)
+
+[node name="RearWall" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 1.675, -6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/RearWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/RearWall/Solid"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="WestWall" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("5")
+position = Vector3(-7.5, 1.675, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/WestWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/WestWall/Solid"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="WestGutter" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("6")
+position = Vector3(-7.74, 3.41, 0)
+
+[node name="EastWall" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("5")
+position = Vector3(7.5, 1.675, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/EastWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/EastWall/Solid"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="EastGutter" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("6")
+position = Vector3(7.74, 3.41, 0)
+
+[node name="FrontPlinth0" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("5")
+position = Vector3(-2.575, 0.47, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/FrontPlinth0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/FrontPlinth0/Solid"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="FrontLintel0" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+position = Vector3(-2.575, 2.98, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/FrontLintel0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/FrontLintel0/Solid"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="GlassMulled0" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("7")
+position = Vector3(-2.575, 1.58, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/GlassMulled0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/GlassMulled0/Solid"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="Sill0" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("6")
+position = Vector3(-2.575, 0.96, 6.08)
+
+[node name="Mullion0_1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(-6.0929, 1.62, 6.069)
+
+[node name="Mullion0_2" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(-4.6857, 1.62, 6.069)
+
+[node name="Mullion0_3" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(-3.2786, 1.62, 6.069)
+
+[node name="Mullion0_4" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(-1.8714, 1.62, 6.069)
+
+[node name="Mullion0_5" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(-0.46429, 1.62, 6.069)
+
+[node name="Mullion0_6" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(0.94286, 1.62, 6.069)
+
+[node name="Jamb0_-7_5" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("6")
+position = Vector3(-7.5, 1.23, 6)
+
+[node name="Jamb0_2_35" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("6")
+position = Vector3(2.35, 1.23, 6)
+
+[node name="FrontPlinth1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_20")
+material_override = ExtResource("5")
+position = Vector3(5.575, 0.47, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/FrontPlinth1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/FrontPlinth1/Solid"]
+shape = SubResource("BoxShape3D_21")
+
+[node name="FrontLintel1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("5")
+position = Vector3(5.575, 2.98, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/FrontLintel1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/FrontLintel1/Solid"]
+shape = SubResource("BoxShape3D_23")
+
+[node name="GlassMulled1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_24")
+material_override = ExtResource("7")
+position = Vector3(5.575, 1.58, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/GlassMulled1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/GlassMulled1/Solid"]
+shape = SubResource("BoxShape3D_25")
+
+[node name="Sill1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_26")
+material_override = ExtResource("6")
+position = Vector3(5.575, 0.96, 6.08)
+
+[node name="Mullion1_1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(4.9333, 1.62, 6.069)
+
+[node name="Mullion1_2" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("8")
+position = Vector3(6.2167, 1.62, 6.069)
+
+[node name="Jamb1_3_65" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("6")
+position = Vector3(3.65, 1.23, 6)
+
+[node name="Jamb1_7_5" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("6")
+position = Vector3(7.5, 1.23, 6)
+
+[node name="DoorHeader" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("5")
+position = Vector3(3, 2.6, 6)
+
+[node name="Solid" type="StaticBody3D" parent="Diner/DoorHeader"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Diner/DoorHeader/Solid"]
+shape = SubResource("BoxShape3D_28")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("9")
+position = Vector3(0, 3.366, 0)
+
+[node name="Roof" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_30")
+material_override = ExtResource("8")
+position = Vector3(0, 3.47, 0)
+
+[node name="RoofCoping-1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_31")
+material_override = ExtResource("6")
+position = Vector3(0, 3.61, -6.3)
+
+[node name="RoofCoping1" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_31")
+material_override = ExtResource("6")
+position = Vector3(0, 3.61, 6.3)
+
+[node name="OpenDoor" parent="Diner" instance=ExtResource("10")]
+scale = Vector3(0.95, 1, 1)
+position = Vector3(2.34, 0, 5.46)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="StarDinerSign" parent="Diner" instance=ExtResource("11")]
+position = Vector3(-1, 3.75, 6.43)
+
+[node name="Canopy" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_32")
+material_override = ExtResource("12")
+position = Vector3(0, 3.01, 7.36)
+
+[node name="CanopyStripe" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("BoxMesh_33")
+material_override = ExtResource("2")
+position = Vector3(0, 2.977, 9.073)
+
+[node name="CanopyPole-6_6" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("CylinderMesh_34")
+material_override = ExtResource("6")
+position = Vector3(-6.6, 1.49, 8.52)
+
+[node name="CanopyPole6_6" type="MeshInstance3D" parent="Diner"]
+mesh = SubResource("CylinderMesh_34")
+material_override = ExtResource("6")
+position = Vector3(6.6, 1.49, 8.52)
+
+[node name="EntryLight" parent="Diner" instance=ExtResource("13")]
+position = Vector3(3, 2.89, 7.6)
+
+[node name="Counter" parent="Diner" instance=ExtResource("14")]
+position = Vector3(0, 0, -2.62)
+
+[node name="CounterStool73" parent="Diner" instance=ExtResource("15")]
+position = Vector3(-1.6, 0, -1.7)
+
+[node name="CounterStool74" parent="Diner" instance=ExtResource("15")]
+position = Vector3(-0.52, 0, -1.7)
+
+[node name="CounterStool75" parent="Diner" instance=ExtResource("15")]
+position = Vector3(0.52, 0, -1.7)
+
+[node name="CounterStool76" parent="Diner" instance=ExtResource("15")]
+position = Vector3(1.6, 0, -1.7)
+
+[node name="Menu" parent="Diner" instance=ExtResource("16")]
+position = Vector3(0, 2.45, -5.84)
+
+[node name="Register" parent="Diner" instance=ExtResource("17")]
+position = Vector3(1.43, 1.09, -2.55)
+
+[node name="Brewer" parent="Diner" instance=ExtResource("18")]
+position = Vector3(-1.3, 1.09, -2.65)
+
+[node name="Pot" parent="Diner" instance=ExtResource("19")]
+position = Vector3(-1.3, 1.17, -2.44)
+
+[node name="WallClock" parent="Diner" instance=ExtResource("20")]
+position = Vector3(5.8, 2.58, -5.875)
+
+[node name="DiningRadiator" parent="Diner" instance=ExtResource("21")]
+position = Vector3(6.85, 0, 3.35)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="HallTelephone" parent="Diner" instance=ExtResource("22")]
+position = Vector3(7, 0.88, 2.12)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CigaretteMachine" parent="Diner" instance=ExtResource("23")]
+position = Vector3(6.43, 0, -4.88)
+
+[node name="StockShelf" parent="Diner" instance=ExtResource("24")]
+position = Vector3(-5.4, 0, -5.4)
+
+[node name="CounterRadio" parent="Diner" instance=ExtResource("25")]
+position = Vector3(1.8, 1.1, -2.62)
+
+[node name="WindowBooth1" type="Node3D" parent="Diner"]
+position = Vector3(-5.6, 0, 3.64)
+
+[node name="WindowBench" parent="Diner/WindowBooth1" instance=ExtResource("26")]
+position = Vector3(0, 0, -0.72)
+
+[node name="AisleBench" parent="Diner/WindowBooth1" instance=ExtResource("26")]
+position = Vector3(0, 0, 0.72)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Table" parent="Diner/WindowBooth1" instance=ExtResource("27")]
+
+[node name="Mug91" parent="Diner/WindowBooth1" instance=ExtResource("28")]
+position = Vector3(-0.34, 0.78, -0.13)
+
+[node name="Ketchup92" parent="Diner/WindowBooth1" instance=ExtResource("29")]
+position = Vector3(0.4, 0.78, -0.15)
+
+[node name="Mustard93" parent="Diner/WindowBooth1" instance=ExtResource("30")]
+position = Vector3(0.39, 0.78, 0.018)
+
+[node name="UnpaidTicket" parent="Diner/WindowBooth1" instance=ExtResource("31")]
+position = Vector3(0, 0.78, 0.12)
+
+[node name="WindowBooth2" type="Node3D" parent="Diner"]
+position = Vector3(-3, 0, 3.64)
+
+[node name="WindowBench" parent="Diner/WindowBooth2" instance=ExtResource("26")]
+position = Vector3(0, 0, -0.72)
+
+[node name="AisleBench" parent="Diner/WindowBooth2" instance=ExtResource("26")]
+position = Vector3(0, 0, 0.72)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Table" parent="Diner/WindowBooth2" instance=ExtResource("27")]
+
+[node name="Mug99" parent="Diner/WindowBooth2" instance=ExtResource("28")]
+position = Vector3(-0.34, 0.78, -0.13)
+
+[node name="Ketchup100" parent="Diner/WindowBooth2" instance=ExtResource("29")]
+position = Vector3(0.4, 0.78, -0.15)
+
+[node name="Mustard101" parent="Diner/WindowBooth2" instance=ExtResource("30")]
+position = Vector3(0.39, 0.78, 0.018)
+
+[node name="DinerNewspaperProp" parent="Diner/WindowBooth2" instance=ExtResource("32")]
+position = Vector3(-0.01, 0.78, 0.06)
+
+[node name="DinerNewspaper" type="Marker3D" parent="Diner/WindowBooth2" groups=["interaction_points"]]
+metadata/answer = "The newspaper was folded to the county road closures. Someone circled Mill Road."
+position = Vector3(-0.01, 0.78, 0.51)
+
+[node name="BoothLight" parent="Diner" instance=ExtResource("13")]
+position = Vector3(-4.3, 3.19, 3.6)
+
+[node name="CounterLight" parent="Diner" instance=ExtResource("13")]
+position = Vector3(0, 3.19, -1.16)
+
+[node name="WarmPool" type="OmniLight3D" parent="Diner"]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 1.6
+omni_range = 10
+shadow_enabled = true
+position = Vector3(1, 2.91, -3.4)
+
+[node name="diner" type="Marker3D" parent="Diner" groups=["interaction_points"]]
+position = Vector3(0, 0, -1.32)
+
+[node name="ExtractorFan" type="AudioStreamPlayer3D" parent="Diner"]
+stream = ExtResource("33")
+volume_db = -19
+max_distance = 16
+unit_size = 6.0
+autoplay = true
+position = Vector3(5.3, 2.75, -4.9)
+
+[node name="RearGutter" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("34")
+volume_db = -26
+max_distance = 9
+unit_size = 6.0
+autoplay = true
+position = Vector3(21, 1, -358)
+
+[node name="PumpIsland" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_35")
+material_override = ExtResource("3")
+position = Vector3(13, 0.006, -324)
+
+[node name="DieselPump9" parent="." instance=ExtResource("35")]
+position = Vector3(9, 0.014, -324)
+
+[node name="ProtectionPost9" parent="." instance=ExtResource("36")]
+position = Vector3(10.3, 0, -324)
+
+[node name="Support9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_36")
+material_override = ExtResource("6")
+position = Vector3(9, 2.02, -325.25)
+
+[node name="Solid" type="StaticBody3D" parent="Support9"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Support9/Solid"]
+shape = SubResource("BoxShape3D_37")
+
+[node name="DieselPump17" parent="." instance=ExtResource("35")]
+position = Vector3(17, 0.014, -324)
+
+[node name="ProtectionPost17" parent="." instance=ExtResource("36")]
+position = Vector3(18.3, 0, -324)
+
+[node name="Support17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_36")
+material_override = ExtResource("6")
+position = Vector3(17, 2.02, -325.25)
+
+[node name="Solid" type="StaticBody3D" parent="Support17"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Support17/Solid"]
+shape = SubResource("BoxShape3D_37")
+
+[node name="FuelCanopy" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_38")
+material_override = ExtResource("8")
+position = Vector3(13, 4.01, -324)
+
+[node name="FuelCanopyFascia" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_39")
+material_override = ExtResource("12")
+position = Vector3(13, 4.01, -321.04)
+
+[node name="DieselFascia" type="Label3D" parent="."]
+text = "DIESEL  /  24 HR"
+font_size = 49
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(13, 4.01, -320.95)
+
+[node name="IslandFixture9" parent="." instance=ExtResource("13")]
+position = Vector3(9, 3.83, -324)
+
+[node name="IslandFixture17" parent="." instance=ExtResource("13")]
+position = Vector3(17, 3.83, -324)
+
+[node name="fuel" type="Marker3D" parent="." groups=["interaction_points"]]
+position = Vector3(9, 0, -323)
+
+[node name="ExteriorVending" parent="." instance=ExtResource("37")]
+position = Vector3(28, 0, -345.42)
+
+[node name="EastLotLamp" parent="." instance=ExtResource("38")]
+position = Vector3(32, 0, -322)
+
+[node name="EntranceBin" parent="." instance=ExtResource("39")]
+position = Vector3(29.7, 0, -345.15)
+
+[node name="UsedOilDrum" parent="." instance=ExtResource("40")]
+position = Vector3(30.2, 0, -357.7)
+
+[node name="RoofVent" parent="." instance=ExtResource("41")]
+position = Vector3(27, 3.48, -356)
+
+
+[node name="EmbossedTrashCans" parent="." instance=ExtResource("Dress_0")]
+position = Vector3(30, 0, -347.3)
+rotation_degrees = Vector3(0, 21, 0)
+
+[node name="EntranceCagedLamp" parent="Diner" instance=ExtResource("Dress_1")]
+position = Vector3(3.87, 2.52, 6.17)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="PumpOilTin" parent="." instance=ExtResource("Dress_2")]
+position = Vector3(11.25, 0.04, -324.7)
+rotation_degrees = Vector3(0, 23, 0)

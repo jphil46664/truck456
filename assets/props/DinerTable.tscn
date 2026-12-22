@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.15, 0.058, 0.69)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.15, 0.058, 0.69)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.17, 0.034, 0.71)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.045
+top_radius = 0.044
+height = 0.66
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.26, 0.044, 0.31)
+
+[node name="DinerTable" type="Node3D"]
+
+[node name="LaminateTop" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.75, 0)
+
+[node name="Solid" type="StaticBody3D" parent="LaminateTop"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LaminateTop/Solid"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="ChromeBand" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0, 0.72, 0)
+
+[node name="Pedestal-0_35" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("2")
+position = Vector3(-0.35, 0.375, 0)
+
+[node name="FloorMount-0_35" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.35, 0.055, 0)
+
+[node name="Pedestal0_35" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("2")
+position = Vector3(0.35, 0.375, 0)
+
+[node name="FloorMount0_35" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.35, 0.055, 0)

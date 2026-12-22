@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.12
+top_radius = 0.12
+height = 0.045
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.078
+top_radius = 0.078
+height = 0.86
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.08
+top_radius = 0.08
+height = 0.105
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.08
+top_radius = 0.061
+height = 0.058
+radial_segments = 12
+rings = 1
+
+[node name="Bollard" type="Node3D"]
+
+[node name="Profile0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.0225, 0)
+
+[node name="Profile1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.475, 0)
+
+[node name="Profile2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("1")
+position = Vector3(0, 0.9575, 0)
+
+[node name="Profile3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("2")
+position = Vector3(0, 1.039, 0)

@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/warm.tres" id="3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.079
+top_radius = 0.058
+height = 5.14
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.09, 0.12, 1.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.36, 0.18, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.27, 0.025, 0.46)
+
+[node name="ParkingLight" type="Node3D"]
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 2.57, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("1")
+position = Vector3(0, 5.02, 0.53)
+
+[node name="Can" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0, 4.96, 1)
+
+[node name="Diffuser" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+position = Vector3(0, 4.858, 1)
+
+[node name="YardLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 2.6
+omni_range = 22
+shadow_enabled = false
+position = Vector3(0, 4.77, 1)
