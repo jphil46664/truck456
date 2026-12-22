@@ -349,7 +349,7 @@ func interact():
 		query.shape = hit.shape
 		query.exclude = [walker.get_rid(), truck.get_rid()]
 		for side in [-1,1]:
-			var target := truck.position+truck.basis.x*2*side
+			var target: Vector3 = truck.position+truck.basis.x*2*side
 			query.transform = Transform3D(Basis.IDENTITY,target+hit.position)
 			if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
 				walker.position = target
