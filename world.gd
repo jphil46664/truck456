@@ -264,6 +264,7 @@ func _ready():
 	add_child(walker)
 	collider(walker,Vector3(.58,1.67,.58),Vector3(0,.84,0))
 	walker.position = Vector3(5,0,0)
+	walker.collision_layer = 0
 	camera = Camera3D.new()
 	camera.fov = 77
 	camera.near = .055
@@ -343,20 +344,24 @@ func interact():
 		if absf(speed)>0.5:
 			notice("Stop the truck before getting out.")
 			return
-		var offset := truck.basis.x*-2.0
-		var target := truck.position+offset
-		if truck.test_move(truck.global_transform,offset):
-			offset = -offset
-			target = truck.position+offset
-			if truck.test_move(truck.global_transform,offset):
-				notice("No room to open the door here.")
+		var hit: CollisionShape3D = walker.get_child(0)
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = hit.shape
+		query.exclude = [walker.get_rid(), truck.get_rid()]
+		for side in [-1,1]:
+			var target := truck.position+truck.basis.x*2*side
+			query.transform = Transform3D(Basis.IDENTITY,target+hit.position)
+			if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+				walker.position = target
+				walker.collision_layer = 1
+				yaw += truck.rotation.y
+				driving = false
 				return
-		walker.position = target
-		yaw += truck.rotation.y
-		driving = false
+		notice("No room to open the door here.")
 		return
 	match nearby():
 		"truck":
+			walker.collision_layer = 0
 			driving = true
 			yaw = 0
 			pitch = 0
