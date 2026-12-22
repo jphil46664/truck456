@@ -1,5 +1,9 @@
 [gd_scene load_steps=37 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="shift0"]
+[ext_resource type="PackedScene" path="res://assets/props/TrafficCone.tscn" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/Thermos.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/props/FireExtinguisher.tscn" id="shift3"]
 [ext_resource type="Material" path="res://assets/materials/gravel.tres" id="1"]
 [ext_resource type="Material" path="res://assets/materials/window.tres" id="2"]
 [ext_resource type="Material" path="res://assets/materials/concrete.tres" id="3"]
@@ -710,3 +714,19 @@ rotation_degrees = Vector3(0, 261, 0)
 
 [node name="Scrub60" parent="ReservoirTrees" instance=ExtResource("17")]
 position = Vector3(11.146, 0, -36.937)
+
+[node name="SpillKit" parent="." instance=ExtResource("shift0")]
+position = Vector3(-636.51, 0, -1602.92)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="WarningCone" parent="." instance=ExtResource("shift1")]
+position = Vector3(-636.94, 0, -1602.21)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="TechniciansFlask" parent="." instance=ExtResource("shift2")]
+position = Vector3(-639.54, 0, -1603.86)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="SafetyKit" parent="." instance=ExtResource("shift3")]
+position = Vector3(-639.92, 0.67, -1602)
+rotation_degrees = Vector3(0, 90, 0)

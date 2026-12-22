@@ -32,6 +32,12 @@ func run():
 	check(network.get_node("ReservoirTrackSign/Post").global_position.x > -655.9, "reservoir sign is on the shoulder")
 	check(not world.get_node("RoadLayoutPreview").current, "editor camera stays inactive in game")
 	check(world.truck.has_node("FreightTruck/Coachwork"), "truck uses imported coachwork")
+	check(world.truck.has_node("FreightTruck/Cluster/Speed/Needle"), "analog speedometer")
+	check(world.has_node("StarDiner/NightCook"), "staffed diner")
+	var trees := 0
+	for stand in world.get_node("FirBelt").get_children():
+		trees += stand.multimesh.instance_count
+	check(trees > 5000, "district tree stands")
 	var origin: Vector3 = district.cars[0].body.position
 	for i in range(5):
 		await physics_frame

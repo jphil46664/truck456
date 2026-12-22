@@ -17,7 +17,9 @@ var muted := false
 var driving := true
 var speed := 0.0
 var yaw := 0.0
-var pitch := 0.0
+var pitch := -.235
+var cluster: Node3D
+@export_range(0.0,1.0) var film_strength := .55
 var fuel := 64.0
 var passenger := false
 var delivered := false
@@ -71,6 +73,7 @@ func make_truck():
 	collider(truck, Vector3(2.48,2.93,6.27), Vector3(0,1.515,.49))
 	var cab := preload("res://assets/props/FreightTruck.tscn").instantiate()
 	truck.add_child(cab)
+	cluster = cab.get_node("Cluster")
 	steering_wheel = cab.get_node("SteeringWheel")
 	for side in [-1, 1]:
 		var beam := SpotLight3D.new()
@@ -85,6 +88,15 @@ func make_truck():
 func make_interface():
 	var overlay := CanvasLayer.new()
 	add_child(overlay)
+	if film_strength > 0:
+		var film := ColorRect.new()
+		film.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var stock := ShaderMaterial.new()
+		stock.shader = preload("res://film.gdshader")
+		stock.set_shader_parameter("strength",film_strength)
+		film.material = stock
+		overlay.add_child(film)
+		film.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud = Label.new()
 	hud.position = Vector2(18,14)
 	hud.add_theme_color_override("font_color",Color("#ffcf9f"))
@@ -92,6 +104,7 @@ func make_interface():
 	hud.add_theme_constant_override("shadow_offset_y",2)
 	overlay.add_child(hud)
 	prompt = Label.new()
+	prompt.add_theme_font_size_override("font_size",14)
 	overlay.add_child(prompt)
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt.offset_left = -370
@@ -258,7 +271,7 @@ func interact():
 			walker.collision_layer = 0
 			driving = true
 			yaw = 0
-			pitch = 0
+			pitch = -.235
 		"fuel","town_fuel":
 			fuel = 100
 			notice("Tank topped up.")
@@ -325,7 +338,12 @@ func _physics_process(dt: float):
 		if truck.move_and_slide():
 			speed = 0
 		fuel = maxf(0,fuel-absf(speed)*dt*fuel_per_meter)
-		camera.position = truck.to_global(Vector3(-.47,2.1,-.08))
+		camera.position = truck.to_global(Vector3(-.47,2.046,.137))
+		cluster.get_node("Speed").rotation_degrees.z = 130 - absf(speed)*2.237*260/80
+		cluster.get_node("RPM").rotation_degrees.z = 130 - (7 + fmod(absf(speed),6.0)*3)*6.5
+		cluster.get_node("Fuel").rotation_degrees.z = 130 - fuel*2.6
+		cluster.get_node("Tuner").position.x = .479 + (station-1)*.04
+		cluster.get_node("Tuner").visible = not muted
 		camera.rotation = Vector3(pitch,truck.rotation.y+yaw,0)
 	else:
 		walker.rotation.y = yaw
@@ -343,6 +361,8 @@ func _physics_process(dt: float):
 	var hint := "W/S throttle & reverse   ·   A/D steer   ·   SPACE brake   ·   E exit   ·   M map" if driving else "WASD walk   ·   SHIFT run   ·   F flashlight   ·   M map"
 	if action == "" and points.has(nearby()):
 		action = "Inspect"
+	if driving and absf(speed) > 1:
+		hint = ""
 	if action != "":
 		hint = "E   " + action
 	prompt.text = ("%s\n" % status if status_time>0 else "") + (hint if active else "Click to resume   ·   Esc releases mouse")

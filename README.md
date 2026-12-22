@@ -89,3 +89,24 @@ All area scenes are instanced at load. Shared textures, simple collisions,
 a short camera range, fog, and distance cutoffs on foliage limit rendering
 cost. Profile on target hardware before increasing light counts or draw
 distances. See [asset sources](assets/SOURCES.md) for licenses.
+
+### Cab, film and residents
+
+Open `assets/props/FreightTruck.tscn` to position the wheel, fittings and cluster.
+The dial artwork in `assets/textures/Cluster.png` shares its layout with the
+needle pivots. Keep the node names when replacing the meshes. Speed and fuel
+reflect gameplay. RPM approximates shifts, temperature is decorative, and
+the radio cursor follows the three stations. The wipers are stationary.
+
+Select FreightRoute in `world.tscn` and set **Film Strength** to zero for a
+clean image. The effect applies beneath the text interface. The environment
+uses the NovemberSky resource for the twilight gradient.
+
+The people are placed directly in each area. Adjust **Sway Degrees** to
+change idle movement. Existing dialogue still uses interaction markers,
+so move the marker too when moving the diner attendant or hitchhiker.
+The other residents are ambient characters without dialogue or navigation.
+
+Open `areas/fir_belt.tscn` to move or remove forest stands. Each stand batches
+trees in a MultiMesh with a 245 m visibility range. These are scenery without
+collision. Use individual Pine scenes for precise placements.

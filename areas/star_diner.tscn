@@ -1,5 +1,17 @@
 [gd_scene load_steps=84 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/NightMenu.tscn" id="night"]
+[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="shade"]
+[ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="cola"]
+[ext_resource type="PackedScene" path="res://assets/props/VendingMachine.tscn" id="drinks"]
+[ext_resource type="PackedScene" path="res://assets/models/ShiftLead.glb" id="shift0"]
+[ext_resource type="Script" path="res://resident.gd" id="idle"]
+[ext_resource type="PackedScene" path="res://assets/models/Mechanic.glb" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/props/ServiceTicket.tscn" id="shift3"]
+[ext_resource type="PackedScene" path="res://assets/props/Ketchup.tscn" id="shift4"]
+[ext_resource type="PackedScene" path="res://assets/props/Mustard.tscn" id="shift5"]
+[ext_resource type="PackedScene" path="res://assets/props/Newspaper.tscn" id="shift6"]
 [ext_resource type="PackedScene" path="res://assets/models/oil_tin.glb" id="Dress_2"]
 [ext_resource type="PackedScene" path="res://assets/models/industrial_wall_lamp.glb" id="Dress_1"]
 [ext_resource type="PackedScene" path="res://assets/models/metal_trash_can.glb" id="Dress_0"]
@@ -574,10 +586,10 @@ position = Vector3(0, 3.19, -1.16)
 
 [node name="WarmPool" type="OmniLight3D" parent="Diner"]
 light_color = Color(1, 0.74, 0.5, 1)
-light_energy = 1.6
+light_energy = 0.68
 omni_range = 10
 shadow_enabled = true
-position = Vector3(1, 2.91, -3.4)
+position = Vector3(1, 2.71, -3.02)
 
 [node name="diner" type="Marker3D" parent="Diner" groups=["interaction_points"]]
 position = Vector3(0, 0, -1.32)
@@ -689,3 +701,78 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="PumpOilTin" parent="." instance=ExtResource("Dress_2")]
 position = Vector3(11.25, 0.04, -324.7)
 rotation_degrees = Vector3(0, 23, 0)
+
+[node name="NightCook" parent="." instance=ExtResource("shift0")]
+position = Vector3(22.26, 0, -355.55)
+rotation_degrees = Vector3(0, -8, 0)
+script = ExtResource("idle")
+
+[node name="WaitingDriver" parent="." instance=ExtResource("shift1")]
+position = Vector3(28.34, 0, -349.79)
+rotation_degrees = Vector3(0, 88, 0)
+script = ExtResource("idle")
+
+[node name="Refill" parent="." instance=ExtResource("shift2")]
+position = Vector3(21.44, 1.09, -354.46)
+rotation_degrees = Vector3(0, -30, 0)
+
+[node name="OrderSlip" parent="." instance=ExtResource("shift3")]
+position = Vector3(22.61, 1.09, -354.57)
+rotation_degrees = Vector3(0, 11, 0)
+
+[node name="CounterKetchup" parent="." instance=ExtResource("shift4")]
+position = Vector3(20.17, 1.09, -354.48)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CounterMustard" parent="." instance=ExtResource("shift5")]
+position = Vector3(20.32, 1.09, -354.51)
+rotation_degrees = Vector3(0, 22, 0)
+
+[node name="LunchEdition" parent="." instance=ExtResource("shift6")]
+position = Vector3(16.62, 0.937, -357.38)
+rotation_degrees = Vector3(0, -7, 0)
+
+[node name="Pendant0" parent="Diner" instance=ExtResource("shade")]
+position = Vector3(-1.66, 2.38, -2.36)
+
+[node name="Pendant1" parent="Diner" instance=ExtResource("shade")]
+position = Vector3(0, 2.38, -2.36)
+
+[node name="Pendant2" parent="Diner" instance=ExtResource("shade")]
+position = Vector3(1.66, 2.38, -2.36)
+
+[node name="Cola0" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.84, 1.317, -5.35)
+
+[node name="Cola1" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.68, 1.317, -5.35)
+
+[node name="Cola2" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.52, 1.317, -5.35)
+
+[node name="Cola3" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.36, 1.317, -5.35)
+
+[node name="Cola4" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.2, 1.317, -5.35)
+
+[node name="Cola5" parent="Diner" instance=ExtResource("cola")]
+position = Vector3(-5.04, 1.317, -5.35)
+
+[node name="SpareCup0" parent="Diner" instance=ExtResource("28")]
+position = Vector3(-5.7, 0.557, -5.33)
+
+[node name="SpareCup1" parent="Diner" instance=ExtResource("28")]
+position = Vector3(-5.51, 0.557, -5.33)
+
+[node name="SpareCup2" parent="Diner" instance=ExtResource("28")]
+position = Vector3(-5.32, 0.557, -5.33)
+
+[node name="SpareCup3" parent="Diner" instance=ExtResource("28")]
+position = Vector3(-5.13, 0.557, -5.33)
+
+[node name="Cooler" parent="Diner" instance=ExtResource("drinks")]
+position = Vector3(-3.98, 0, -5.37)
+
+[node name="SecondMenu" parent="Diner" instance=ExtResource("night")]
+position = Vector3(3.3, 2.45, -5.84)

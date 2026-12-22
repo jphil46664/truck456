@@ -39,3 +39,8 @@ uses generated ambience, so real vehicle and field recordings would broaden it.
 The `FreightTruckBody.glb` mesh and weathered red paint texture are original.
 The body was authored in Blender and combines tapered and bevelled panels,
 recessed wheel hubs and grille, cab fittings, and ribbed cargo siding.
+
+The HeritageWheel, InstrumentPod, CabFittings, CascadesFir, ShiftLead, Mechanic,
+Dispatcher and FieldHand GLBs were modeled for Night Haul in Blender. The
+instrument print uses the CC0 wood image above and rasterized DejaVu Sans
+Bold lettering. No font file is bundled.

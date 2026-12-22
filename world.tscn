@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cf46kcvk0f78g"]
 
+[ext_resource type="PackedScene" path="res://areas/fir_belt.tscn" id="fir"]
 [ext_resource type="Script" uid="uid://br3skefngddx4" path="res://world.gd" id="1"]
 [ext_resource type="Material" path="res://assets/materials/cool.tres" id="2"]
 [ext_resource type="PackedScene" path="res://areas/road_network.tscn" id="3"]
@@ -19,8 +20,21 @@ ambient_light_source = 2
 ambient_light_color = Color(0.95, 0.96, 1, 1)
 ambient_light_energy = 1.0
 
+[sub_resource type="ProceduralSkyMaterial" id="BlueHour"]
+sky_top_color = Color(0.025, 0.046, 0.108, 1)
+sky_horizon_color = Color(0.74, 0.345, 0.209, 1)
+sky_curve = 0.086
+ground_horizon_color = Color(0.74, 0.345, 0.209, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="NovemberSky"]
+sky_material = SubResource("BlueHour")
+radiance_size = 1
+
 [sub_resource type="Environment" id="Environment_1"]
-background_mode = 1
+background_mode = 2
+sky = SubResource("NovemberSky")
+fog_sky_affect = 0.24
 background_color = Color(0.074, 0.095, 0.16, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.57, 0.65, 0.82, 1)
@@ -71,6 +85,8 @@ mesh = SubResource("SphereMesh_2")
 [node name="PortAlder" parent="." unique_id=1552931975 instance=ExtResource("10")]
 
 [node name="Hitchhiker" parent="." unique_id=1421481466 instance=ExtResource("11")]
+
+[node name="FirBelt" parent="." instance=ExtResource("fir")]
 
 [node name="CustomScenery" type="Node3D" parent="." unique_id=862372207]
 

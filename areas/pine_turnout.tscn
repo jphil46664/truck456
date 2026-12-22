@@ -1,5 +1,10 @@
 [gd_scene load_steps=38 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/Dispatcher.glb" id="shift0"]
+[ext_resource type="Script" path="res://resident.gd" id="idle"]
+[ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/TrashCan.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/props/TrafficCone.tscn" id="shift3"]
 [ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
 [ext_resource type="Material" path="res://assets/materials/white.tres" id="2"]
 [ext_resource type="PackedScene" path="res://assets/props/Pine.tscn" id="3"]
@@ -1380,3 +1385,20 @@ mesh = SubResource("CylinderMesh_16")
 material_override = ExtResource("21")
 position = Vector3(21.29, 0.25, -152.8)
 rotation_degrees = Vector3(0, 43, 90)
+
+[node name="Ranger" parent="." instance=ExtResource("shift0")]
+position = Vector3(18.83, 0, -127.6)
+rotation_degrees = Vector3(0, -71, 0)
+script = ExtResource("idle")
+
+[node name="DiscardedBottle" parent="." instance=ExtResource("shift1")]
+position = Vector3(19.44, 0, -140.47)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="RangerBin" parent="." instance=ExtResource("shift2")]
+position = Vector3(17.12, 0, -126.91)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="WorkCone" parent="." instance=ExtResource("shift3")]
+position = Vector3(18.25, 0, -128.5)
+rotation_degrees = Vector3(0, 0, 0)

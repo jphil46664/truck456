@@ -1,5 +1,10 @@
 [gd_scene load_steps=58 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/WallClock.tscn" id="shift0"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/MetalLocker.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="shift3"]
+[ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="shift4"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01.glb" id="Dress_1"]
 [ext_resource type="PackedScene" path="res://assets/models/metal_toolbox.glb" id="Dress_0"]
 [ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
@@ -1033,3 +1038,23 @@ rotation_degrees = Vector3(0, -40, 0)
 [node name="SealedSampleBox" parent="PumpHouse" instance=ExtResource("Dress_1")]
 position = Vector3(-0.4, 0.03, -1.03)
 rotation_degrees = Vector3(0, 27, 0)
+
+[node name="TimeClock" parent="." instance=ExtResource("shift0")]
+position = Vector3(-613, 2.3, -1380.42)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="ColdCoffee" parent="." instance=ExtResource("shift1")]
+position = Vector3(-612.25, 0.8, -1377.92)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Locker" parent="." instance=ExtResource("shift2")]
+position = Vector3(-610.13, 0, -1379.62)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Oil" parent="." instance=ExtResource("shift3")]
+position = Vector3(-610.32, 0, -1378.51)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="AbandonedDrink" parent="." instance=ExtResource("shift4")]
+position = Vector3(-612, 0.8, -1377.62)
+rotation_degrees = Vector3(0, 0, 0)

@@ -1,5 +1,13 @@
 [gd_scene load_steps=94 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/Mechanic.glb" id="shift0"]
+[ext_resource type="Script" path="res://resident.gd" id="idle"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/models/Dispatcher.glb" id="shift3"]
+[ext_resource type="PackedScene" path="res://assets/props/VendingMachine.tscn" id="shift4"]
+[ext_resource type="PackedScene" path="res://assets/props/Payphone.tscn" id="shift5"]
+[ext_resource type="PackedScene" path="res://assets/props/FreightCrate.tscn" id="shift6"]
 [ext_resource type="PackedScene" path="res://assets/models/oil_tin.glb" id="Dress_1"]
 [ext_resource type="PackedScene" path="res://assets/models/metal_toolbox.glb" id="Dress_0"]
 [ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
@@ -976,3 +984,33 @@ rotation_degrees = Vector3(0, -31, 0)
 [node name="OilCanUnderDesk" parent="AlderService" instance=ExtResource("Dress_1")]
 position = Vector3(3.81, 0.027, -2.46)
 rotation_degrees = Vector3(0, 15, 0)
+
+[node name="NightMechanic" parent="." instance=ExtResource("shift0")]
+position = Vector3(-368, 0, -1253.7)
+rotation_degrees = Vector3(0, 29, 0)
+script = ExtResource("idle")
+
+[node name="ShopCoffee" parent="." instance=ExtResource("shift1")]
+position = Vector3(-362.86, 0.8, -1253.25)
+rotation_degrees = Vector3(0, 43, 0)
+
+[node name="OilStock" parent="." instance=ExtResource("shift2")]
+position = Vector3(-360.98, 0, -1254.45)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="StoreCustomer" parent="." instance=ExtResource("shift3")]
+position = Vector3(-379.22, 0, -1279)
+rotation_degrees = Vector3(0, 75, 0)
+script = ExtResource("idle")
+
+[node name="StoreNews" parent="." instance=ExtResource("shift4")]
+position = Vector3(-378.65, 0, -1283)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="RoomPhone" parent="." instance=ExtResource("shift5")]
+position = Vector3(-377.92, 0.94, -1333)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="StoreReturns" parent="." instance=ExtResource("shift6")]
+position = Vector3(-378.75, 0, -1275)
+rotation_degrees = Vector3(0, 7, 0)

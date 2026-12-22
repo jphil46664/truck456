@@ -1,5 +1,11 @@
 [gd_scene load_steps=67 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/Dispatcher.glb" id="shift0"]
+[ext_resource type="Script" path="res://resident.gd" id="idle"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="shift1"]
+[ext_resource type="PackedScene" path="res://assets/props/WallClock.tscn" id="shift2"]
+[ext_resource type="PackedScene" path="res://assets/props/FreightCrate.tscn" id="shift3"]
+[ext_resource type="PackedScene" path="res://assets/models/Mechanic.glb" id="shift4"]
 [ext_resource type="PackedScene" path="res://assets/models/industrial_wall_lamp.glb" id="Dress_1"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01.glb" id="Dress_0"]
 [ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
@@ -979,3 +985,25 @@ rotation_degrees = Vector3(0, -27, 0)
 [node name="DockInspectionLamp" parent="." instance=ExtResource("Dress_1")]
 position = Vector3(30.1, 2.83, -2035.3)
 rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Dispatcher" parent="." instance=ExtResource("shift0")]
+position = Vector3(11.52, 0, -2038.24)
+rotation_degrees = Vector3(0, 32, 0)
+script = ExtResource("idle")
+
+[node name="NightCoffee" parent="." instance=ExtResource("shift1")]
+position = Vector3(12.15, 0.8, -2037.89)
+rotation_degrees = Vector3(0, 20, 0)
+
+[node name="DutyClock" parent="." instance=ExtResource("shift2")]
+position = Vector3(15, 2.38, -2040.04)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Parcel" parent="." instance=ExtResource("shift3")]
+position = Vector3(9.76, 0, -2039.15)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="YardHand" parent="." instance=ExtResource("shift4")]
+position = Vector3(25, 0, -2026)
+rotation_degrees = Vector3(0, -45, 0)
+script = ExtResource("idle")
