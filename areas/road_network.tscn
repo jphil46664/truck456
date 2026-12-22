@@ -8558,20 +8558,20 @@ modulate = Color(1, 0.81, 0.56, 1)
 outline_size = 4
 position = Vector3(0, 2.38, 0.05)
 
-[node name="PineHighway" type="Node3D" parent="."]
+[node name="PineHighwaySign" type="Node3D" parent="."]
 position = Vector3(6, 0, -40)
 
-[node name="Post" type="MeshInstance3D" parent="PineHighway"]
+[node name="Post" type="MeshInstance3D" parent="PineHighwaySign"]
 mesh = SubResource("CylinderMesh_13")
 material_override = ExtResource("6")
 position = Vector3(0, 1.22, 0)
 
-[node name="Sign" type="MeshInstance3D" parent="PineHighway"]
+[node name="Sign" type="MeshInstance3D" parent="PineHighwaySign"]
 mesh = SubResource("BoxMesh_14")
 material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
-[node name="RoadName" type="Label3D" parent="PineHighway"]
+[node name="RoadName" type="Label3D" parent="PineHighwaySign"]
 text = "PINE HIGHWAY"
 font_size = 36
 pixel_size = 0.0039
@@ -8579,20 +8579,20 @@ modulate = Color(1, 0.81, 0.56, 1)
 outline_size = 4
 position = Vector3(0, 2.38, 0.05)
 
-[node name="StarDiner" type="Node3D" parent="."]
+[node name="StarDinerSign" type="Node3D" parent="."]
 position = Vector3(6, 0, -302)
 
-[node name="Post" type="MeshInstance3D" parent="StarDiner"]
+[node name="Post" type="MeshInstance3D" parent="StarDinerSign"]
 mesh = SubResource("CylinderMesh_13")
 material_override = ExtResource("6")
 position = Vector3(0, 1.22, 0)
 
-[node name="Sign" type="MeshInstance3D" parent="StarDiner"]
+[node name="Sign" type="MeshInstance3D" parent="StarDinerSign"]
 mesh = SubResource("BoxMesh_14")
 material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
-[node name="RoadName" type="Label3D" parent="StarDiner"]
+[node name="RoadName" type="Label3D" parent="StarDinerSign"]
 text = "STAR DINER >"
 font_size = 36
 pixel_size = 0.0039
@@ -8600,20 +8600,20 @@ modulate = Color(1, 0.81, 0.56, 1)
 outline_size = 4
 position = Vector3(0, 2.38, 0.05)
 
-[node name="FreightGate" type="Node3D" parent="."]
+[node name="FreightGateSign" type="Node3D" parent="."]
 position = Vector3(6, 0, -1994)
 
-[node name="Post" type="MeshInstance3D" parent="FreightGate"]
+[node name="Post" type="MeshInstance3D" parent="FreightGateSign"]
 mesh = SubResource("CylinderMesh_13")
 material_override = ExtResource("6")
 position = Vector3(0, 1.22, 0)
 
-[node name="Sign" type="MeshInstance3D" parent="FreightGate"]
+[node name="Sign" type="MeshInstance3D" parent="FreightGateSign"]
 mesh = SubResource("BoxMesh_14")
 material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
-[node name="RoadName" type="Label3D" parent="FreightGate"]
+[node name="RoadName" type="Label3D" parent="FreightGateSign"]
 text = "FREIGHT GATE >"
 font_size = 36
 pixel_size = 0.0039
@@ -8621,20 +8621,20 @@ modulate = Color(1, 0.81, 0.56, 1)
 outline_size = 4
 position = Vector3(0, 2.38, 0.05)
 
-[node name="AlderCrossing" type="Node3D" parent="."]
+[node name="AlderCrossingSign" type="Node3D" parent="."]
 position = Vector3(-384, 0, -1150)
 
-[node name="Post" type="MeshInstance3D" parent="AlderCrossing"]
+[node name="Post" type="MeshInstance3D" parent="AlderCrossingSign"]
 mesh = SubResource("CylinderMesh_13")
 material_override = ExtResource("6")
 position = Vector3(0, 1.22, 0)
 
-[node name="Sign" type="MeshInstance3D" parent="AlderCrossing"]
+[node name="Sign" type="MeshInstance3D" parent="AlderCrossingSign"]
 mesh = SubResource("BoxMesh_14")
 material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
-[node name="RoadName" type="Label3D" parent="AlderCrossing"]
+[node name="RoadName" type="Label3D" parent="AlderCrossingSign"]
 text = "ALDER CROSSING"
 font_size = 36
 pixel_size = 0.0039
@@ -8642,20 +8642,20 @@ modulate = Color(1, 0.81, 0.56, 1)
 outline_size = 4
 position = Vector3(0, 2.38, 0.05)
 
-[node name="ReservoirTrack" type="Node3D" parent="."]
+[node name="ReservoirTrackSign" type="Node3D" parent="."]
 position = Vector3(-653, 0, -1530)
 
-[node name="Post" type="MeshInstance3D" parent="ReservoirTrack"]
+[node name="Post" type="MeshInstance3D" parent="ReservoirTrackSign"]
 mesh = SubResource("CylinderMesh_13")
 material_override = ExtResource("6")
 position = Vector3(0, 1.22, 0)
 
-[node name="Sign" type="MeshInstance3D" parent="ReservoirTrack"]
+[node name="Sign" type="MeshInstance3D" parent="ReservoirTrackSign"]
 mesh = SubResource("BoxMesh_14")
 material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
-[node name="RoadName" type="Label3D" parent="ReservoirTrack"]
+[node name="RoadName" type="Label3D" parent="ReservoirTrackSign"]
 text = "RESERVOIR TRACK"
 font_size = 36
 pixel_size = 0.0039

@@ -35,3 +35,7 @@ human character, a period truck dashboard with rigged instruments and mirrors,
 a detailed town storefront kit, branching conifer meshes with foliage LODs, and
 custom motel, diner kitchen and warehouse assets. The sound library currently
 uses generated ambience, so real vehicle and field recordings would broaden it.
+
+The `FreightTruckBody.glb` mesh and weathered red paint texture are original.
+The body was authored in Blender and combines tapered and bevelled panels,
+recessed wheel hubs and grille, cab fittings, and ribbed cargo siding.

@@ -799,7 +799,7 @@ rotation_degrees = Vector3(0, 340, 0)
 
 [node name="Pine19" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(1.1892, 1.1892, 1.1892)
-position = Vector3(-2.5824, 0, -135.99)
+position = Vector3(-1.5824, 0.0000, -135.9900)
 rotation_degrees = Vector3(0, 293, 0)
 
 [node name="Pine20" parent="EastTreeline" instance=ExtResource("3")]
@@ -812,7 +812,7 @@ position = Vector3(17.205, 0, 96.356)
 
 [node name="Pine21" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(0.74012, 0.74012, 0.74012)
-position = Vector3(-14.801, 0, -120.47)
+position = Vector3(-14.8010, 0.0000, -118.4700)
 rotation_degrees = Vector3(0, 359, 0)
 
 [node name="Pine22" parent="EastTreeline" instance=ExtResource("3")]
@@ -1008,7 +1008,7 @@ position = Vector3(14.087, 0, -43.587)
 
 [node name="Pine56" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(0.69035, 0.69035, 0.69035)
-position = Vector3(-10.729, 0, 41.361)
+position = Vector3(-9.7290, 0.0000, 41.3610)
 rotation_degrees = Vector3(0, 312, 0)
 
 [node name="Pine57" parent="EastTreeline" instance=ExtResource("3")]
@@ -1036,7 +1036,7 @@ position = Vector3(11.552, 0, -176.69)
 
 [node name="Pine61" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(1.2095, 1.2095, 1.2095)
-position = Vector3(-14.947, 0, -122.69)
+position = Vector3(-14.9470, 0.0000, -117.6900)
 rotation_degrees = Vector3(0, 273, 0)
 
 [node name="Pine62" parent="EastTreeline" instance=ExtResource("3")]
@@ -1130,12 +1130,12 @@ rotation_degrees = Vector3(0, 28, 0)
 
 [node name="Pine78" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(1.2062, 1.2062, 1.2062)
-position = Vector3(-5.0295, 0, -130.99)
+position = Vector3(-2.0295, 0.0000, -130.9900)
 rotation_degrees = Vector3(0, 145, 0)
 
 [node name="Pine79" parent="EastTreeline" instance=ExtResource("3")]
 scale = Vector3(1.2446, 1.2446, 1.2446)
-position = Vector3(-13.976, 0, -162.96)
+position = Vector3(-1.9760, 0.0000, -162.9600)
 rotation_degrees = Vector3(0, 247, 0)
 
 [node name="Pine80" parent="EastTreeline" instance=ExtResource("3")]

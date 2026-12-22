@@ -23,6 +23,15 @@ func run():
 	check(district.layout.places.size() == 7, "seven places")
 	for name in ["PineTurnout","StarDiner","MeadowFarm","AlderCrossing","Sawmill","Reservoir","PortAlder"]:
 		check(world.has_node(name), "editable area " + name)
+	var network := world.get_node("RoadNetwork")
+	check(network.has_node("PineHighway/Asphalt"), "Pine Highway is an editable mesh")
+	check(network.has_node("ReservoirTrack/Asphalt"), "reservoir road is an editable mesh")
+	check(not network.has_node("PineHighway/Post"), "Pine sign does not share the road origin")
+	check(not network.has_node("ReservoirTrack/Post"), "reservoir sign does not share the road origin")
+	check(network.get_node("PineHighwaySign/Post").global_position.x > 4.1, "Pine sign is on the shoulder")
+	check(network.get_node("ReservoirTrackSign/Post").global_position.x > -655.9, "reservoir sign is on the shoulder")
+	check(not world.get_node("RoadLayoutPreview").current, "editor camera stays inactive in game")
+	check(world.truck.has_node("FreightTruck/Coachwork"), "truck uses imported coachwork")
 	var origin: Vector3 = district.cars[0].body.position
 	for i in range(5):
 		await physics_frame

@@ -828,7 +828,7 @@ rotation_degrees = Vector3(0, 40, 0)
 
 [node name="Pine04" parent="DepotWoods" instance=ExtResource("26")]
 scale = Vector3(0.74103, 0.74103, 0.74103)
-position = Vector3(-12.213, 0, 31.633)
+position = Vector3(-5.2130, 0.0000, 31.6330)
 rotation_degrees = Vector3(0, 283, 0)
 
 [node name="Pine05" parent="DepotWoods" instance=ExtResource("26")]

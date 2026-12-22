@@ -26,6 +26,18 @@ or cut back via School Lane.
 | T | Cycle the weather for preview |
 | Esc | Release the cursor. Click to recapture. |
 
+## See the roads in the editor
+
+Open `world.tscn`, select **RoadLayoutPreview**, and click **Preview** in the
+3D viewport. This uses a daylight overhead camera. Leave Preview to continue
+editing. To work on one road in detail, open `areas/road_network.tscn`, expand
+a named road, select **Asphalt**, and use **Frame Selection** (F in the
+3D viewport). The road scene spans over two kilometers.
+
+If Godot reports a missing `.ctex` after pulling texture import changes,
+close the project, move its local `.godot` cache aside, and reopen it to
+reimport the assets. The source scenes, images and scripts are outside that cache.
+
 ## Edit in Godot
 
 - `world.tscn` composes the district. Each child under the root points to a source

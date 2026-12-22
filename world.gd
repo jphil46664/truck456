@@ -68,14 +68,14 @@ func make_truck():
 	truck.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	add_child(truck)
 	truck.global_position = $StartTruck.global_position
-	collider(truck, Vector3(2.3,2.1,5.3), Vector3(0,1.1,.8))
+	collider(truck, Vector3(2.48,2.93,6.27), Vector3(0,1.515,.49))
 	var cab := preload("res://assets/props/FreightTruck.tscn").instantiate()
 	truck.add_child(cab)
 	steering_wheel = cab.get_node("SteeringWheel")
 	for side in [-1, 1]:
 		var beam := SpotLight3D.new()
 		truck.add_child(beam)
-		beam.position = Vector3(side*.79,1,-2.51)
+		beam.position = Vector3(side*.79,1,-2.63)
 		beam.rotation_degrees.x = -5
 		beam.light_color = Color("#ffd6a2")
 		beam.light_energy = 4
