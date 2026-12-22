@@ -1,0 +1,6 @@
+{
+  "diner": "Coffee's on. The depot gate is open.",
+  "passenger": "Going to the depot? I could use a lift.",
+  "depot": "Delivery signed. You're clear to park.",
+  "stations": ["88.7 Velvet", "96.3 Spurs", "104.1 Drift"]
+}
