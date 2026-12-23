@@ -1,0 +1,222 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="silver"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="grille"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="coat2"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="coat1"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="1"]
+[ext_resource type="PackedScene" path="res://assets/props/RoadSedan.tscn" id="2"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="3"]
+[ext_resource type="PackedScene" path="res://assets/props/FreightTruck.tscn" id="4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.069, 0.008, 5.83)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.92, 1.41, 4.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.389, 0.159, 0.027)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(2.48, 2.93, 6.27)
+
+[sub_resource type="BoxMesh" id="Lens"]
+size = Vector3(0.249,0.129,0.051)
+material = ExtResource("silver")
+
+[sub_resource type="BoxMesh" id="Radiator"]
+size = Vector3(0.836,0.158,0.036)
+material = ExtResource("grille")
+
+[sub_resource type="BoxMesh" id="Rib"]
+size = Vector3(0.811,0.013,0.012)
+material = ExtResource("silver")
+
+[node name="GuestParking" type="Node3D"]
+
+[node name="Stripe0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(12.7, 0.021, -338.59)
+
+[node name="Stripe1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(15.9, 0.021, -338.59)
+
+[node name="Stripe2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(19.1, 0.021, -338.59)
+
+[node name="Stripe3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(22.3, 0.021, -338.59)
+
+[node name="Stripe4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(28.2, 0.021, -338.59)
+
+[node name="Stripe5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(31.4, 0.021, -338.59)
+
+[node name="Stripe6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(34.6, 0.021, -338.59)
+
+[node name="ParkedCar0" type="Node3D" parent="."]
+position = Vector3(14.3, 0.025, -338.59)
+rotation_degrees = Vector3(0, 3, 0)
+
+[node name="Car" parent="ParkedCar0" instance=ExtResource("2")]
+
+[node name="Collider" type="StaticBody3D" parent="ParkedCar0"]
+position = Vector3(0, 0.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar0/Collider"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Plate" type="MeshInstance3D" parent="ParkedCar0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.471, 2.126)
+
+[node name="Registration" type="Label3D" parent="ParkedCar0"]
+text = "4T7 921"
+font_size = 29
+pixel_size = 0.002
+modulate = Color(0.14, 0.122, 0.11, 1)
+outline_size = 4
+position = Vector3(0, 0.471, 2.145)
+
+[node name="ParkedCar1" type="Node3D" parent="."]
+position = Vector3(20.7, 0.025, -338.71)
+rotation_degrees = Vector3(0, 178, 0)
+
+[node name="Car" parent="ParkedCar1" instance=ExtResource("2")]
+
+[node name="Collider" type="StaticBody3D" parent="ParkedCar1"]
+position = Vector3(0, 0.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar1/Collider"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Plate" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.471, 2.126)
+
+[node name="Registration" type="Label3D" parent="ParkedCar1"]
+text = "CAM 38"
+font_size = 29
+pixel_size = 0.002
+modulate = Color(0.14, 0.122, 0.11, 1)
+outline_size = 4
+position = Vector3(0, 0.471, 2.145)
+
+[node name="Lamp0" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Lens")
+position = Vector3(-0.758,0.692,-2.224)
+
+[node name="Lamp1" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Lens")
+position = Vector3(-0.492,0.692,-2.224)
+
+[node name="Lamp2" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Lens")
+position = Vector3(0.492,0.692,-2.224)
+
+[node name="Lamp3" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Lens")
+position = Vector3(0.758,0.692,-2.224)
+
+[node name="Chrome0" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Rib")
+position = Vector3(0,0.627,-2.25)
+
+[node name="Chrome1" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Rib")
+position = Vector3(0,0.667,-2.25)
+
+[node name="Chrome2" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Rib")
+position = Vector3(0,0.707,-2.25)
+
+[node name="Chrome3" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Rib")
+position = Vector3(0,0.747,-2.25)
+
+[node name="Radiator" type="MeshInstance3D" parent="ParkedCar1"]
+mesh = SubResource("Radiator")
+position = Vector3(0,0.687,-2.219)
+
+[node name="ParkedCar2" type="Node3D" parent="."]
+position = Vector3(29.8, 0.025, -338.4)
+rotation_degrees = Vector3(0, -5, 0)
+
+[node name="Car" parent="ParkedCar2" instance=ExtResource("2")]
+
+[node name="Collider" type="StaticBody3D" parent="ParkedCar2"]
+position = Vector3(0, 0.7, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedCar2/Collider"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Plate" type="MeshInstance3D" parent="ParkedCar2"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.471, 2.126)
+
+[node name="Registration" type="Label3D" parent="ParkedCar2"]
+text = "29D 408"
+font_size = 29
+pixel_size = 0.002
+modulate = Color(0.14, 0.122, 0.11, 1)
+outline_size = 4
+position = Vector3(0, 0.471, 2.145)
+
+[node name="ParkedFreight" type="Node3D" parent="."]
+position = Vector3(26.1, 0.022, -316.73)
+rotation_degrees = Vector3(0, 178, 0)
+
+[node name="Truck" parent="ParkedFreight" instance=ExtResource("4")]
+
+[node name="Collider" type="StaticBody3D" parent="ParkedFreight"]
+position = Vector3(0, 1.515, 0.49)
+
+[node name="Shape" type="CollisionShape3D" parent="ParkedFreight/Collider"]
+shape = SubResource("BoxShape3D_4")
+
+
+[node name="Hood" parent="ParkedCar1/Car" index="1"]
+material_override = ExtResource("coat1")
+
+[node name="Trunk" parent="ParkedCar1/Car" index="2"]
+material_override = ExtResource("coat1")
+
+[node name="CabinBase" parent="ParkedCar1/Car" index="3"]
+material_override = ExtResource("coat1")
+
+[node name="Roof" parent="ParkedCar1/Car" index="4"]
+material_override = ExtResource("coat1")
+
+[node name="Hood" parent="ParkedCar2/Car" index="1"]
+material_override = ExtResource("coat2")
+
+[node name="Trunk" parent="ParkedCar2/Car" index="2"]
+material_override = ExtResource("coat2")
+
+[node name="CabinBase" parent="ParkedCar2/Car" index="3"]
+material_override = ExtResource("coat2")
+
+[node name="Roof" parent="ParkedCar2/Car" index="4"]
+material_override = ExtResource("coat2")
+
+[editable path="ParkedCar1/Car"]
+[editable path="ParkedCar2/Car"]

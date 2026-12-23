@@ -270,21 +270,43 @@ func nearby() -> String:
 	var nearest := ""
 	var radius := interaction_radius
 	for id in points:
+		if id == "DinerNewspaper":
+			var paper: Vector3 = points[id].global_position
+			if -camera.global_basis.z.dot(camera.global_position.direction_to(paper)) < .72:
+				continue
 		if id == "passenger" and passenger:
 			continue
 		var distance: float = walker.global_position.distance_to(points[id].global_position)
 		if distance < radius:
 			nearest = id
 			radius = distance
+	# At shared tables, let the center dot choose between diners and the newspaper.
+	var best_aim := .954
+	if nearest == "DinerNewspaper":
+		var paper_dir := camera.global_position.direction_to(points[nearest].global_position)
+		best_aim = maxf(best_aim,-camera.global_basis.z.dot(paper_dir))
+	var guest := ""
 	for id in locals_by_id:
 		var person: Node3D = locals_by_id[id]
 		var distance := walker.global_position.distance_to(person.global_position)
+		if person.get("seated"):
+			if distance > interaction_radius: continue
+			var face := person.global_position + Vector3.UP*1.56
+			var aim := -camera.global_basis.z.dot(camera.global_position.direction_to(face))
+			if aim > best_aim:
+				var ray := PhysicsRayQueryParameters3D.create(camera.global_position,face)
+				ray.exclude = [walker.get_rid()]
+				var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+				if hit.is_empty() or person.is_ancestor_of(hit.collider):
+					best_aim = aim
+					guest = id
+			continue
 		if distance < minf(radius,2.4):
 			var delta := person.global_position-camera.global_position
 			if -camera.global_basis.z.dot(Vector3(delta.x,0,delta.z).normalized()) > .42:
 				nearest = id
 				radius = distance
-	return nearest
+	return guest if guest != "" else nearest
 
 
 func notice(words: String):

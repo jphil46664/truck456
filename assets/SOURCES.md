@@ -49,3 +49,8 @@ The three instrumental radio loops (velvet.ogg, spurs.ogg, drift.ogg) were
 generated for Night Haul with OpenAI Sound, then loudness-normalized and
 encoded as Ogg Vorbis. The checkerboard uses the existing CC0 tile texture.
 The revised character models and modular diner props were made for this project.
+
+The seated Guest models, ChannelBooth and MirrorMounts are original Blender
+meshes for this project. The supper-room furnishings, facade, glass lamp
+and gingham shaders are original. The supplied photos guided the design.
+No photos or third-party restaurant logos are embedded.

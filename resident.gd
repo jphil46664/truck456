@@ -1,4 +1,5 @@
 extends Node3D
+@export var seated := false
 @export_range(0.0, 5.0) var sway_degrees := 1.6
 @export_enum("Idle", "Wipe", "Phone", "Check list", "Drink", "Repair") var activity := 0
 @onready var rest := transform
@@ -54,12 +55,18 @@ func _process(delta: float) -> void:
 			tilt = .37
 		4:
 			var lift := pow(maxf(0,sin(phase*.85)),4)
-			target = Vector3(-.18-1.11*lift,.36,0)
-			elbow = -.22-1.04*lift
+			target = Vector3(-.18-.96*lift,.36,0)
+			elbow = -.22-.88*lift
 		5:
 			target = Vector3(.09,.15+.24*sin(phase*4),.08)
 			tilt = .41
+	if seated:
+		target.x = minf(target.x, -.38)
+		tilt = .19 + .085*sin(phase)
 	if talking:
+		if activity == 4:
+			target = Vector3(-.41,.2,0)
+			elbow = -.18
 		var dir := to_local(eye.global_position)
 		glance = clampf(atan2(dir.x,dir.z),-1.15,1.15)
 		tilt = .045*sin(phase*4)
@@ -69,4 +76,4 @@ func _process(delta: float) -> void:
 		item.rotation.x = -hand.rotation.x - forearm.rotation.x
 		if activity == 3: item.rotation.x += .46
 	head.rotation = head.rotation.lerp(Vector3(tilt,glance,0),minf(1,delta*6))
-	$FreeArm.rotation.x = -.35 if activity == 1 else .23+.03*sin(phase)
+	$FreeArm.rotation.x = -.35 if activity == 1 else (-.38 if seated else .23+.03*sin(phase))

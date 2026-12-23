@@ -38,7 +38,7 @@ func run():
 	for stand in world.get_node("FirBelt").get_children():
 		trees += stand.multimesh.instance_count
 	check(trees > 5000, "district tree stands")
-	check(world.locals_by_id.size() == 8, "eight people with conversations")
+	check(world.locals_by_id.size() == 12, "twelve people with conversations")
 	for person in world.locals_by_id.values():
 		check(person.has_node("WorkingArm/Forearm"), "jointed elbow for "+str(person.name))
 	for i in 3:
@@ -47,6 +47,8 @@ func run():
 		check(world.station == i and world.radio.stream == world.TRACKS[i], "station button %d" % i)
 		check(world.radio.stream.get_length() > 59 and world.radio.stream.loop, "looping music")
 		check(not world.presets.visible, "return to cab")
+	check(world.truck.has_node("FreightTruck/MirrorBrackets/SteelSockets"), "mirror mounts")
+	check(world.has_node("StarDiner/Parking/ParkedFreight/Collider"), "parked truck has collision")
 	var origin: Vector3 = district.cars[0].body.position
 	for i in range(5):
 		await physics_frame
@@ -90,6 +92,20 @@ func run():
 			world.dialogue.get_child(0).get_child(2).pressed.emit()
 			check(world.dialogue.get_child(0).get_child(0).text.contains(world.content.locals[id][3][1]), "second choice for "+str(id))
 			world.close_dialogue()
+		for id in ["Mara","Ed","Wes","June"]:
+			var diner: Node3D = world.locals_by_id[id]
+			var table := diner.global_position
+			world.walker.position = Vector3(20.24 if id == "Wes" else 17.73,0,table.z)
+			world.camera.position = world.walker.position + Vector3.UP*1.61
+			world.camera.look_at(table + Vector3.UP*1.56)
+			check(world.nearby() == id,"aim from aisle at "+id)
+			world.interact()
+			check(world.speaker == diner,"talk to "+id)
+			world.close_dialogue()
+		world.walker.position = Vector3(17.73,0,-348.36)
+		world.camera.position = world.walker.position + Vector3.UP*1.61
+		world.camera.look_at(world.points.DinerNewspaper.global_position)
+		check(world.nearby() == "DinerNewspaper", "inspect the newspaper between conversations")
 		world.walker.global_position = world.points.passenger.global_position
 		world.interact()
 		if world.dialogue.get_child_count() > 0:

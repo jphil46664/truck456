@@ -128,3 +128,20 @@ The floor pattern is controlled by `assets/materials/checker.gdshader`.
 Open `areas/fir_belt.tscn` to move or remove forest stands. Each stand batches
 trees in a MultiMesh with a 245 m visibility range. These are scenery without
 collision. Use individual Pine scenes for precise placements.
+
+### Star Diner booths
+
+Walk up the aisle and point the center dot at a guest's face. Press **E**
+when their name appears. Looking down at the newspaper lets you inspect
+it separately. Ruth still works the counter and Cal uses the telephone.
+
+Open `areas/star_diner.tscn` and expand Diner to select Mara, Ed, Wes or
+June. Keep the node names in sync with the keys in `content.json` under
+`locals`. Their seated meshes include bent legs and use a floor offset of
+−0.338 m. Keep **Seated** enabled for these four characters.
+
+In `assets/props/`, SupperRoom contains the timber, divider, plants, posters
+and table settings. SupperBooth and SupperLamp are reusable scenes.
+RoadhouseFront, WindowPatina and HighwayBeacon dress the exterior.
+Open GuestParking to move parked vehicles together with their colliders.
+FreightTruck includes MirrorBrackets for both sides of the cab.

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/ChannelBooth.glb" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.32, 1.04, 0.61)
+
+[node name="SupperBooth" type="Node3D"]
+
+[node name="Upholstery" parent="." instance=ExtResource("1")]
+
+[node name="Collider" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.52, -0.04)
+
+[node name="Shape" type="CollisionShape3D" parent="Collider"]
+shape = SubResource("BoxShape3D_1")

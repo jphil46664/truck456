@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/slag_glass.gdshader" id="1"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/warm.tres" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+shader = ExtResource("1")
+
+[sub_resource type="SphereMesh" id="Shade"]
+radius = 0.33
+height = 0.293
+is_hemisphere = true
+radial_segments = 24
+material = SubResource("Glass")
+
+[sub_resource type="CylinderMesh" id="Chain"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 1.03
+material = ExtResource("2")
+
+[sub_resource type="CylinderMesh" id="Bell"]
+top_radius = 0.049
+bottom_radius = 0.093
+height = 0.075
+material = ExtResource("2")
+
+[sub_resource type="CylinderMesh" id="Lens"]
+top_radius = 0.317
+bottom_radius = 0.317
+height = 0.009
+material = ExtResource("3")
+
+[node name="SupperLamp" type="Node3D"]
+
+[node name="Chain" type="MeshInstance3D" parent="."]
+mesh = SubResource("Chain")
+position = Vector3(0,0.83,0)
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+mesh = SubResource("Bell")
+position = Vector3(0,0.317,0)
+
+[node name="LeadGlass" type="MeshInstance3D" parent="."]
+mesh = SubResource("Shade")
+cast_shadow = 0
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+mesh = SubResource("Lens")
+position = Vector3(0,-0.005,0)
+cast_shadow = 0
+
+[node name="AmberPool" type="OmniLight3D" parent="."]
+position = Vector3(0,-0.13,0)
+light_color = Color(1,0.61,0.31,1)
+light_energy = 1.28
+omni_range = 2.45

@@ -1,0 +1,941 @@
+[gd_scene load_steps=52 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/deck.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/cool.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="7"]
+[ext_resource type="PackedScene" path="res://assets/props/Fern.tscn" id="8"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="9"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(9.85, 0.876, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.025, 0.83, 0.021)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.055, 1.42, 0.236)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.1843, 0.193, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(1.1843, 0.269, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(1.1843, 0.345, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(9.85, 0.068, 0.228)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(3.85, 0.876, 0.115)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(1.2363, 0.193, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(1.2363, 0.269, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(1.2363, 0.345, 0.038)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(3.85, 0.068, 0.228)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(15.59, 0.055, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.05, 0.055, 3.41)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.075347, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.069538, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.17034, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.1215, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.067446, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(0.11212, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(0.1529, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.10031, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(0.17971, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(0.092562, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.14288, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.11748, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.054849, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.137, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(0.15664, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.047553, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(0.050936, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(0.16126, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(0.099186, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(0.10084, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(0.081016, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(0.13812, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+size = Vector3(0.10161, 0.026, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(1.51, 0.47, 0.618)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_39"]
+size = Vector3(1.51, 0.47, 0.618)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_40"]
+bottom_radius = 0.052
+top_radius = 0.052
+height = 0.864
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(7.23, 1.359, 0.209)
+
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+size = Vector3(7.18, 0.042, 0.018)
+
+[node name="RoadhouseFront" type="Node3D"]
+
+[node name="Bay0" type="Node3D" parent="."]
+position = Vector3(-2.575, 0, 6.105)
+
+[node name="Dado" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.451, 0)
+
+[node name="Flute0" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-4.8224, 0.45, 0.067)
+
+[node name="Flute1" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-4.6172, 0.45, 0.067)
+
+[node name="Flute2" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-4.412, 0.45, 0.067)
+
+[node name="Flute3" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-4.2068, 0.45, 0.067)
+
+[node name="Flute4" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-4.0016, 0.45, 0.067)
+
+[node name="Flute5" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-3.7964, 0.45, 0.067)
+
+[node name="Flute6" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-3.5911, 0.45, 0.067)
+
+[node name="Flute7" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-3.3859, 0.45, 0.067)
+
+[node name="Flute8" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-3.1807, 0.45, 0.067)
+
+[node name="Flute9" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-2.9755, 0.45, 0.067)
+
+[node name="Flute10" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-2.7703, 0.45, 0.067)
+
+[node name="Flute11" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-2.5651, 0.45, 0.067)
+
+[node name="Flute12" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-2.3599, 0.45, 0.067)
+
+[node name="Flute13" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-2.1547, 0.45, 0.067)
+
+[node name="Flute14" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.9495, 0.45, 0.067)
+
+[node name="Flute15" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.7443, 0.45, 0.067)
+
+[node name="Flute16" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.5391, 0.45, 0.067)
+
+[node name="Flute17" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.3339, 0.45, 0.067)
+
+[node name="Flute18" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.1286, 0.45, 0.067)
+
+[node name="Flute19" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.92344, 0.45, 0.067)
+
+[node name="Flute20" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.71823, 0.45, 0.067)
+
+[node name="Flute21" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.51302, 0.45, 0.067)
+
+[node name="Flute22" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.30781, 0.45, 0.067)
+
+[node name="Flute23" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.1026, 0.45, 0.067)
+
+[node name="Flute24" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.1026, 0.45, 0.067)
+
+[node name="Flute25" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.30781, 0.45, 0.067)
+
+[node name="Flute26" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.51302, 0.45, 0.067)
+
+[node name="Flute27" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.71823, 0.45, 0.067)
+
+[node name="Flute28" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.92344, 0.45, 0.067)
+
+[node name="Flute29" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.1286, 0.45, 0.067)
+
+[node name="Flute30" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.3339, 0.45, 0.067)
+
+[node name="Flute31" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.5391, 0.45, 0.067)
+
+[node name="Flute32" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.7443, 0.45, 0.067)
+
+[node name="Flute33" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.9495, 0.45, 0.067)
+
+[node name="Flute34" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(2.1547, 0.45, 0.067)
+
+[node name="Flute35" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(2.3599, 0.45, 0.067)
+
+[node name="Flute36" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(2.5651, 0.45, 0.067)
+
+[node name="Flute37" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(2.7703, 0.45, 0.067)
+
+[node name="Flute38" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(2.9755, 0.45, 0.067)
+
+[node name="Flute39" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(3.1807, 0.45, 0.067)
+
+[node name="Flute40" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(3.3859, 0.45, 0.067)
+
+[node name="Flute41" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(3.5911, 0.45, 0.067)
+
+[node name="Flute42" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(3.7964, 0.45, 0.067)
+
+[node name="Flute43" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(4.0016, 0.45, 0.067)
+
+[node name="Flute44" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(4.2068, 0.45, 0.067)
+
+[node name="Flute45" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(4.412, 0.45, 0.067)
+
+[node name="Flute46" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(4.6172, 0.45, 0.067)
+
+[node name="Flute47" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(4.8224, 0.45, 0.067)
+
+[node name="Mullion0" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-4.925, 1.57, -0.085)
+
+[node name="Mullion1" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-3.6937, 1.57, -0.085)
+
+[node name="Mullion2" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-2.4625, 1.57, -0.085)
+
+[node name="Mullion3" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-1.2313, 1.57, -0.085)
+
+[node name="Mullion4" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 1.57, -0.085)
+
+[node name="Mullion5" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(1.2313, 1.57, -0.085)
+
+[node name="Mullion6" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(2.4625, 1.57, -0.085)
+
+[node name="Mullion7" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(3.6938, 1.57, -0.085)
+
+[node name="Mullion8" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(4.925, 1.57, -0.085)
+
+[node name="Venetian0" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(-4.3094, 2.101, -0.173)
+
+[node name="Venetian1" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+position = Vector3(-3.0781, 2.101, -0.173)
+
+[node name="Venetian2" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+position = Vector3(-1.8469, 2.101, -0.173)
+
+[node name="Venetian3" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(-0.61562, 2.101, -0.173)
+
+[node name="Venetian4" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+position = Vector3(0.61562, 2.101, -0.173)
+
+[node name="Venetian5" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("4")
+position = Vector3(1.8469, 2.101, -0.173)
+
+[node name="Venetian6" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(3.0781, 2.101, -0.173)
+
+[node name="Venetian7" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("4")
+position = Vector3(4.3094, 2.101, -0.173)
+
+[node name="Chrome0" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("5")
+position = Vector3(0, 0.91, 0)
+
+[node name="Chrome1" type="MeshInstance3D" parent="Bay0"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("5")
+position = Vector3(0, 2.204, 0)
+
+[node name="Bay1" type="Node3D" parent="."]
+position = Vector3(5.575, 0, 6.105)
+
+[node name="Dado" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("1")
+position = Vector3(0, 0.451, 0)
+
+[node name="Flute0" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.8181, 0.45, 0.067)
+
+[node name="Flute1" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.6042, 0.45, 0.067)
+
+[node name="Flute2" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.3903, 0.45, 0.067)
+
+[node name="Flute3" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-1.1764, 0.45, 0.067)
+
+[node name="Flute4" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.9625, 0.45, 0.067)
+
+[node name="Flute5" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.74861, 0.45, 0.067)
+
+[node name="Flute6" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.53472, 0.45, 0.067)
+
+[node name="Flute7" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.32083, 0.45, 0.067)
+
+[node name="Flute8" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(-0.10694, 0.45, 0.067)
+
+[node name="Flute9" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.10694, 0.45, 0.067)
+
+[node name="Flute10" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.32083, 0.45, 0.067)
+
+[node name="Flute11" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.53472, 0.45, 0.067)
+
+[node name="Flute12" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.74861, 0.45, 0.067)
+
+[node name="Flute13" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0.9625, 0.45, 0.067)
+
+[node name="Flute14" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.1764, 0.45, 0.067)
+
+[node name="Flute15" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.3903, 0.45, 0.067)
+
+[node name="Flute16" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.6042, 0.45, 0.067)
+
+[node name="Flute17" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(1.8181, 0.45, 0.067)
+
+[node name="Mullion0" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-1.925, 1.57, -0.085)
+
+[node name="Mullion1" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(-0.64167, 1.57, -0.085)
+
+[node name="Mullion2" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0.64167, 1.57, -0.085)
+
+[node name="Mullion3" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(1.925, 1.57, -0.085)
+
+[node name="Venetian0" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(-1.2833, 2.101, -0.173)
+
+[node name="Venetian1" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("4")
+position = Vector3(0, 2.101, -0.173)
+
+[node name="Venetian2" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("4")
+position = Vector3(1.2833, 2.101, -0.173)
+
+[node name="Chrome0" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("5")
+position = Vector3(0, 0.91, 0)
+
+[node name="Chrome1" type="MeshInstance3D" parent="Bay1"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("5")
+position = Vector3(0, 2.204, 0)
+
+[node name="Ribbon0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("6")
+position = Vector3(0, 2.88, 9.094)
+
+[node name="Return0_-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("6")
+position = Vector3(-7.77, 2.88, 7.387)
+
+[node name="Return0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("6")
+position = Vector3(7.77, 2.88, 7.387)
+
+[node name="Ribbon1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+position = Vector3(0, 3.045, 9.094)
+
+[node name="Return1_-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("5")
+position = Vector3(-7.77, 3.045, 7.387)
+
+[node name="Return1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("5")
+position = Vector3(7.77, 3.045, 7.387)
+
+[node name="Ribbon2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("6")
+position = Vector3(0, 3.153, 9.094)
+
+[node name="Return2_-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("6")
+position = Vector3(-7.77, 3.153, 7.387)
+
+[node name="Return2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("6")
+position = Vector3(7.77, 3.153, 7.387)
+
+[node name="FlakingPaint0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("7")
+position = Vector3(1.1839, 0.22409, 6.165)
+rotation_degrees = Vector3(0, 0, 4)
+
+[node name="FlakingPaint1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("7")
+position = Vector3(-1.8671, 0.22054, 6.165)
+rotation_degrees = Vector3(0, 0, -6)
+
+[node name="FlakingPaint2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("7")
+position = Vector3(-7.2099, 0.51082, 6.165)
+rotation_degrees = Vector3(0, 0, -5)
+
+[node name="FlakingPaint3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("7")
+position = Vector3(-2.6917, 0.23318, 6.165)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="FlakingPaint4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("7")
+position = Vector3(-2.244, 0.2504, 6.165)
+rotation_degrees = Vector3(0, 0, 6)
+
+[node name="FlakingPaint5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_20")
+material_override = ExtResource("7")
+position = Vector3(-5.6785, 0.43173, 6.165)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="FlakingPaint6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_21")
+material_override = ExtResource("7")
+position = Vector3(-4.6337, 0.28559, 6.165)
+rotation_degrees = Vector3(0, 0, -5)
+
+[node name="FlakingPaint7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("7")
+position = Vector3(-2.3328, 0.33077, 6.165)
+rotation_degrees = Vector3(0, 0, -1)
+
+[node name="FlakingPaint8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("7")
+position = Vector3(-0.22649, 0.33055, 6.165)
+rotation_degrees = Vector3(0, 0, -8)
+
+[node name="FlakingPaint9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_24")
+material_override = ExtResource("7")
+position = Vector3(-2.7046, 0.6908, 6.165)
+rotation_degrees = Vector3(0, 0, 3)
+
+[node name="FlakingPaint10" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("7")
+position = Vector3(-2.6933, 0.15791, 6.165)
+rotation_degrees = Vector3(0, 0, -1)
+
+[node name="FlakingPaint11" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_26")
+material_override = ExtResource("7")
+position = Vector3(0.65823, 0.50652, 6.165)
+rotation_degrees = Vector3(0, 0, 1)
+
+[node name="FlakingPaint12" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("7")
+position = Vector3(-3.9933, 0.21484, 6.165)
+rotation_degrees = Vector3(0, 0, -5)
+
+[node name="FlakingPaint13" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_28")
+material_override = ExtResource("7")
+position = Vector3(-4.9572, 0.68576, 6.165)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="FlakingPaint14" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("7")
+position = Vector3(1.0238, 0.62285, 6.165)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="FlakingPaint15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_30")
+material_override = ExtResource("7")
+position = Vector3(-5.7248, 0.57503, 6.165)
+
+[node name="FlakingPaint16" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_31")
+material_override = ExtResource("7")
+position = Vector3(-4.3509, 0.35503, 6.165)
+rotation_degrees = Vector3(0, 0, -8)
+
+[node name="FlakingPaint17" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_32")
+material_override = ExtResource("7")
+position = Vector3(-5.8501, 0.34888, 6.165)
+rotation_degrees = Vector3(0, 0, 4)
+
+[node name="FlakingPaint18" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_33")
+material_override = ExtResource("7")
+position = Vector3(-0.4209, 0.19028, 6.165)
+rotation_degrees = Vector3(0, 0, 4)
+
+[node name="FlakingPaint19" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_34")
+material_override = ExtResource("7")
+position = Vector3(-2.0518, 0.59972, 6.165)
+rotation_degrees = Vector3(0, 0, 8)
+
+[node name="FlakingPaint20" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_35")
+material_override = ExtResource("7")
+position = Vector3(-4.0785, 0.40802, 6.165)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="FlakingPaint21" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_36")
+material_override = ExtResource("7")
+position = Vector3(0.080105, 0.27605, 6.165)
+rotation_degrees = Vector3(0, 0, 8)
+
+[node name="FlakingPaint22" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_37")
+material_override = ExtResource("7")
+position = Vector3(-0.028879, 0.24136, 6.165)
+rotation_degrees = Vector3(0, 0, -4)
+
+[node name="Trough0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_38")
+material_override = ExtResource("1")
+position = Vector3(-6.15, 0.235, 6.856)
+
+[node name="Solid" type="StaticBody3D" parent="Trough0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trough0/Solid"]
+shape = SubResource("BoxShape3D_39")
+
+[node name="Fern0_0" parent="." instance=ExtResource("8")]
+position = Vector3(-6.6, 0.264, 6.86)
+
+[node name="Fern0_1" parent="." instance=ExtResource("8")]
+position = Vector3(-6.15, 0.264, 6.86)
+
+[node name="Fern0_2" parent="." instance=ExtResource("8")]
+position = Vector3(-5.7, 0.264, 6.86)
+
+[node name="Trough1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_38")
+material_override = ExtResource("1")
+position = Vector3(-1.32, 0.235, 6.856)
+
+[node name="Solid" type="StaticBody3D" parent="Trough1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trough1/Solid"]
+shape = SubResource("BoxShape3D_39")
+
+[node name="Fern1_0" parent="." instance=ExtResource("8")]
+position = Vector3(-1.77, 0.264, 6.86)
+
+[node name="Fern1_1" parent="." instance=ExtResource("8")]
+position = Vector3(-1.32, 0.264, 6.86)
+
+[node name="Fern1_2" parent="." instance=ExtResource("8")]
+position = Vector3(-0.87, 0.264, 6.86)
+
+[node name="Trough2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_38")
+material_override = ExtResource("1")
+position = Vector3(4.63, 0.235, 6.856)
+
+[node name="Solid" type="StaticBody3D" parent="Trough2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trough2/Solid"]
+shape = SubResource("BoxShape3D_39")
+
+[node name="Fern2_0" parent="." instance=ExtResource("8")]
+position = Vector3(4.18, 0.264, 6.86)
+
+[node name="Fern2_1" parent="." instance=ExtResource("8")]
+position = Vector3(4.63, 0.264, 6.86)
+
+[node name="Fern2_2" parent="." instance=ExtResource("8")]
+position = Vector3(5.08, 0.264, 6.86)
+
+[node name="TubeWash0" type="OmniLight3D" parent="."]
+light_color = Color(0.53, 0.73, 1, 1)
+light_energy = 1.32
+omni_range = 4
+shadow_enabled = false
+position = Vector3(-5.25, 2.66, 8.48)
+
+[node name="TubeWash1" type="OmniLight3D" parent="."]
+light_color = Color(0.53, 0.73, 1, 1)
+light_energy = 1.32
+omni_range = 4
+shadow_enabled = false
+position = Vector3(0.1, 2.66, 8.48)
+
+[node name="TubeWash2" type="OmniLight3D" parent="."]
+light_color = Color(0.53, 0.73, 1, 1)
+light_energy = 1.32
+omni_range = 4
+shadow_enabled = false
+position = Vector3(5.82, 2.66, 8.48)
+
+[node name="Leg0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_40")
+material_override = ExtResource("5")
+position = Vector3(-6, 3.52, 8.43)
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_40")
+material_override = ExtResource("5")
+position = Vector3(-3, 3.52, 8.43)
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_40")
+material_override = ExtResource("5")
+position = Vector3(0, 3.52, 8.43)
+
+[node name="Marquee" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_41")
+material_override = ExtResource("9")
+position = Vector3(-3, 4.234, 8.43)
+
+[node name="NeonEdge0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_42")
+material_override = ExtResource("6")
+position = Vector3(-3, 3.587, 8.55)
+
+[node name="NeonEdge1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_42")
+material_override = ExtResource("6")
+position = Vector3(-3, 4.868, 8.55)
+
+[node name="Letters" type="Label3D" parent="."]
+text = "S T A R    D I N E R"
+font_size = 92
+pixel_size = 0.0064
+modulate = Color(1, 0.153, 0.083, 1)
+outline_size = 4
+position = Vector3(-3, 4.363, 8.566)
+
+[node name="Sub" type="Label3D" parent="."]
+text = "ALL NIGHT    /    HOME COOKING"
+font_size = 47
+pixel_size = 0.005
+modulate = Color(0.28, 0.815, 1, 1)
+outline_size = 4
+position = Vector3(-3, 3.872, 8.566)
+
+[node name="NeonBounce" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.128, 0.071, 1)
+light_energy = 2.1
+omni_range = 4.4
+position = Vector3(-3, 3.79, 9.31)

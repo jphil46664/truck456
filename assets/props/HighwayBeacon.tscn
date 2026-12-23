@@ -1,0 +1,208 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/concrete.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/cool.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/black.tres" id="5"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="6"]
+[ext_resource type="Material" path="res://assets/materials/redlit.tres" id="7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.394
+top_radius = 0.325
+height = 0.576
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.132
+top_radius = 0.103
+height = 6.7
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 1.43
+top_radius = 1.43
+height = 0.17
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 1.36
+top_radius = 1.36
+height = 0.017
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+bottom_radius = 1.309
+top_radius = 1.309
+height = 0.023
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(4.13, 1.07, 0.162)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(4.11, 0.043, 0.018)
+
+[sub_resource type="CylinderShape3D" id="Footing"]
+radius = 0.38
+height = 5.0
+
+[node name="HighwayBeacon" type="Node3D"]
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.288, 0)
+
+[node name="Mast" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 3.35, 0)
+
+[node name="Face-1" type="Node3D" parent="."]
+position = Vector3(0, 5.86, 0)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Disc" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0, 0.151)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Halo" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 0, 0.245)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Inset" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("5")
+position = Vector3(0, 0, 0.261)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Arrow" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("6")
+position = Vector3(0, 0, 0.31)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Rim-1" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("7")
+position = Vector3(0.046, -0.512, 0.404)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Rim1" type="MeshInstance3D" parent="Face-1"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("7")
+position = Vector3(-0.046, 0.512, 0.404)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Diner" type="Label3D" parent="Face-1"]
+text = "DINER"
+font_size = 116
+pixel_size = 0.009
+modulate = Color(1, 0.76, 0.47, 1)
+outline_size = 4
+position = Vector3(0, 0, 0.412)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Brand" type="Label3D" parent="Face-1"]
+text = "S T A R"
+font_size = 53
+pixel_size = 0.006
+modulate = Color(0.36, 0.85, 1, 1)
+outline_size = 4
+position = Vector3(0, 0.851, 0.304)
+
+[node name="Hours" type="Label3D" parent="Face-1"]
+text = "24 HRS"
+font_size = 49
+pixel_size = 0.006
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(0, -0.856, 0.303)
+
+[node name="Face1" type="Node3D" parent="."]
+position = Vector3(0, 5.86, 0)
+
+[node name="Disc" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0, 0.151)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Halo" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 0, 0.245)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Inset" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("5")
+position = Vector3(0, 0, 0.261)
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="Arrow" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("6")
+position = Vector3(0, 0, 0.31)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Rim-1" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("7")
+position = Vector3(0.046, -0.512, 0.404)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Rim1" type="MeshInstance3D" parent="Face1"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("7")
+position = Vector3(-0.046, 0.512, 0.404)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Diner" type="Label3D" parent="Face1"]
+text = "DINER"
+font_size = 116
+pixel_size = 0.009
+modulate = Color(1, 0.76, 0.47, 1)
+outline_size = 4
+position = Vector3(0, 0, 0.412)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Brand" type="Label3D" parent="Face1"]
+text = "S T A R"
+font_size = 53
+pixel_size = 0.006
+modulate = Color(0.36, 0.85, 1, 1)
+outline_size = 4
+position = Vector3(0, 0.851, 0.304)
+
+[node name="Hours" type="Label3D" parent="Face1"]
+text = "24 HRS"
+font_size = 49
+pixel_size = 0.006
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(0, -0.856, 0.303)
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(0.53, 0.73, 1, 1)
+light_energy = 1.81
+omni_range = 5
+shadow_enabled = false
+position = Vector3(0, 4, 0.5)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="Post" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0,2.5,0)
+shape = SubResource("Footing")

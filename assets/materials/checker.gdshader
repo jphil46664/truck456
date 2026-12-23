@@ -7,6 +7,6 @@ void fragment(){
 	float dark = mod(floor(p.x)+floor(p.y),2.0);
 	vec2 seam = abs(fract(p)-.5);
 	vec3 wear = texture(tile,room*.42).rgb;
-	ALBEDO = mix(vec3(.94,.78,.57),vec3(.055,.078,.079),dark)*(.38+wear)*mix(1.,.51,smoothstep(.48,.50,max(seam.x,seam.y)));
+	ALBEDO = mix(vec3(.43,.285,.169),vec3(.055,.078,.079),dark)*(.24+wear)*mix(1.,.51,smoothstep(.48,.50,max(seam.x,seam.y)));
 	ROUGHNESS = .47+wear.r*.22;
 }

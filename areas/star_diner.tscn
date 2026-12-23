@@ -1,19 +1,33 @@
 [gd_scene load_steps=84 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/TableLinen.tscn" id="layer0"]
+[ext_resource type="PackedScene" path="res://assets/props/TableLinen.tscn" id="layer1"]
+[ext_resource type="PackedScene" path="res://assets/props/TableLinen.tscn" id="layer2"]
+[ext_resource type="PackedScene" path="res://assets/props/HouseSpecial.tscn" id="layer3"]
+[ext_resource type="PackedScene" path="res://assets/props/HighwayBeacon.tscn" id="layer4"]
+[ext_resource type="PackedScene" path="res://assets/props/WindowPatina.tscn" id="layer5"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="oak"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperRoom.tscn" id="TimberAndTables"]
+[ext_resource type="PackedScene" path="res://assets/props/RoadhouseFront.tscn" id="Frontage"]
+[ext_resource type="PackedScene" path="res://assets/props/GuestParking.tscn" id="Parking"]
+[ext_resource type="PackedScene" path="res://assets/models/GuestRose.glb" id="Mara"]
+[ext_resource type="PackedScene" path="res://assets/models/GuestOchre.glb" id="Ed"]
+[ext_resource type="PackedScene" path="res://assets/models/GuestPine.glb" id="Wes"]
+[ext_resource type="PackedScene" path="res://assets/models/GuestSmoke.glb" id="June"]
 [ext_resource type="PackedScene" path="res://assets/props/DinerTrim.tscn" id="trim"]
 [ext_resource type="PackedScene" path="res://assets/props/ShortOrderKitchen.tscn" id="extra0"]
 [ext_resource type="PackedScene" path="res://assets/props/PieCase.tscn" id="extra1"]
 [ext_resource type="PackedScene" path="res://assets/props/Jukebox.tscn" id="extra2"]
 [ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra3"]
 [ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra4"]
-[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="extra5"]
-[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="extra6"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperBooth.tscn" id="extra5"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperBooth.tscn" id="extra6"]
 [ext_resource type="PackedScene" path="res://assets/props/DinerTable.tscn" id="extra7"]
 [ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra8"]
 [ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="extra9"]
-[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra10"]
-[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra11"]
-[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra12"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperLamp.tscn" id="extra10"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperLamp.tscn" id="extra11"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperLamp.tscn" id="extra12"]
 [ext_resource type="PackedScene" path="res://assets/props/NightMenu.tscn" id="night"]
 [ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="shade"]
 [ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="cola"]
@@ -35,7 +49,7 @@
 [ext_resource type="Material" path="res://assets/materials/checker.tres" id="4"]
 [ext_resource type="Material" path="res://assets/materials/brick.tres" id="5"]
 [ext_resource type="Material" path="res://assets/materials/steel.tres" id="6"]
-[ext_resource type="Material" path="res://assets/materials/window.tres" id="7"]
+[ext_resource type="Material" path="res://assets/materials/SmokedGlass.tres" id="7"]
 [ext_resource type="Material" path="res://assets/materials/slate.tres" id="8"]
 [ext_resource type="Material" path="res://assets/materials/wall.tres" id="9"]
 [ext_resource type="PackedScene" path="res://assets/props/ServiceDoor.tscn" id="10"]
@@ -54,7 +68,7 @@
 [ext_resource type="PackedScene" path="res://assets/props/CigaretteMachine.tscn" id="23"]
 [ext_resource type="PackedScene" path="res://assets/props/SteelShelf.tscn" id="24"]
 [ext_resource type="PackedScene" path="res://assets/props/CBBaseStation.tscn" id="25"]
-[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://assets/props/SupperBooth.tscn" id="26"]
 [ext_resource type="PackedScene" path="res://assets/props/DinerTable.tscn" id="27"]
 [ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="28"]
 [ext_resource type="PackedScene" path="res://assets/props/Ketchup.tscn" id="29"]
@@ -444,7 +458,7 @@ shape = SubResource("BoxShape3D_28")
 
 [node name="Ceiling" type="MeshInstance3D" parent="Diner"]
 mesh = SubResource("BoxMesh_29")
-material_override = ExtResource("9")
+material_override = ExtResource("oak")
 position = Vector3(0, 3.366, 0)
 
 [node name="Roof" type="MeshInstance3D" parent="Diner"]
@@ -468,7 +482,8 @@ position = Vector3(2.34, 0, 5.46)
 rotation_degrees = Vector3(0, 90, 0)
 
 [node name="StarDinerSign" parent="Diner" instance=ExtResource("11")]
-position = Vector3(-1, 3.75, 6.43)
+position = Vector3(-7.74, 3.79, 0)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Canopy" type="MeshInstance3D" parent="Diner"]
 mesh = SubResource("BoxMesh_32")
@@ -562,7 +577,7 @@ position = Vector3(0.4, 0.78, -0.15)
 position = Vector3(0.39, 0.78, 0.018)
 
 [node name="UnpaidTicket" parent="Diner/WindowBooth1" instance=ExtResource("31")]
-position = Vector3(0, 0.78, 0.12)
+position = Vector3(0.33, 0.785, 0.108)
 
 [node name="WindowBooth2" type="Node3D" parent="Diner"]
 position = Vector3(-3, 0, 3.64)
@@ -586,16 +601,18 @@ position = Vector3(0.4, 0.78, -0.15)
 position = Vector3(0.39, 0.78, 0.018)
 
 [node name="DinerNewspaperProp" parent="Diner/WindowBooth2" instance=ExtResource("32")]
-position = Vector3(-0.01, 0.78, 0.06)
+position = Vector3(-0.01, 0.785, 0.06)
 
 [node name="DinerNewspaper" type="Marker3D" parent="Diner/WindowBooth2" groups=["interaction_points"]]
 metadata/answer = "The newspaper was folded to the county road closures. Someone circled Mill Road."
-position = Vector3(-0.01, 0.78, 0.51)
+position = Vector3(-0.01, 0.785, 0.06)
 
 [node name="BoothLight" parent="Diner" instance=ExtResource("13")]
+visible = false
 position = Vector3(-4.3, 3.19, 3.6)
 
 [node name="CounterLight" parent="Diner" instance=ExtResource("13")]
+visible = false
 position = Vector3(0, 3.19, -1.16)
 
 [node name="WarmPool" type="OmniLight3D" parent="Diner"]
@@ -806,7 +823,7 @@ position = Vector3(16.12, 0, -354.31)
 rotation_degrees = Vector3(0, 23, 0)
 
 [node name="BluePlate3" parent="." instance=ExtResource("extra3")]
-position = Vector3(16.38, 0.78, -348.45)
+position = Vector3(21.32, 1.091, -354.72)
 rotation_degrees = Vector3(0, 22, 0)
 
 [node name="BluePlate4" parent="." instance=ExtResource("extra4")]
@@ -834,18 +851,70 @@ position = Vector3(16.68, 0.78, -350.86)
 rotation_degrees = Vector3(0, 0, 0)
 
 [node name="CounterPendant10" parent="." instance=ExtResource("extra10")]
-position = Vector3(16.36, 2.4, -350.96)
+position = Vector3(16.36, 2.03, -350.96)
 rotation_degrees = Vector3(0, 0, 0)
 
 [node name="CounterPendant11" parent="." instance=ExtResource("extra11")]
-position = Vector3(19, 2.4, -348.36)
+position = Vector3(19, 2.03, -348.36)
 rotation_degrees = Vector3(0, 0, 0)
 
 [node name="CounterPendant12" parent="." instance=ExtResource("extra12")]
-position = Vector3(16.4, 2.4, -348.36)
+position = Vector3(16.4, 2.03, -348.36)
 rotation_degrees = Vector3(0, 0, 0)
 
 [node name="WallDetails" parent="Diner" instance=ExtResource("trim")]
+
+[node name="TimberAndTables" parent="Diner" instance=ExtResource("TimberAndTables")]
+
+[node name="Frontage" parent="Diner" instance=ExtResource("Frontage")]
+
+[node name="Parking" parent="." instance=ExtResource("Parking")]
+
+[node name="Mara" parent="Diner" instance=ExtResource("Mara")]
+position = Vector3(-5.57, -0.338, 4.32)
+rotation_degrees = Vector3(0,180,0)
+script = ExtResource("idle")
+seated = true
+activity = 4
+
+[node name="Ed" parent="Diner" instance=ExtResource("Ed")]
+position = Vector3(-5.62, -0.338, 2.96)
+rotation_degrees = Vector3(0,0,0)
+script = ExtResource("idle")
+seated = true
+activity = 0
+
+[node name="Wes" parent="Diner" instance=ExtResource("Wes")]
+position = Vector3(-3.04, -0.338, 4.32)
+rotation_degrees = Vector3(0,180,0)
+script = ExtResource("idle")
+seated = true
+activity = 0
+
+[node name="June" parent="Diner" instance=ExtResource("June")]
+position = Vector3(-5.66, -0.338, 1.72)
+rotation_degrees = Vector3(0,180,0)
+script = ExtResource("idle")
+seated = true
+activity = 4
+
+[node name="TableLinen0" parent="Diner" instance=ExtResource("layer0")]
+position = Vector3(-5.6,0.781,3.64)
+
+[node name="TableLinen1" parent="Diner" instance=ExtResource("layer1")]
+position = Vector3(-3,0.781,3.64)
+
+[node name="TableLinen2" parent="Diner" instance=ExtResource("layer2")]
+position = Vector3(-5.64,0.781,1.04)
+
+[node name="HouseSpecial3" parent="Diner" instance=ExtResource("layer3")]
+position = Vector3(-5.6,0.787,3.639)
+
+[node name="HighwayBeacon4" parent="Diner" instance=ExtResource("layer4")]
+position = Vector3(-12.82,0,11.96)
+
+[node name="WindowPatina5" parent="Diner" instance=ExtResource("layer5")]
+position = Vector3(0,0,0)
 
 [node name="Handset" parent="Diner/HallTelephone" index="2"]
 visible = false

@@ -102,6 +102,54 @@
         "Where’s dispatch?",
         "Brick office on the west side. Fran’s still in there."
       ]
+    ],
+    "Mara": [
+      "Mara",
+      "You can have the sports page. Ed’s been doing the same crossword since nine.",
+      [
+        "What’s he stuck on?",
+        "Five letters. A place to sleep. I said motel. He said he’d rather sleep in the car."
+      ],
+      [
+        "You two headed far?",
+        "We were going to drive straight through. Then Ed saw the lights on at our old house. Nobody lives there now."
+      ]
+    ],
+    "Ed": [
+      "Ed",
+      "Ever try doing a crossword with somebody reading the answers over your shoulder?",
+      [
+        "Try motel.",
+        "That fits. Now I owe her a slice of pie."
+      ],
+      [
+        "Where’s the old house?",
+        "Past the last mailbox on Mill Road. We left the porch light on when we moved. Funny thing is, I took the bulb."
+      ]
+    ],
+    "Wes": [
+      "Wes",
+      "That your rig? I’ve got the other one out by the pumps.",
+      [
+        "How’s the road north?",
+        "Clear to the freight yard. Watch the bend by the turnout. Those deer don’t care who’s got the right of way."
+      ],
+      [
+        "What are you hauling?",
+        "A whole load of clocks. You should hear the trailer at noon."
+      ]
+    ],
+    "June": [
+      "June",
+      "I get forty minutes between shifts. Usually I spend thirty of them waiting for that song to end.",
+      [
+        "Which song?",
+        "B-six on the jukebox. The needle sticks just before the last verse."
+      ],
+      [
+        "What’s good here?",
+        "Pancakes. Ask Ruth for the little tin of real syrup. Tell her June sent you."
+      ]
     ]
   }
 }

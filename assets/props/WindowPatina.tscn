@@ -1,0 +1,366 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.013684, 0.30429, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(0.024786, 0.21712, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(0.015092, 0.36971, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.015742, 0.18371, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.032264, 0.13671, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.01201, 0.12763, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.025831, 0.33436, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.023947, 0.22818, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.035616, 0.19099, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(0.022378, 0.30202, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.028415, 0.13868, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.014437, 0.2808, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.033808, 0.20479, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(0.019189, 0.1451, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(0.014126, 0.34479, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(0.013916, 0.17866, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(0.017085, 0.20634, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(0.014292, 0.20411, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(0.029694, 0.14151, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(0.035172, 0.37417, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(0.017331, 0.20933, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(0.023924, 0.1883, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(0.015915, 0.27925, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(0.029148, 0.22191, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(0.026738, 0.12255, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.071474, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.27366, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.099019, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(0.16927, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.23339, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(0.1507, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(0.27554, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(0.13851, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(0.21763, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(0.1777, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(0.079211, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+size = Vector3(0.20839, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(0.23927, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(0.067739, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+size = Vector3(0.073058, 0.012, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(0.24654, 0.012, 0.003)
+
+[node name="WindowPatina" type="Node3D"]
+
+[node name="Amber0" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.47, 0.16, 1)
+light_energy = 1.02
+omni_range = 3.7
+position = Vector3(-4.32, 1.92, 5.49)
+
+[node name="Amber1" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.47, 0.16, 1)
+light_energy = 1.02
+omni_range = 3.7
+position = Vector3(0.55, 1.92, 5.48)
+
+[node name="Amber2" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.47, 0.16, 1)
+light_energy = 1.02
+omni_range = 3.7
+position = Vector3(5.12, 1.92, 5.42)
+
+[node name="RainMark0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(-6.4521, 0.62652, 6.171)
+
+[node name="RainMark0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("1")
+position = Vector3(-6.4739, 0.74387, 6.171)
+
+[node name="RainMark0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("1")
+position = Vector3(-6.3862, 0.69851, 6.171)
+
+[node name="RainMark0_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("1")
+position = Vector3(-6.3261, 0.58352, 6.171)
+
+[node name="RainMark0_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("1")
+position = Vector3(-6.4336, 0.7058, 6.171)
+
+[node name="RainMark1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("1")
+position = Vector3(-2.2631, 0.68056, 6.171)
+
+[node name="RainMark1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("1")
+position = Vector3(-2.0732, 0.64854, 6.171)
+
+[node name="RainMark1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("1")
+position = Vector3(-2.1004, 0.68795, 6.171)
+
+[node name="RainMark1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("1")
+position = Vector3(-2.1917, 0.655, 6.171)
+
+[node name="RainMark1_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("1")
+position = Vector3(-2.0562, 0.72246, 6.171)
+
+[node name="RainMark2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("1")
+position = Vector3(1.7247, 0.57053, 6.171)
+
+[node name="RainMark2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("1")
+position = Vector3(1.8678, 0.64061, 6.171)
+
+[node name="RainMark2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("1")
+position = Vector3(1.7724, 0.59099, 6.171)
+
+[node name="RainMark2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("1")
+position = Vector3(1.7538, 0.60892, 6.171)
+
+[node name="RainMark2_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("1")
+position = Vector3(1.6462, 0.58952, 6.171)
+
+[node name="RainMark3_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("1")
+position = Vector3(4.3286, 0.72854, 6.171)
+
+[node name="RainMark3_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_17")
+material_override = ExtResource("1")
+position = Vector3(4.3203, 0.61558, 6.171)
+
+[node name="RainMark3_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_18")
+material_override = ExtResource("1")
+position = Vector3(4.2898, 0.73137, 6.171)
+
+[node name="RainMark3_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_19")
+material_override = ExtResource("1")
+position = Vector3(4.2956, 0.69882, 6.171)
+
+[node name="RainMark3_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_20")
+material_override = ExtResource("1")
+position = Vector3(4.1349, 0.56336, 6.171)
+
+[node name="RainMark4_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_21")
+material_override = ExtResource("1")
+position = Vector3(7.0681, 0.74669, 6.171)
+
+[node name="RainMark4_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_22")
+material_override = ExtResource("1")
+position = Vector3(7.004, 0.56771, 6.171)
+
+[node name="RainMark4_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_23")
+material_override = ExtResource("1")
+position = Vector3(6.9374, 0.57406, 6.171)
+
+[node name="RainMark4_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_24")
+material_override = ExtResource("1")
+position = Vector3(6.9999, 0.69715, 6.171)
+
+[node name="RainMark4_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_25")
+material_override = ExtResource("1")
+position = Vector3(7.0392, 0.59694, 6.171)
+
+[node name="Scratch0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_26")
+material_override = ExtResource("1")
+position = Vector3(1.9321, 3.0091, 9.143)
+rotation_degrees = Vector3(0, 0, 8)
+
+[node name="Scratch1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_27")
+material_override = ExtResource("1")
+position = Vector3(-3.8785, 2.9841, 9.143)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="Scratch2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_28")
+material_override = ExtResource("1")
+position = Vector3(0.62549, 2.9564, 9.143)
+rotation_degrees = Vector3(0, 0, 6)
+
+[node name="Scratch3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_29")
+material_override = ExtResource("1")
+position = Vector3(-4.0858, 2.9786, 9.143)
+rotation_degrees = Vector3(0, 0, 5)
+
+[node name="Scratch4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_30")
+material_override = ExtResource("1")
+position = Vector3(-2.6526, 2.9607, 9.143)
+rotation_degrees = Vector3(0, 0, -5)
+
+[node name="Scratch5" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_31")
+material_override = ExtResource("1")
+position = Vector3(0.50375, 2.9662, 9.143)
+rotation_degrees = Vector3(0, 0, -1)
+
+[node name="Scratch6" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_32")
+material_override = ExtResource("1")
+position = Vector3(3.393, 2.9662, 9.143)
+rotation_degrees = Vector3(0, 0, -8)
+
+[node name="Scratch7" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_33")
+material_override = ExtResource("1")
+position = Vector3(-0.0063716, 3.0104, 9.143)
+rotation_degrees = Vector3(0, 0, 3)
+
+[node name="Scratch8" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_34")
+material_override = ExtResource("1")
+position = Vector3(0.0091785, 2.945, 9.143)
+rotation_degrees = Vector3(0, 0, -1)
+
+[node name="Scratch9" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_35")
+material_override = ExtResource("1")
+position = Vector3(4.6066, 2.9878, 9.143)
+rotation_degrees = Vector3(0, 0, 1)
+
+[node name="Scratch10" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_36")
+material_override = ExtResource("1")
+position = Vector3(-1.774, 2.952, 9.143)
+rotation_degrees = Vector3(0, 0, -5)
+
+[node name="Scratch11" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_37")
+material_override = ExtResource("1")
+position = Vector3(-3.0963, 3.0098, 9.143)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="Scratch12" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_38")
+material_override = ExtResource("1")
+position = Vector3(5.108, 3.0021, 9.143)
+rotation_degrees = Vector3(0, 0, -2)
+
+[node name="Scratch13" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_39")
+material_override = ExtResource("1")
+position = Vector3(-4.1493, 2.9962, 9.143)
+
+[node name="Scratch14" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_40")
+material_override = ExtResource("1")
+position = Vector3(-2.2646, 2.9692, 9.143)
+rotation_degrees = Vector3(0, 0, -8)
+
+[node name="Scratch15" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_41")
+material_override = ExtResource("1")
+position = Vector3(-4.3211, 2.9685, 9.143)
+rotation_degrees = Vector3(0, 0, 4)

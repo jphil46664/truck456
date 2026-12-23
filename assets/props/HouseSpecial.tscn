@@ -1,0 +1,185 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/slate.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="5"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.216
+top_radius = 0.229
+height = 0.028
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.206
+top_radius = 0.215
+height = 0.033
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.201
+top_radius = 0.201
+height = 0.008
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.192
+top_radius = 0.193
+height = 0.011
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+bottom_radius = 0.021
+top_radius = 0.022
+height = 0.006
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.003, 0.002, 0.412)
+
+[node name="HouseSpecial" type="Node3D"]
+
+[node name="Pan" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.016, 0)
+
+[node name="Crust" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.043, 0)
+
+[node name="Tomato" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.061, 0)
+
+[node name="Mozzarella" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 0.067, 0)
+
+[node name="Pepperoni0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0, 0.076, 0)
+
+[node name="Pepperoni1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.028493, 0.076, 0.026629)
+
+[node name="Pepperoni2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.0037262, 0.076, -0.055028)
+
+[node name="Pepperoni3" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.042684, 0.076, 0.052355)
+
+[node name="Pepperoni4" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.077288, 0.076, -0.010515)
+
+[node name="Pepperoni5" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.071159, 0.076, -0.050412)
+
+[node name="Pepperoni6" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.019244, 0.076, 0.093572)
+
+[node name="Pepperoni7" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.053824, 0.076, -0.088034)
+
+[node name="Pepperoni8" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.1063, 0.076, 0.02947)
+
+[node name="Pepperoni9" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.10372, 0.076, 0.054147)
+
+[node name="Pepperoni10" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.040902, 0.076, -0.11635)
+
+[node name="Pepperoni11" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.051979, 0.076, 0.11844)
+
+[node name="Pepperoni12" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.12414, 0.076, -0.053315)
+
+[node name="Pepperoni13" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.13229, 0.076, -0.047679)
+
+[node name="Pepperoni14" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.066513, 0.076, 0.12988)
+
+[node name="Pepperoni15" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.041498, 0.076, -0.14523)
+
+[node name="Pepperoni16" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.13373, 0.076, 0.080324)
+
+[node name="Pepperoni17" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(-0.15724, 0.076, 0.033631)
+
+[node name="Pepperoni18" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("3")
+position = Vector3(0.094585, 0.076, -0.13576)
+
+[node name="Slice0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 0.08, 0)
+
+[node name="Slice1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(0, 45, 0)
+
+[node name="Slice2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Slice3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 0.08, 0)
+rotation_degrees = Vector3(0, 135, 0)

@@ -1,0 +1,512 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/rust.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/darkwood.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/grass.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/leaves.tres" id="4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.115
+top_radius = 0.161
+height = 0.23
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.149
+top_radius = 0.149
+height = 0.019
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.05
+height = 0.189
+radial_segments = 7
+rings = 3
+
+[node name="Fern" type="Node3D"]
+
+[node name="Pot" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.115, 0)
+
+[node name="Soil" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.234, 0)
+
+[node name="Frond0" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond0"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond0"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.175, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond0"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.28, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond1" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 137, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond1"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond1"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.16, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond1"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.25, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond2" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 274, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond2"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond2"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.145, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond2"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.22, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond3" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 411, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond3"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond3"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.13, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond3"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.19, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond4" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 548, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond4"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond4"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.175, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond4"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.28, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond5" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 685, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond5"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond5"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.16, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond5"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.25, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond6" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 822, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond6"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond6"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.145, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond6"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.22, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond7" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 959, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond7"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond7"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.13, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond7"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.19, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond8" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1096, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond8"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond8"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.175, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond8"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.28, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond9" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1233, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond9"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond9"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.16, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond9"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.25, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond10" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1370, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond10"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond10"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.145, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond10"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.22, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond11" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1507, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond11"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond11"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.13, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond11"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.19, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond12" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1644, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond12"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond12"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.175, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond12"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.28, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond13" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1781, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond13"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond13"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.16, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond13"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.25, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond14" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 1918, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond14"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond14"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.145, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond14"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.22, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond15" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 2055, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond15"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond15"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.13, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond15"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.19, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
+
+[node name="Frond16" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 2192, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond16"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(34, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond16"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.175, 0.143)
+rotation_degrees = Vector3(68, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond16"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.28, 0.237)
+rotation_degrees = Vector3(102, 0, 0)
+
+[node name="Frond17" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 2329, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond17"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(41, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond17"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.16, 0.143)
+rotation_degrees = Vector3(75, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond17"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("4")
+position = Vector3(0, 0.25, 0.237)
+rotation_degrees = Vector3(109, 0, 0)
+
+[node name="Frond18" type="Node3D" parent="."]
+position = Vector3(0, 0.23, 0)
+rotation_degrees = Vector3(0, 2466, 0)
+
+[node name="Leaf0" type="MeshInstance3D" parent="Frond18"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.07, 0.049)
+rotation_degrees = Vector3(27, 0, 0)
+
+[node name="Leaf1" type="MeshInstance3D" parent="Frond18"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.145, 0.143)
+rotation_degrees = Vector3(61, 0, 0)
+
+[node name="Leaf2" type="MeshInstance3D" parent="Frond18"]
+mesh = SubResource("SphereMesh_3")
+scale = Vector3(0.92, 1, 0.19)
+material_override = ExtResource("3")
+position = Vector3(0, 0.22, 0.237)
+rotation_degrees = Vector3(95, 0, 0)
