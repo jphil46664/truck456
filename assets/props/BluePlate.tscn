@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/white.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+bottom_radius = 0.097
+top_radius = 0.131
+height = 0.028
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+bottom_radius = 0.124
+top_radius = 0.124
+height = 0.004
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+bottom_radius = 0.116
+top_radius = 0.115
+height = 0.003
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+bottom_radius = 0.085
+top_radius = 0.083
+height = 0.019
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.039, 0.015, 0.038)
+
+[node name="BluePlate" type="Node3D"]
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.016, 0)
+
+[node name="Stripe" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 0.031, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 0.034, 0)
+
+[node name="Pancake0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 0.046, 0)
+
+[node name="Pancake1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0.003, 0.064, 0)
+
+[node name="Pancake2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0.006, 0.082, 0)
+
+[node name="Butter" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("1")
+position = Vector3(0, 0.099, 0)
+rotation_degrees = Vector3(0, 19, 0)

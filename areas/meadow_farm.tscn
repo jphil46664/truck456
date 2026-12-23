@@ -1,5 +1,8 @@
 [gd_scene load_steps=39 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/Records.tscn" id="extra0"]
+[ext_resource type="PackedScene" path="res://assets/props/MetalLocker.tscn" id="extra1"]
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="extra2"]
 [ext_resource type="PackedScene" path="res://assets/models/FieldHand.glb" id="shift0"]
 [ext_resource type="Script" path="res://resident.gd" id="idle"]
 [ext_resource type="PackedScene" path="res://assets/props/Thermos.tscn" id="shift1"]
@@ -672,6 +675,7 @@ position = Vector3(-369, 2, -787)
 position = Vector3(-355.7, 0, -765.91)
 rotation_degrees = Vector3(0, -36, 0)
 script = ExtResource("idle")
+activity = 3
 
 [node name="Lunch" parent="." instance=ExtResource("shift1")]
 position = Vector3(-353.93, 0.8, -767.55)
@@ -683,4 +687,16 @@ rotation_degrees = Vector3(0, 0, 0)
 
 [node name="FarmCone" parent="." instance=ExtResource("shift3")]
 position = Vector3(-354.6, 0, -762.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Records0" parent="." instance=ExtResource("extra0")]
+position = Vector3(-354.96, 0.795, -767.82)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="MetalLocker1" parent="." instance=ExtResource("extra1")]
+position = Vector3(-353.81, 0, -768.89)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="OilDrum2" parent="." instance=ExtResource("extra2")]
+position = Vector3(-353.98, 0, -763)
 rotation_degrees = Vector3(0, 0, 0)

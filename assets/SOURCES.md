@@ -44,3 +44,8 @@ The HeritageWheel, InstrumentPod, CabFittings, CascadesFir, ShiftLead, Mechanic,
 Dispatcher and FieldHand GLBs were modeled for Night Haul in Blender. The
 instrument print uses the CC0 wood image above and rasterized DejaVu Sans
 Bold lettering. No font file is bundled.
+
+The three instrumental radio loops (velvet.ogg, spurs.ogg, drift.ogg) were
+generated for Night Haul with OpenAI Sound, then loudness-normalized and
+encoded as Ogg Vorbis. The checkerboard uses the existing CC0 tile texture.
+The revised character models and modular diner props were made for this project.

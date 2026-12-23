@@ -2,6 +2,7 @@ extends Node
 
 const Chart = preload("res://atlas.gd")
 var world: Node3D
+var shelters: Array[AABB] = []
 var layout: Dictionary
 var overlay: Control
 var cb: VBoxContainer
@@ -23,6 +24,9 @@ var deer_parts: Array[Node3D] = []
 
 func setup(host: Node3D):
 	world = host
+	for pattern in ["Roof","SlopingRoof*","Canopy","FuelCanopy"]:
+		for roof in host.find_children(pattern,"MeshInstance3D",true,false):
+			shelters.append(roof.global_transform * roof.get_aabb())
 	layout = JSON.parse_string(FileAccess.get_file_as_string("res://area.json"))
 	road_material = preload("res://assets/materials/ash.tres")
 	build_traffic()
@@ -148,6 +152,11 @@ func set_weather(mode: int):
 	weather_timer = 64
 	world.notice(["Clear skies","Rain rolling in","Thunderstorm"][weather])
 
+func sheltered(at: Vector3) -> bool:
+	for roof in shelters:
+		if roof.intersects_ray(at,Vector3.UP) != null: return true
+	return false
+
 func update_weather(dt: float):
 	weather_timer -= dt
 	if weather_timer<=0:
@@ -158,10 +167,12 @@ func update_weather(dt: float):
 	env.fog_light_color = Color("#24293b").lerp(Color("#353f51"),rain)
 	road_material.roughness = lerpf(.89,.22,rain)
 	road_material.albedo_color = Color("#393945").lerp(Color("#242734"),rain)
-	storm_audio.volume_db = lerpf(-60,-19,rain)
+	var under_cover := rain > 0 and sheltered(world.truck.global_position if world.driving else world.walker.global_position)
+	storm_audio.volume_db = lerpf(-60,-28 if under_cover else -19,rain)
+	world.glass.visible = world.driving and not under_cover and rain > .005
 	var flash := weather==2 and fposmod(elapsed,11.3)<.15
 	env.ambient_light_energy = 1.7 if flash else lerpf(.72,.49,rain)
-	overlay.rain = rain
+	overlay.rain = 0.0 if world.driving or under_cover else rain
 	overlay.clock = elapsed
 	overlay.queue_redraw()
 

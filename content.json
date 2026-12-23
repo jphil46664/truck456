@@ -1,6 +1,107 @@
 {
-  "diner": "Coffee's on. The depot gate is open.",
   "passenger": "Going to the depot? I could use a lift.",
   "depot": "Delivery signed. You're clear to park.",
-  "stations": ["88.7 Velvet", "96.3 Spurs", "104.1 Drift"]
+  "stations": [
+    "88.7 Velvet",
+    "96.3 Spurs",
+    "104.1 Drift"
+  ],
+  "locals": {
+    "diner": [
+      "Ruth",
+      "Coffee's on. The depot gate is open.",
+      [
+        "Who left that cup?",
+        "A man in a green coat. Paid for two coffees. Sat here alone until the first one went cold."
+      ],
+      [
+        "How late do you stay open?",
+        "All night. After two, knock on the glass. I keep the door locked when I’m here alone."
+      ]
+    ],
+    "WaitingDriver": [
+      "Cal",
+      "Keep it down a second. I’m trying to get through to dispatch.",
+      [
+        "Trouble on the road?",
+        "Somebody’s answering on my call sign. Even knows what I’m hauling."
+      ],
+      [
+        "Need a lift?",
+        "Thanks. I’ll wait for daylight. You want my pie, it’s yours."
+      ]
+    ],
+    "NightMechanic": [
+      "Lou",
+      "If that’s your diesel outside, I can hear the belt from here.",
+      [
+        "Can I make the port?",
+        "Sure. Stick to Pine and take it easy on the throttle."
+      ],
+      [
+        "Busy tonight?",
+        "Same sedan came in twice. First time it had plates."
+      ]
+    ],
+    "StoreCustomer": [
+      "Inez",
+      "You haven’t seen the last bus, have you?",
+      [
+        "Which direction?",
+        "North. Usually I can hear it before the laundrette shuts."
+      ],
+      [
+        "Waiting long?",
+        "Long enough to read every card in that window twice."
+      ]
+    ],
+    "Ranger": [
+      "Jean",
+      "Watch the shoulders. The deer are moving early.",
+      [
+        "What spooked them?",
+        "A blast up by the old mill. They stopped cutting there last fall."
+      ],
+      [
+        "Where’s breakfast?",
+        "Follow Pine north. Look for the red canopy at Star."
+      ]
+    ],
+    "BarnHand": [
+      "Eli",
+      "Mind the dust. I’ve been counting these bales since supper.",
+      [
+        "Short a few?",
+        "One too many. And the twine on it is wet."
+      ],
+      [
+        "Road to town?",
+        "Meadow takes you straight there. Go north past School Lane."
+      ]
+    ],
+    "Dispatcher": [
+      "Fran",
+      "Set your paperwork on the desk when you’re ready.",
+      [
+        "Anything due in after me?",
+        "Nothing on the sheet. Somebody keeps calling for a bay anyway."
+      ],
+      [
+        "Where do I sign?",
+        "Right at the desk. Bring your rig into the yard first."
+      ]
+    ],
+    "YardHand": [
+      "Vince",
+      "Stay clear of the loading doors. I’m still checking the locks.",
+      [
+        "Did something go missing?",
+        "A set of keys. We found them in the drain this morning."
+      ],
+      [
+        "Where’s dispatch?",
+        "Brick office on the west side. Fran’s still in there."
+      ]
+    ]
+  }
 }

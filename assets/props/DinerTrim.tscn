@@ -1,0 +1,232 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/redlit.tres" id="5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(14.69, 1.04, 0.048)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(14.69, 0.056, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(14.69, 0.064, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(14.69, 0.058, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(14.69, 0.18, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(14.69, 0.039, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(14.69, 0.074, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(11.67, 1.04, 0.048)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(11.67, 0.056, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(11.67, 0.064, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(11.67, 0.058, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(11.67, 0.18, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(11.67, 0.039, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(11.67, 0.074, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(1.41, 0.822, 0.094)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(1.34, 0.752, 0.032)
+
+[node name="DinerTrim" type="Node3D"]
+
+[node name="Wall0" type="Node3D" parent="."]
+position = Vector3(0, 0, -5.84)
+
+[node name="Beadboard" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.52, 0)
+
+[node name="Rail0" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("2")
+position = Vector3(0, 1.04, 0.025)
+
+[node name="Rail1" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("3")
+position = Vector3(0, 1.11, 0.025)
+
+[node name="Rail2" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("4")
+position = Vector3(0, 1.19, 0.025)
+
+[node name="Rail3" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_5")
+material_override = ExtResource("1")
+position = Vector3(0, 2.94, 0.025)
+
+[node name="Rail4" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 3.045, 0.025)
+
+[node name="Rail5" type="MeshInstance3D" parent="Wall0"]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("3")
+position = Vector3(0, 3.132, 0.025)
+
+[node name="Wall1" type="Node3D" parent="."]
+position = Vector3(-7.34, 0, 0)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Beadboard" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("1")
+position = Vector3(0, 0.52, 0)
+
+[node name="Rail0" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("2")
+position = Vector3(0, 1.04, 0.025)
+
+[node name="Rail1" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("3")
+position = Vector3(0, 1.11, 0.025)
+
+[node name="Rail2" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("4")
+position = Vector3(0, 1.19, 0.025)
+
+[node name="Rail3" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("1")
+position = Vector3(0, 2.94, 0.025)
+
+[node name="Rail4" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+position = Vector3(0, 3.045, 0.025)
+
+[node name="Rail5" type="MeshInstance3D" parent="Wall1"]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("3")
+position = Vector3(0, 3.132, 0.025)
+
+[node name="Wall2" type="Node3D" parent="."]
+position = Vector3(7.34, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Beadboard" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("1")
+position = Vector3(0, 0.52, 0)
+
+[node name="Rail0" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("2")
+position = Vector3(0, 1.04, 0.025)
+
+[node name="Rail1" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_10")
+material_override = ExtResource("3")
+position = Vector3(0, 1.11, 0.025)
+
+[node name="Rail2" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_11")
+material_override = ExtResource("4")
+position = Vector3(0, 1.19, 0.025)
+
+[node name="Rail3" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_12")
+material_override = ExtResource("1")
+position = Vector3(0, 2.94, 0.025)
+
+[node name="Rail4" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_13")
+material_override = ExtResource("5")
+position = Vector3(0, 3.045, 0.025)
+
+[node name="Rail5" type="MeshInstance3D" parent="Wall2"]
+mesh = SubResource("BoxMesh_14")
+material_override = ExtResource("3")
+position = Vector3(0, 3.132, 0.025)
+
+[node name="SignFrame0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("2")
+position = Vector3(-3.21, 2.25, -5.732)
+
+[node name="SignFace0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("4")
+position = Vector3(-3.21, 2.25, -5.674)
+
+[node name="Special0" type="Label3D" parent="."]
+text = "MALTS"
+font_size = 51
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(-3.21, 2.34, -5.64)
+
+[node name="Price0" type="Label3D" parent="."]
+text = "VANILLA   95c"
+font_size = 27
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(-3.21, 2.112, -5.64)
+
+[node name="SignFrame1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_15")
+material_override = ExtResource("2")
+position = Vector3(5.53, 2.25, -5.732)
+
+[node name="SignFace1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_16")
+material_override = ExtResource("4")
+position = Vector3(5.53, 2.25, -5.674)
+
+[node name="Special1" type="Label3D" parent="."]
+text = "ROUTE  8"
+font_size = 51
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(5.53, 2.34, -5.64)
+
+[node name="Price1" type="Label3D" parent="."]
+text = "OPEN   24 HRS"
+font_size = 27
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(5.53, 2.112, -5.64)
+
+[node name="JukeLight" type="OmniLight3D" parent="."]
+light_color = Color(0.53, 0.73, 1, 1)
+light_energy = 1.1
+omni_range = 5
+shadow_enabled = false
+position = Vector3(-5.24, 2.14, -1.62)

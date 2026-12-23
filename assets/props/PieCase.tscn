@@ -1,0 +1,431 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/teal.tres" id="1"]
+[ext_resource type="Material" path="res://assets/materials/steel.tres" id="2"]
+[ext_resource type="Material" path="res://assets/materials/cream.tres" id="3"]
+[ext_resource type="Material" path="res://assets/materials/paint.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/red.tres" id="5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(1.31, 0.924, 0.71)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1.31, 0.924, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.36, 0.097, 0.754)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.32, 0.031, 0.74)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+bottom_radius = 0.134
+top_radius = 0.164
+height = 0.05
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+bottom_radius = 0.159
+top_radius = 0.153
+height = 0.045
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.018, 0.012, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.018, 0.012, 0.256)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.018, 0.012, 0.282)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_10"]
+bottom_radius = 0.017
+top_radius = 0.017
+height = 0.61
+radial_segments = 12
+rings = 1
+
+[node name="PieCase" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("1")
+position = Vector3(0, 0.462, 0)
+
+[node name="Solid" type="StaticBody3D" parent="Base"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base/Solid"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_3")
+material_override = ExtResource("2")
+position = Vector3(0, 1.571, 0)
+
+[node name="Shelf0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+position = Vector3(0, 0.931, 0)
+
+[node name="Tin0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(-0.39, 0.974, 0.055)
+
+[node name="Filling0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("4")
+position = Vector3(-0.39, 1.015, 0.055)
+
+[node name="Lattice0_0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.486, 1.042, 0.055)
+
+[node name="Lattice0_0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.438, 1.042, 0.055)
+
+[node name="Lattice0_0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(-0.39, 1.042, 0.055)
+
+[node name="Lattice0_0_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.342, 1.042, 0.055)
+
+[node name="Lattice0_0_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.294, 1.042, 0.055)
+
+[node name="Tin0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0, 0.974, 0.055)
+
+[node name="Filling0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("4")
+position = Vector3(0, 1.015, 0.055)
+
+[node name="Lattice0_1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.096, 1.042, 0.055)
+
+[node name="Lattice0_1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.048, 1.042, 0.055)
+
+[node name="Lattice0_1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0, 1.042, 0.055)
+
+[node name="Lattice0_1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.048, 1.042, 0.055)
+
+[node name="Lattice0_1_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.096, 1.042, 0.055)
+
+[node name="Tin0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0.39, 0.974, 0.055)
+
+[node name="Filling0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("4")
+position = Vector3(0.39, 1.015, 0.055)
+
+[node name="Lattice0_2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.294, 1.042, 0.055)
+
+[node name="Lattice0_2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.342, 1.042, 0.055)
+
+[node name="Lattice0_2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0.39, 1.042, 0.055)
+
+[node name="Lattice0_2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.438, 1.042, 0.055)
+
+[node name="Lattice0_2_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.486, 1.042, 0.055)
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+position = Vector3(0, 1.131, 0)
+
+[node name="Tin1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(-0.39, 1.174, 0.055)
+
+[node name="Filling1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("5")
+position = Vector3(-0.39, 1.215, 0.055)
+
+[node name="Lattice1_0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.486, 1.242, 0.055)
+
+[node name="Lattice1_0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.438, 1.242, 0.055)
+
+[node name="Lattice1_0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(-0.39, 1.242, 0.055)
+
+[node name="Lattice1_0_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.342, 1.242, 0.055)
+
+[node name="Lattice1_0_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.294, 1.242, 0.055)
+
+[node name="Tin1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0, 1.174, 0.055)
+
+[node name="Filling1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0, 1.215, 0.055)
+
+[node name="Lattice1_1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.096, 1.242, 0.055)
+
+[node name="Lattice1_1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.048, 1.242, 0.055)
+
+[node name="Lattice1_1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0, 1.242, 0.055)
+
+[node name="Lattice1_1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.048, 1.242, 0.055)
+
+[node name="Lattice1_1_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.096, 1.242, 0.055)
+
+[node name="Tin1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0.39, 1.174, 0.055)
+
+[node name="Filling1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("5")
+position = Vector3(0.39, 1.215, 0.055)
+
+[node name="Lattice1_2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.294, 1.242, 0.055)
+
+[node name="Lattice1_2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.342, 1.242, 0.055)
+
+[node name="Lattice1_2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0.39, 1.242, 0.055)
+
+[node name="Lattice1_2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.438, 1.242, 0.055)
+
+[node name="Lattice1_2_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.486, 1.242, 0.055)
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = ExtResource("3")
+position = Vector3(0, 1.331, 0)
+
+[node name="Tin2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(-0.39, 1.374, 0.055)
+
+[node name="Filling2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("3")
+position = Vector3(-0.39, 1.415, 0.055)
+
+[node name="Lattice2_0_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.486, 1.442, 0.055)
+
+[node name="Lattice2_0_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.438, 1.442, 0.055)
+
+[node name="Lattice2_0_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(-0.39, 1.442, 0.055)
+
+[node name="Lattice2_0_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.342, 1.442, 0.055)
+
+[node name="Lattice2_0_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.294, 1.442, 0.055)
+
+[node name="Tin2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0, 1.374, 0.055)
+
+[node name="Filling2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("3")
+position = Vector3(0, 1.415, 0.055)
+
+[node name="Lattice2_1_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(-0.096, 1.442, 0.055)
+
+[node name="Lattice2_1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(-0.048, 1.442, 0.055)
+
+[node name="Lattice2_1_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0, 1.442, 0.055)
+
+[node name="Lattice2_1_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.048, 1.442, 0.055)
+
+[node name="Lattice2_1_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.096, 1.442, 0.055)
+
+[node name="Tin2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_5")
+material_override = ExtResource("2")
+position = Vector3(0.39, 1.374, 0.055)
+
+[node name="Filling2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_6")
+material_override = ExtResource("3")
+position = Vector3(0.39, 1.415, 0.055)
+
+[node name="Lattice2_2_0" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.294, 1.442, 0.055)
+
+[node name="Lattice2_2_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.342, 1.442, 0.055)
+
+[node name="Lattice2_2_2" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_9")
+material_override = ExtResource("4")
+position = Vector3(0.39, 1.442, 0.055)
+
+[node name="Lattice2_2_3" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_8")
+material_override = ExtResource("4")
+position = Vector3(0.438, 1.442, 0.055)
+
+[node name="Lattice2_2_4" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_7")
+material_override = ExtResource("4")
+position = Vector3(0.486, 1.442, 0.055)
+
+[node name="Post-1_-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_10")
+material_override = ExtResource("2")
+position = Vector3(-0.64, 1.22, -0.34)
+
+[node name="Post-1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_10")
+material_override = ExtResource("2")
+position = Vector3(-0.64, 1.22, 0.34)
+
+[node name="Post1_-1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_10")
+material_override = ExtResource("2")
+position = Vector3(0.64, 1.22, -0.34)
+
+[node name="Post1_1" type="MeshInstance3D" parent="."]
+mesh = SubResource("CylinderMesh_10")
+material_override = ExtResource("2")
+position = Vector3(0.64, 1.22, 0.34)
+
+[node name="Sign" type="Label3D" parent="."]
+text = "FRESH PIE"
+font_size = 39
+pixel_size = 0.004
+modulate = Color(1, 0.81, 0.56, 1)
+outline_size = 4
+position = Vector3(0, 0.69, 0.36)
+
+[node name="CaseLamp" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.74, 0.5, 1)
+light_energy = 0.34
+omni_range = 1.38
+shadow_enabled = false
+position = Vector3(0, 1.44, 0.27)

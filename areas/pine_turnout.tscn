@@ -1,5 +1,7 @@
 [gd_scene load_steps=38 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="extra0"]
+[ext_resource type="PackedScene" path="res://assets/props/Records.tscn" id="extra1"]
 [ext_resource type="PackedScene" path="res://assets/models/Dispatcher.glb" id="shift0"]
 [ext_resource type="Script" path="res://resident.gd" id="idle"]
 [ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="shift1"]
@@ -1390,6 +1392,7 @@ rotation_degrees = Vector3(0, 43, 90)
 position = Vector3(18.83, 0, -127.6)
 rotation_degrees = Vector3(0, -71, 0)
 script = ExtResource("idle")
+activity = 3
 
 [node name="DiscardedBottle" parent="." instance=ExtResource("shift1")]
 position = Vector3(19.44, 0, -140.47)
@@ -1401,4 +1404,12 @@ rotation_degrees = Vector3(0, 0, 0)
 
 [node name="WorkCone" parent="." instance=ExtResource("shift3")]
 position = Vector3(18.25, 0, -128.5)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Mug0" parent="." instance=ExtResource("extra0")]
+position = Vector3(22.38, 0.797, -151.92)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Records1" parent="." instance=ExtResource("extra1")]
+position = Vector3(22.45, 0.797, -152.22)
 rotation_degrees = Vector3(0, 0, 0)

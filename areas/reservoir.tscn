@@ -1,5 +1,7 @@
 [gd_scene load_steps=37 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="extra0"]
+[ext_resource type="PackedScene" path="res://assets/props/BreakerPanel.tscn" id="extra1"]
 [ext_resource type="PackedScene" path="res://assets/props/OilDrum.tscn" id="shift0"]
 [ext_resource type="PackedScene" path="res://assets/props/TrafficCone.tscn" id="shift1"]
 [ext_resource type="PackedScene" path="res://assets/props/Thermos.tscn" id="shift2"]
@@ -730,3 +732,11 @@ rotation_degrees = Vector3(0, 0, 0)
 [node name="SafetyKit" parent="." instance=ExtResource("shift3")]
 position = Vector3(-639.92, 0.67, -1602)
 rotation_degrees = Vector3(0, 90, 0)
+
+[node name="OilDrum0" parent="." instance=ExtResource("extra0")]
+position = Vector3(-636.59, 0, -1603.69)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="BreakerPanel1" parent="." instance=ExtResource("extra1")]
+position = Vector3(-638.13, 1.23, -1605.41)
+rotation_degrees = Vector3(0, 0, 0)

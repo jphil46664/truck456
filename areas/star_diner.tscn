@@ -1,5 +1,19 @@
 [gd_scene load_steps=84 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/DinerTrim.tscn" id="trim"]
+[ext_resource type="PackedScene" path="res://assets/props/ShortOrderKitchen.tscn" id="extra0"]
+[ext_resource type="PackedScene" path="res://assets/props/PieCase.tscn" id="extra1"]
+[ext_resource type="PackedScene" path="res://assets/props/Jukebox.tscn" id="extra2"]
+[ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra3"]
+[ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra4"]
+[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="extra5"]
+[ext_resource type="PackedScene" path="res://assets/props/Booth.tscn" id="extra6"]
+[ext_resource type="PackedScene" path="res://assets/props/DinerTable.tscn" id="extra7"]
+[ext_resource type="PackedScene" path="res://assets/props/BluePlate.tscn" id="extra8"]
+[ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="extra9"]
+[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra10"]
+[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra11"]
+[ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="extra12"]
 [ext_resource type="PackedScene" path="res://assets/props/NightMenu.tscn" id="night"]
 [ext_resource type="PackedScene" path="res://assets/props/CounterPendant.tscn" id="shade"]
 [ext_resource type="PackedScene" path="res://assets/props/SodaBottle.tscn" id="cola"]
@@ -18,7 +32,7 @@
 [ext_resource type="Material" path="res://assets/materials/ash.tres" id="1"]
 [ext_resource type="Material" path="res://assets/materials/white.tres" id="2"]
 [ext_resource type="Material" path="res://assets/materials/concrete.tres" id="3"]
-[ext_resource type="Material" path="res://assets/materials/tiles.tres" id="4"]
+[ext_resource type="Material" path="res://assets/materials/checker.tres" id="4"]
 [ext_resource type="Material" path="res://assets/materials/brick.tres" id="5"]
 [ext_resource type="Material" path="res://assets/materials/steel.tres" id="6"]
 [ext_resource type="Material" path="res://assets/materials/window.tres" id="7"]
@@ -507,7 +521,7 @@ position = Vector3(-1.3, 1.09, -2.65)
 position = Vector3(-1.3, 1.17, -2.44)
 
 [node name="WallClock" parent="Diner" instance=ExtResource("20")]
-position = Vector3(5.8, 2.58, -5.875)
+position = Vector3(6.69, 2.39, -5.81)
 
 [node name="DiningRadiator" parent="Diner" instance=ExtResource("21")]
 position = Vector3(6.85, 0, 3.35)
@@ -703,14 +717,16 @@ position = Vector3(11.25, 0.04, -324.7)
 rotation_degrees = Vector3(0, 23, 0)
 
 [node name="NightCook" parent="." instance=ExtResource("shift0")]
-position = Vector3(22.26, 0, -355.55)
+position = Vector3(22.26, 0.02, -355.21)
 rotation_degrees = Vector3(0, -8, 0)
 script = ExtResource("idle")
+activity = 1
 
 [node name="WaitingDriver" parent="." instance=ExtResource("shift1")]
-position = Vector3(28.34, 0, -349.79)
+position = Vector3(28.54, 0.02, -349.79)
 rotation_degrees = Vector3(0, 88, 0)
 script = ExtResource("idle")
+activity = 2
 
 [node name="Refill" parent="." instance=ExtResource("shift2")]
 position = Vector3(21.44, 1.09, -354.46)
@@ -776,3 +792,62 @@ position = Vector3(-3.98, 0, -5.37)
 
 [node name="SecondMenu" parent="Diner" instance=ExtResource("night")]
 position = Vector3(3.3, 2.45, -5.84)
+
+[node name="ShortOrderKitchen0" parent="." instance=ExtResource("extra0")]
+position = Vector3(22.4, 0, -357.43)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="PieCase1" parent="." instance=ExtResource("extra1")]
+position = Vector3(24.84, 0, -354.58)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Jukebox2" parent="." instance=ExtResource("extra2")]
+position = Vector3(16.12, 0, -354.31)
+rotation_degrees = Vector3(0, 23, 0)
+
+[node name="BluePlate3" parent="." instance=ExtResource("extra3")]
+position = Vector3(16.38, 0.78, -348.45)
+rotation_degrees = Vector3(0, 22, 0)
+
+[node name="BluePlate4" parent="." instance=ExtResource("extra4")]
+position = Vector3(21.03, 1.088, -354.39)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Booth5" parent="." instance=ExtResource("extra5")]
+position = Vector3(16.36, 0, -351.68)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Booth6" parent="." instance=ExtResource("extra6")]
+position = Vector3(16.36, 0, -350.24)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="DinerTable7" parent="." instance=ExtResource("extra7")]
+position = Vector3(16.36, 0, -350.96)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="BluePlate8" parent="." instance=ExtResource("extra8")]
+position = Vector3(16.36, 0.781, -350.96)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Mug9" parent="." instance=ExtResource("extra9")]
+position = Vector3(16.68, 0.78, -350.86)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CounterPendant10" parent="." instance=ExtResource("extra10")]
+position = Vector3(16.36, 2.4, -350.96)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CounterPendant11" parent="." instance=ExtResource("extra11")]
+position = Vector3(19, 2.4, -348.36)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="CounterPendant12" parent="." instance=ExtResource("extra12")]
+position = Vector3(16.4, 2.4, -348.36)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="WallDetails" parent="Diner" instance=ExtResource("trim")]
+
+[node name="Handset" parent="Diner/HallTelephone" index="2"]
+visible = false
+
+[editable path="Diner/HallTelephone"]

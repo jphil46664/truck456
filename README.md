@@ -18,10 +18,10 @@ or cut back via School Lane.
 | Mouse | Look |
 | W/S / A/D | Accelerate or reverse / steer. WASD walks when on foot. |
 | Space | Brake |
-| E | Enter or exit a stopped truck, use a stop, or inspect a nearby object |
+| E | Enter or exit a stopped truck, talk to someone, use a stop, or inspect a nearby object |
 | M | Open the area map. Road signs are your reference. |
 | Shift / F | Run / flashlight |
-| R / V | Tune music / mute music |
+| R / V | Show presets and click a station / mute music |
 | 1 / 2 | Answer a CB call while driving |
 | T | Cycle the weather for preview |
 | Esc | Release the cursor. Click to recapture. |
@@ -59,7 +59,7 @@ reimport the assets. The source scenes, images and scripts are outside that cach
   by the interaction logic.
 - Adjust max truck speed, fuel consumption, and reach on the scene root in the
   Inspector. Change lamp energy or range on a light node. `content.json` still
-  owns the original stop dialogue and station names.
+  contains conversation choices and station names.
 - `world.gd` manages drive, walk and stop interactions. `district.gd` manages traffic,
   deer, audio and weather. `atlas.gd` draws the paper map and rain. These scripts
   do not generate or overwrite the area scenes.
@@ -97,15 +97,33 @@ The dial artwork in `assets/textures/Cluster.png` shares its layout with the
 needle pivots. Keep the node names when replacing the meshes. Speed and fuel
 reflect gameplay. RPM approximates shifts, temperature is decorative, and
 the radio cursor follows the three stations. The wipers are stationary.
+Press **R** or aim the center dot at the cab radio and click. Choose a frequency
+with the mouse. The vehicle continues moving and you can steer and brake.
+Use **R** or **Esc** to cancel. Replace the three one-minute Ogg Vorbis tracks
+in `assets/audio` using the same filenames (velvet, spurs and drift).
+The station titles are in `content.json`. Press **T** to preview rain or a storm.
+`windshield.gdshader` runs on the truck's RainOnGlass mesh. Roof and canopy
+meshes in the district suppress rain underneath them.
 
 Select FreightRoute in `world.tscn` and set **Film Strength** to zero for a
 clean image. The effect applies beneath the text interface. The environment
 uses the NovemberSky resource for the twilight gradient.
 
-The people are placed directly in each area. Adjust **Sway Degrees** to
-change idle movement. Existing dialogue still uses interaction markers,
-so move the marker too when moving the diner attendant or hitchhiker.
-The other residents are ambient characters without dialogue or navigation.
+People are placed directly in each area. Select a character and change
+**Activity** or **Sway Degrees**. Their poses and held props are controlled
+by `resident.gd`. They work in place. The GLBs have separate Portrait,
+WorkingArm, Forearm and FreeArm meshes.
+
+To edit a conversation, open `content.json` and find `locals`. Each entry
+contains a name, greeting and pairs of player questions and replies.
+Keep each key identical to its scene node name. Ruth uses the key `diner`
+and a marker in front of the counter. Move that marker with the counter.
+The hitchhiker and freight receipt retain their separate interactions.
+The dialogue panel is designed for two short choices at a time.
+
+The diner is in `areas/star_diner.tscn`. Its pie case, jukebox, kitchen,
+wall details and plated pancakes are reusable scenes in `assets/props`.
+The floor pattern is controlled by `assets/materials/checker.gdshader`.
 
 Open `areas/fir_belt.tscn` to move or remove forest stands. Each stand batches
 trees in a MultiMesh with a 245 m visibility range. These are scenery without

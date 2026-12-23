@@ -1,5 +1,8 @@
 [gd_scene load_steps=58 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/props/Records.tscn" id="extra0"]
+[ext_resource type="PackedScene" path="res://assets/props/Thermos.tscn" id="extra1"]
+[ext_resource type="PackedScene" path="res://assets/props/OfficeChair.tscn" id="extra2"]
 [ext_resource type="PackedScene" path="res://assets/props/WallClock.tscn" id="shift0"]
 [ext_resource type="PackedScene" path="res://assets/props/Mug.tscn" id="shift1"]
 [ext_resource type="PackedScene" path="res://assets/props/MetalLocker.tscn" id="shift2"]
@@ -1057,4 +1060,16 @@ rotation_degrees = Vector3(0, 0, 0)
 
 [node name="AbandonedDrink" parent="." instance=ExtResource("shift4")]
 position = Vector3(-612, 0.8, -1377.62)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Records0" parent="." instance=ExtResource("extra0")]
+position = Vector3(-613.38, 0.797, -1378.12)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Thermos1" parent="." instance=ExtResource("extra1")]
+position = Vector3(-612.25, 0.797, -1378.11)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="OfficeChair2" parent="." instance=ExtResource("extra2")]
+position = Vector3(-612.86, 0, -1378.78)
 rotation_degrees = Vector3(0, 0, 0)

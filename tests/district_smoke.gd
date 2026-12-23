@@ -38,6 +38,15 @@ func run():
 	for stand in world.get_node("FirBelt").get_children():
 		trees += stand.multimesh.instance_count
 	check(trees > 5000, "district tree stands")
+	check(world.locals_by_id.size() == 8, "eight people with conversations")
+	for person in world.locals_by_id.values():
+		check(person.has_node("WorkingArm/Forearm"), "jointed elbow for "+str(person.name))
+	for i in 3:
+		world.show_presets(true)
+		world.presets.get_child(i).pressed.emit()
+		check(world.station == i and world.radio.stream == world.TRACKS[i], "station button %d" % i)
+		check(world.radio.stream.get_length() > 59 and world.radio.stream.loop, "looping music")
+		check(not world.presets.visible, "return to cab")
 	var origin: Vector3 = district.cars[0].body.position
 	for i in range(5):
 		await physics_frame
@@ -53,6 +62,9 @@ func run():
 	district.set_weather(2)
 	district.update_weather(1.0)
 	check(district.rain > .4, "storm")
+	check(district.sheltered(Vector3(22,0,-351)), "dry diner")
+	check(not district.sheltered(Vector3(1.85,0,0)), "exposed highway")
+	check(world.glass.visible and district.overlay.rain == 0, "rain only on windshield while driving")
 	world.truck.position = Vector3(1.85,0,-647)
 	district.move_deer(.02)
 	check(is_instance_valid(district.deer), "wildlife spawns")
@@ -70,7 +82,14 @@ func run():
 		world.walker.global_position = world.points.diner.global_position
 		world.interact()
 		check(world.dialogue.visible, "diner dialogue")
+		world.dialogue.get_child(0).get_child(1).pressed.emit()
+		check(world.dialogue.get_child(0).get_child(0).text.contains(world.content.locals.diner[2][1]), "counter reply")
 		world.close_dialogue()
+		for id in world.locals_by_id:
+			world.local_chat(id)
+			world.dialogue.get_child(0).get_child(2).pressed.emit()
+			check(world.dialogue.get_child(0).get_child(0).text.contains(world.content.locals[id][3][1]), "second choice for "+str(id))
+			world.close_dialogue()
 		world.walker.global_position = world.points.passenger.global_position
 		world.interact()
 		if world.dialogue.get_child_count() > 0:

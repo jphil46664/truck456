@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Shader" path="res://windshield.gdshader" id="glass"]
 [ext_resource type="PackedScene" path="res://assets/models/InstrumentPod.glb" id="pod"]
 [ext_resource type="PackedScene" path="res://assets/models/CabFittings.glb" id="fit"]
 [ext_resource type="PackedScene" path="res://assets/models/HeritageWheel.glb" id="wheel"]
@@ -80,6 +81,14 @@ albedo_color = Color(1,0.29,0.085,1)
 [sub_resource type="BoxMesh" id="Pointer"]
 material = SubResource("Amber")
 size = Vector3(0.003,0.071,0.002)
+
+[sub_resource type="ShaderMaterial" id="GlassRain"]
+shader = ExtResource("glass")
+resource_local_to_scene = true
+
+[sub_resource type="QuadMesh" id="Windshield"]
+size = Vector2(1.86, 0.681)
+material = SubResource("GlassRain")
 
 [node name="FreightTruck" type="Node3D"]
 
@@ -196,7 +205,7 @@ position = Vector3(0.86, 1.815, -0.85)
 [node name="SunVisor" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_49")
 material_override = ExtResource("6")
-position = Vector3(-0.57, 2.528, -0.938)
+position = Vector3(-0.57, 2.528, -0.681)
 
 [node name="HeadlinerDome" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_50")
@@ -268,3 +277,9 @@ rotation_degrees = Vector3(0,0,0)
 mesh = SubResource("Pointer")
 position = Vector3(0,0.028,0)
 scale = Vector3(1,0.56,1)
+
+[node name="RainOnGlass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.102, -0.898)
+rotation_degrees = Vector3(18, 0, 0)
+mesh = SubResource("Windshield")
+cast_shadow = 0

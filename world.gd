@@ -13,6 +13,11 @@ var prompt: Label
 var dialogue: PanelContainer
 var radio: AudioStreamPlayer
 var station := 0
+var presets := HBoxContainer.new()
+var locals_by_id := {}
+var speaker: Node3D
+var glass: MeshInstance3D
+const TRACKS = [preload("res://assets/audio/velvet.ogg"),preload("res://assets/audio/spurs.ogg"),preload("res://assets/audio/drift.ogg")]
 var muted := false
 var driving := true
 var speed := 0.0
@@ -73,6 +78,7 @@ func make_truck():
 	collider(truck, Vector3(2.48,2.93,6.27), Vector3(0,1.515,.49))
 	var cab := preload("res://assets/props/FreightTruck.tscn").instantiate()
 	truck.add_child(cab)
+	glass = cab.get_node("RainOnGlass")
 	cluster = cab.get_node("Cluster")
 	steering_wheel = cab.get_node("SteeringWheel")
 	for side in [-1, 1]:
@@ -97,6 +103,16 @@ func make_interface():
 		film.material = stock
 		overlay.add_child(film)
 		film.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(presets)
+	presets.position = Vector2(484,395)
+	for i in 3:
+		var key := Button.new()
+		key.text = content.stations[i]
+		key.custom_minimum_size = Vector2(147,46)
+		key.add_theme_color_override("font_color",Color("ffcf93"))
+		key.pressed.connect(select_preset.bind(i))
+		presets.add_child(key)
+	presets.hide()
 	hud = Label.new()
 	hud.position = Vector2(18,14)
 	hud.add_theme_color_override("font_color",Color("#ffcf9f"))
@@ -116,8 +132,17 @@ func make_interface():
 	dialogue = PanelContainer.new()
 	overlay.add_child(dialogue)
 	dialogue.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	dialogue.offset_left = -220
-	dialogue.offset_right = 220
+	dialogue.offset_left = -303
+	dialogue.offset_right = 303
+	dialogue.offset_top = 46
+	dialogue.offset_bottom = 46
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = Color("101a20f7")
+	frame.border_color = Color("ce7951")
+	frame.border_width_top = 3
+	frame.set_content_margin_all(12)
+	dialogue.add_theme_stylebox_override("panel",frame)
+	dialogue.add_theme_color_override("font_color",Color("ffdaa7"))
 	dialogue.hide()
 	var reticle := Label.new()
 	overlay.add_child(reticle)
@@ -127,38 +152,45 @@ func make_interface():
 
 func make_radio():
 	radio = AudioStreamPlayer.new()
-	radio.volume_db = -25
+	radio.volume_db = -13
 	add_child(radio)
 	tune()
 
 func tune():
-	var song := AudioStreamWAV.new()
-	var rate := 16000
-	var seconds := 8
-	var samples := PackedByteArray()
-	samples.resize(rate*seconds*2)
-	var grooves := [[110.0,130.81,164.81,98.0],[98.0,146.83,123.47,110.0],[82.41,110.0,130.81,73.42]]
-	var root: Array = grooves[station]
-	for i in range(rate*seconds):
-		var t := float(i)/rate
-		var freq: float = root[int(t/2)]
-		var pulse := exp(-fmod(t,.5 if station != 2 else 1.0)*5)
-		var chord := sin(TAU*freq*t)*.38 + sin(TAU*freq*1.5*t)*.17
-		var melody := sin(TAU*freq*(2.0 if int(t*4)%3==0 else 3.0)*t)*pulse*.18
-		var fade := minf(1, minf(t,8-t)*15)
-		samples.encode_s16(i*2,int((chord*pulse+melody)*fade*26000))
-	song.data = samples
-	song.mix_rate = rate
-	song.format = AudioStreamWAV.FORMAT_16_BITS
-	song.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	song.loop_end = rate*seconds
+	var song: AudioStreamOggVorbis = TRACKS[station]
+	song.loop = true
 	radio.stream = song
 	if not muted:
-		radio.play()
+		radio.play(fposmod(Time.get_ticks_msec()*.001,song.get_length()))
+
+func show_presets(open: bool):
+	for i in presets.get_child_count():
+		presets.get_child(i).text = ("● " if i == station and not muted else "") + content.stations[i]
+	presets.visible = open
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
+
+func select_preset(index: int):
+	station = index
+	muted = false
+	tune()
+	show_presets(false)
+
+func aiming_at_radio() -> bool:
+	var ray := -camera.global_basis.z
+	var normal := cluster.global_basis.z
+	if normal.dot(ray) > -.1: return false
+	var distance := normal.dot(cluster.global_position-camera.global_position)/normal.dot(ray)
+	var hit := cluster.to_local(camera.global_position+ray*distance)
+	return distance > 0 and absf(hit.x-.485)<.144 and absf(hit.y)<.107
 
 func _ready():
 	content = JSON.parse_string(FileAccess.get_file_as_string("res://content.json"))
 	find_interactions()
+	for person in get_tree().get_nodes_in_group("locals"):
+		var id := String(person.name)
+		if id == "NightCook": id = "diner"
+		if content.locals.has(id):
+			locals_by_id[id] = person
 	make_truck()
 	walker = CharacterBody3D.new()
 	walker.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
@@ -192,9 +224,15 @@ func _unhandled_input(event: InputEvent):
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not dialogue.visible:
 		yaw = clampf(yaw-event.relative.x*.0024,-1.45,1.45) if driving else yaw-event.relative.x*.0024
 		pitch = clampf(pitch-event.relative.y*.0024,-1.05,1.05)
-	if event is InputEventMouseButton and event.pressed and not dialogue.visible:
+	if event is InputEventMouseButton and event.pressed and not dialogue.visible and not presets.visible:
+		if driving and not district.overlay.show_map and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event.button_index == MOUSE_BUTTON_LEFT and aiming_at_radio():
+			show_presets(true)
+			return
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventKey and event.pressed and not event.echo:
+		if presets.visible and event.physical_keycode in [KEY_ESCAPE,KEY_R,KEY_M]:
+			show_presets(false)
+			return
 		match event.physical_keycode:
 			KEY_ESCAPE:
 				if dialogue.visible:
@@ -207,8 +245,7 @@ func _unhandled_input(event: InputEvent):
 			KEY_F:
 				lamp.visible = not lamp.visible
 			KEY_R:
-				station = (station+1)%3
-				tune()
+				if driving and not district.overlay.show_map: show_presets(true)
 			KEY_M:
 				if not dialogue.visible:
 					district.toggle_map()
@@ -239,6 +276,14 @@ func nearby() -> String:
 		if distance < radius:
 			nearest = id
 			radius = distance
+	for id in locals_by_id:
+		var person: Node3D = locals_by_id[id]
+		var distance := walker.global_position.distance_to(person.global_position)
+		if distance < minf(radius,2.4):
+			var delta := person.global_position-camera.global_position
+			if -camera.global_basis.z.dot(Vector3(delta.x,0,delta.z).normalized()) > .42:
+				nearest = id
+				radius = distance
 	return nearest
 
 
@@ -266,7 +311,11 @@ func interact():
 				return
 		notice("No room to open the door here.")
 		return
-	match nearby():
+	var target := nearby()
+	if locals_by_id.has(target):
+		local_chat(target)
+		return
+	match target:
 		"truck":
 			walker.collision_layer = 0
 			driving = true
@@ -275,8 +324,6 @@ func interact():
 		"fuel","town_fuel":
 			fuel = 100
 			notice("Tank topped up.")
-		"diner":
-			converse(content.diner,"Thanks","Back to the truck")
 		"passenger":
 			converse(content.passenger,"Hop in","Keep going",true)
 		"depot":
@@ -289,7 +336,35 @@ func interact():
 			if points.has(nearby()) and points[nearby()].has_meta("answer"):
 				converse(points[nearby()].get_meta("answer"),"Put it back","Close")
 
+func local_chat(id: String, branch := 0):
+	if dialogue.visible: close_dialogue()
+	speaker = locals_by_id[id]
+	speaker.set("talking",true)
+	var lines: Array = content.locals[id]
+	var stack := VBoxContainer.new()
+	dialogue.add_child(stack)
+	var line := Label.new()
+	line.add_theme_color_override("font_color",Color("ffdaa7"))
+	line.text = lines[0]+"   /   "+(lines[1] if branch == 0 else lines[branch][1])
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(line)
+	for i in range(2,lines.size()):
+		if branch == i: continue
+		var option := Button.new()
+		option.text = lines[i][0]
+		option.pressed.connect(local_chat.bind(id,i))
+		stack.add_child(option)
+	var leave := Button.new()
+	leave.text = "See you around."
+	leave.pressed.connect(close_dialogue)
+	stack.add_child(leave)
+	dialogue.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 func close_dialogue():
+	if speaker:
+		speaker.set("talking",false)
+		speaker = null
 	dialogue.hide()
 	for child in dialogue.get_children():
 		dialogue.remove_child(child)
@@ -321,8 +396,12 @@ func held(key: int) -> float:
 
 func _physics_process(dt: float):
 	status_time -= dt
-	var active := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	var active := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED or presets.visible
 	district.tick(dt)
+	if glass.visible:
+		var wet := glass.get_active_material(0) as ShaderMaterial
+		wet.set_shader_parameter("rainfall",district.rain)
+		wet.set_shader_parameter("airflow",absf(speed)/maximum_speed)
 	if driving:
 		if active and held(KEY_SPACE):
 			speed = move_toward(speed,0,lerpf(16,9,district.rain)*dt)
@@ -357,12 +436,16 @@ func _physics_process(dt: float):
 	hud.text = "NIGHT HAUL   /   %s   /   FUEL %d%%\n%s%s" % [
 		("%d mph" % roundi(absf(speed)*2.237)) if driving else "ON FOOT",roundi(fuel),
 		"RADIO OFF" if muted else content.stations[station], "   •   DELIVERED" if delivered else ""]
-	var action: String = {"truck":"Enter truck","fuel":"Refuel","town_fuel":"Refuel","diner":"Talk to attendant","passenger":"Offer a ride","depot":"Deliver cargo"}.get(nearby(),"")
-	var hint := "W/S throttle & reverse   ·   A/D steer   ·   SPACE brake   ·   E exit   ·   M map" if driving else "WASD walk   ·   SHIFT run   ·   F flashlight   ·   M map"
-	if action == "" and points.has(nearby()):
+	var focus := nearby()
+	var action: String = {"truck":"Enter truck","fuel":"Refuel","town_fuel":"Refuel","diner":"Talk to attendant","passenger":"Offer a ride","depot":"Deliver cargo"}.get(focus,"")
+	var hint := "W/S throttle & reverse   ·   A/D steer   ·   SPACE brake   ·   E exit   ·   M map   ·   R radio" if driving else "WASD walk   ·   SHIFT run   ·   F flashlight   ·   M map"
+	if action == "" and points.has(focus):
 		action = "Inspect"
 	if driving and absf(speed) > 1:
 		hint = ""
+	if locals_by_id.has(focus): action = "Talk to "+content.locals[focus][0]
+	if driving and not district.overlay.show_map and aiming_at_radio(): hint = "Click radio for presets"
 	if action != "":
 		hint = "E   " + action
+	prompt.visible = not presets.visible and not dialogue.visible
 	prompt.text = ("%s\n" % status if status_time>0 else "") + (hint if active else "Click to resume   ·   Esc releases mouse")
