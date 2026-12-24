@@ -98,9 +98,9 @@
       ]
     },
     {
-      "name": "Star Diner",
+      "name": "Moonlight Diner",
       "at": [
-        29,
+        24.4,
         -345
       ]
     },
@@ -159,7 +159,7 @@
     ],
     [
       "TIN CAN",
-      "Anybody know if Star Diner is open?",
+      "Anybody know if Moonlight Diner is open?",
       "The lights are on.",
       "Haven't been there yet.",
       "Copy. I'll pull in for coffee.",

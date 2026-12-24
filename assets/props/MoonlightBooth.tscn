@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/moonlight/Booth.glb" id="1"]
+[ext_resource type="Material" path="res://assets/materials/gingham.tres" id="2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(0.9, 0.02, 1.69)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.93, 0.82, 1.72)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.68, 1.18, 1.86)
+
+[node name="MoonlightBooth" type="Node3D"]
+
+[node name="BanquettesAndPendant" parent="." instance=ExtResource("1")]
+
+[node name="Gingham" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_1")
+material_override = ExtResource("2")
+position = Vector3(0, 0.813, 0)
+
+[node name="Table" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.41, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Table"]
+shape = SubResource("BoxShape3D_2")
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(-0.95, 0.59, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Left"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(0.95, 0.59, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Right"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="OpalLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.615, 0.37, 1)
+light_energy = 1.15
+omni_range = 2.44
+position = Vector3(0, 1.865, 0)

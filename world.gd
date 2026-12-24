@@ -215,7 +215,7 @@ func _ready():
 	district = District.new()
 	add_child(district)
 	district.setup(self)
-	status = "Deliver to Port Alder. Star Diner is the first turnout on the right."
+	status = "Deliver to Port Alder. Moonlight Diner is the first turnout on the right."
 	status_time = 9
 	if not OS.has_feature("web") and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -270,6 +270,8 @@ func nearby() -> String:
 	var nearest := ""
 	var radius := interaction_radius
 	for id in points:
+		if id == "diner" and walker.global_position.distance_to(points[id].global_position) > 1.18:
+			continue
 		if id == "DinerNewspaper":
 			var paper: Vector3 = points[id].global_position
 			if -camera.global_basis.z.dot(camera.global_position.direction_to(paper)) < .72:

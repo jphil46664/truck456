@@ -1,7 +1,7 @@
 # Night Haul 3D — Port Alder district
 
 A first-person night freight run. The job still takes you from Pine Highway to
-Port Alder Freight, with Star Diner, fuel, a hitchhiker, traffic, deer, music,
+Port Alder Freight, with Moonlight Diner, fuel, a hitchhiker, traffic, deer, music,
 CB replies and changing weather. This expansion adds optional stops, shortcuts
 and small details to examine. There is no new authored crime plot.
 
@@ -121,27 +121,32 @@ and a marker in front of the counter. Move that marker with the counter.
 The hitchhiker and freight receipt retain their separate interactions.
 The dialogue panel is designed for two short choices at a time.
 
-The diner is in `areas/star_diner.tscn`. Its pie case, jukebox, kitchen,
-wall details and plated pancakes are reusable scenes in `assets/props`.
-The floor pattern is controlled by `assets/materials/checker.gdshader`.
+Open `areas/moonlight_diner.tscn` to edit the 14 × 8 m building, entry
+hinge, wall colliders, counter and seven booth instances. The front wall
+is at local Z = 0, with the entrance at X = 2.4 m. The floor is 3 cm
+above the forecourt. The red door opens on approach. Set the approach
+distance and swing speed on EntryHinge. The imported GLBs require no
+Blender installation. The parent stop keeps its existing path and node
+name to preserve references in the district.
 
 Open `areas/fir_belt.tscn` to move or remove forest stands. Each stand batches
 trees in a MultiMesh with a 245 m visibility range. These are scenery without
 collision. Use individual Pine scenes for precise placements.
 
-### Star Diner booths
+### Moonlight Diner booths
 
 Walk up the aisle and point the center dot at a guest's face. Press **E**
 when their name appears. Looking down at the newspaper lets you inspect
 it separately. Ruth still works the counter and Cal uses the telephone.
 
-Open `areas/star_diner.tscn` and expand Diner to select Mara, Ed, Wes or
+Open `areas/star_diner.tscn` to select Mara, Ed, Wes or
 June. Keep the node names in sync with the keys in `content.json` under
 `locals`. Their seated meshes include bent legs and use a floor offset of
-−0.338 m. Keep **Seated** enabled for these four characters.
+−0.232 m. Keep **Seated** enabled for these four characters.
 
-In `assets/props/`, SupperRoom contains the timber, divider, plants, posters
-and table settings. SupperBooth and SupperLamp are reusable scenes.
-RoadhouseFront, WindowPatina and HighwayBeacon dress the exterior.
+Edit `assets/props/MoonlightBooth.tscn` to change the seating, table
+collision, gingham or pendant lighting across all seven booths.
+The models in `assets/models/moonlight` are grouped by component.
+The older Star Diner props remain available for reuse.
 Open GuestParking to move parked vehicles together with their colliders.
 FreightTruck includes MirrorBrackets for both sides of the cab.

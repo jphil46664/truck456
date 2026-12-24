@@ -54,3 +54,13 @@ The seated Guest models, ChannelBooth and MirrorMounts are original Blender
 meshes for this project. The supper-room furnishings, facade, glass lamp
 and gingham shaders are original. The supplied photos guided the design.
 No photos or third-party restaurant logos are embedded.
+
+## Moonlight Diner
+
+The project owner supplied MoonlightDiner.blend for use in this game.
+No separate license was supplied. The GLBs in models/moonlight derive
+from that file at one metre per Blender unit. Repeated booths share a
+single mesh. The lettering was converted to geometry. The lighting,
+wood finish and tablecloth were adapted for Godot. The presentation
+ground, parking stripes and cameras were excluded in favor of the
+game's existing forecourt and camera.

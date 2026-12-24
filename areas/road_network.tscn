@@ -8593,7 +8593,7 @@ material_override = ExtResource("7")
 position = Vector3(0, 2.39, 0)
 
 [node name="RoadName" type="Label3D" parent="StarDinerSign"]
-text = "STAR DINER >"
+text = "MOONLIGHT >"
 font_size = 36
 pixel_size = 0.0039
 modulate = Color(1, 0.81, 0.56, 1)

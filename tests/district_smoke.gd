@@ -95,14 +95,22 @@ func run():
 		for id in ["Mara","Ed","Wes","June"]:
 			var diner: Node3D = world.locals_by_id[id]
 			var table := diner.global_position
-			world.walker.position = Vector3(20.24 if id == "Wes" else 17.73,0,table.z)
+			world.walker.position = Vector3(table.x,0,-349.37 if table.z > -350 else -350.63)
 			world.camera.position = world.walker.position + Vector3.UP*1.61
 			world.camera.look_at(table + Vector3.UP*1.56)
 			check(world.nearby() == id,"aim from aisle at "+id)
 			world.interact()
 			check(world.speaker == diner,"talk to "+id)
 			world.close_dialogue()
-		world.walker.position = Vector3(17.73,0,-348.36)
+		world.walker.position = Vector3(24.4,0,-344.3)
+		var hinge := world.get_node("StarDiner/Diner/EntryHinge")
+		world.camera.position = world.walker.position + Vector3.UP*1.61
+		hinge._physics_process(.4)
+		check(hinge.rotation.y < -1.5, "automatic red door opens")
+		check(not world.walker.test_move(world.walker.global_transform,Vector3(0,0,-5.7)), "player fits through the diner entrance")
+		world.walker.position.x = 22
+		check(world.walker.test_move(world.walker.global_transform,Vector3(0,0,-3)), "windows block movement")
+		world.walker.position = Vector3(20.5,0,-350.74)
 		world.camera.position = world.walker.position + Vector3.UP*1.61
 		world.camera.look_at(world.points.DinerNewspaper.global_position)
 		check(world.nearby() == "DinerNewspaper", "inspect the newspaper between conversations")
